@@ -6,7 +6,7 @@ Finding The Right Tool For The Script
     :local:
 ```
 
-### Nobody Remembers Everything
+### You Can't Memorize It All
 
 Denizen has nearly two hundred commands, over two and a half thousand tags, four hundred events and around seven hundred mechanisms. There's no way to memorize all that, and you don't need to. Experienced scripters look things up all the time too. The only difference is that they know **where** to look and how to read what they find.
 
@@ -149,7 +149,7 @@ Denizen tells you straight away that the tag `<player.helth>` is invalid, and po
 
 ### Hints in the Editor
 
-If you write scripts in VS Code with the Denizen extension <span class="parens">(see [the editor page](/guides/first-steps/script-editor))</span>, it suggests command and tag names as you type and shows their descriptions when you hover over them. For quick questions like "what was that tag called again" it's faster than opening the meta.
+If you write scripts in VS Code with the refined DenizenScript extension <span class="parens">(see [the editor page](/guides/first-steps/script-editor))</span>, you often don't need to open the meta at all. The extension suggests commands, tags and events as you type, shows the same description as the website when you hover over them, and underlines a misspelled tag before you even run the script. For questions like "what was that tag called again" it's the fastest option.
 
 ### Ask People
 
