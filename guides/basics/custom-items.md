@@ -86,12 +86,23 @@ magic_wand_events:
 
 <span class="parens">(Despite the name, `player right clicks block` also fires when clicking the air.)</span>
 
-If you need to check the item inside a script rather than in the event line, use `advanced_matches`:
+If you need to check the item inside a script rather than in the event line, there are two ways. The first is to compare the item's script name:
+
+```dscript_blue
+- if <player.item_in_hand.script.name||none> == magic_wand:
+    - narrate "You're holding the wand!"
+```
+
+The `||none` is required here. A regular item, like a plain blaze rod, has no script, and without a fallback the tag prints an error to the console. With `||none` it simply returns `none`, and the comparison is false.
+
+The second way is `advanced_matches`. It understands the same things as the event line after `with:`, so it doesn't need a fallback:
 
 ```dscript_blue
 - if <player.item_in_hand.advanced_matches[magic_wand]>:
     - narrate "You're holding the wand!"
 ```
+
+Both work. `advanced_matches` is handier when you need to check several items at once: `advanced_matches[magic_wand|ancient_sword]`.
 
 ### Flags on Items
 
@@ -160,6 +171,44 @@ magic_wand:
 A new recipe only shows up in the recipe book after you rejoin the server. It can be crafted right away, though.
 
 Ingredients can be your own items too: write another item script's name instead of `diamond`.
+
+#### Furnaces and Shapeless Crafting
+
+Recipes aren't only for the crafting table. Here's an item with two recipes at once: it can be smelted in a furnace or crafted without a shape:
+
+```dscript_green
+fire_crystal:
+    type: item
+    material: blaze_powder
+    display name: <&c>Fire Crystal
+    lore:
+    - <&7>Still warm to the touch.
+    recipes:
+        1:
+            type: furnace
+            cook_time: 5s
+            experience: 2
+            input: magma_cream
+        2:
+            type: shapeless
+            input: blaze_powder|redstone|glowstone_dust
+```
+
+Recipe `1` is for the furnace:
+
+- `input` — what goes into the furnace. It's a single item, not three rows: a furnace only has one slot.
+- `cook_time` — how long it takes to smelt. Without this key it's 2 seconds.
+- `experience` — how much XP the player gets when taking out the result.
+
+Put in a magma cream, and 5 seconds later take out the crystal:
+
+![](images/item_furnace_recipe.png)
+
+Instead of `furnace` you can write `blast` <span class="parens">(blast furnace)</span>, `smoker` or `campfire`. They take the same keys.
+
+Recipe `2` is shapeless crafting. In `input` you list, separated with `|`, what goes on the crafting table. Where exactly the items are placed doesn't matter:
+
+![](images/item_shapeless_recipe.png)
 
 ### Good to Know
 
