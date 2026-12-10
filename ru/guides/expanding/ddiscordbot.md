@@ -137,6 +137,8 @@ create_lastlogin:
 
 Обработка выполняется через событие [`discord slash command`](https://meta.denizenscript.com/Docs/Events/discord%20slash%20command) и команду [`discordinteraction`](https://meta.denizenscript.com/Docs/Commands/discordinteraction) (на взаимодействие нужно ответить или сделать `defer` в течение 5 секунд; подробнее об ограничениях [здесь](https://gist.github.com/MinnDevelopment/b883b078fdb69d0e568249cc8bf37fe9)):
 
+#### Пример: команда `/lastlogin`
+
 ```dscript_green
 lastlogin:
     type: world

@@ -141,6 +141,8 @@ warp_command:
         2: <context.args.first.equals[goto].if_true[<server.flag[warps].keys.parse[unescaped].if_null[]>].if_false[]>
         3: <context.args.first.equals[player].if_true[<server.flag[warps].keys.parse[unescaped].if_null[]>].if_false[]>
     script:
+    # Если команда вызвана без аргументов, показываем подсказку
+    # чтобы игрок понял доступные варианты использования
     - if <context.args.is_empty>:
         - narrate "<&[error]>/warp create [warp-name]"
         - narrate "<&[error]>/warp goto [warp-name]"
@@ -148,6 +150,7 @@ warp_command:
         - stop
     - choose <context.args.first>:
         - case create:
+            # Проверяем количество аргументов
             - if <context.args.size> < 2:
                 - narrate "<&[error]>You need to give the warp a name!"
                 - stop
@@ -155,9 +158,12 @@ warp_command:
                 - narrate "<&[error]>You provided too many arguments!"
                 - stop
             - define name <context.args.get[2]>
+            # Не даём перезаписать существующий варп
+            # Используем ".escaped", чтобы спецсимволы (вроде ".") не сломали путь флага
             - if <server.has_flag[warps.<[name].escaped>]>:
                 - narrate "<&[error]>A warp already exists with the name of <&[emphasis]><[name]><&[error]>!"
                 - stop
+            # Значит, позже понадобится и подкоманда 'warp delete [name]'
             - flag server warps.<[name].escaped>:<player.location>
             - narrate "<&[base]>Created warp <&[emphasis]><[name]><&[base]>!"
         - case goto:
@@ -168,6 +174,7 @@ warp_command:
                 - narrate "<&[error]>You provided too many arguments!"
                 - stop
             - define name <context.args.get[2]>
+            # Убеждаемся, что варп существует
             - if !<server.has_flag[warps.<[name].escaped>]>:
                 - narrate "<&[error]>No warp by <&[emphasis]><[name]> <&[error]>exists!"
                 - stop
@@ -182,6 +189,7 @@ warp_command:
                 - stop
             - define playerName <context.args.get[2]>
             - define destination <context.args.get[3]>
+            # Используем fallback, чтобы безопасно обработать неверный ник игрока
             - define playerToWarp <server.match_player[<[playerName]>].if_null[null]>
             - if <[playerToWarp]> == null:
                 - narrate "<&[error]>Can't find player by name '<&[emphasis]><[playerName]><&[error]>'!"
@@ -191,6 +199,7 @@ warp_command:
                 - stop
             - teleport <[playerToWarp]> <server.flag[warps.<[destination].escaped>]>
             - narrate "<&[base]>Warped <&[emphasis]><[playerToWarp].name> <&[base]>to <&[emphasis]><[destination]><&[base]>!"
+        # Обрабатываем неизвестную подкоманду понятным сообщением об ошибке
         - default:
             - narrate "<&[error]>Unknown argument '<&[emphasis]><context.args.first><&[error]>'!"
 ```

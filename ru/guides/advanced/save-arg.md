@@ -1,8 +1,12 @@
-Аргумент Save (Черновик)
-------------------------
+Результат команд: аргумент save (Заглушка)
+------------------------------------------
 
-**Раздел в разработке:** руководство по аргументу `save:` и тегам `<entry[...]>`.
+**TODO: Написать руководство по аргументу `save` и тегам `entry`.**
+
+### Заглушка
+
+Пока доступна [техническая документация по аргументу save](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument).
 
 ### Техническая документация
 
-- [Документация: аргумент save](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument)
+- [Документация по аргументу save](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument)

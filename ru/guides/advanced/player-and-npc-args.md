@@ -1,8 +1,12 @@
-Аргументы Player и NPC (Черновик)
+Аргументы player и npc (Заглушка)
 ---------------------------------
 
-**Раздел в разработке:** руководство по аргументам `player:` и `npc:` в командах.
+**TODO: Написать руководство по аргументам `player` и `npc` и сценариям их применения.**
+
+### Заглушка
+
+Пока доступна [техническая документация по аргументам player и npc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments).
 
 ### Техническая документация
 
-- [Документация: аргументы player и npc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments)
+- [Аргументы player и npc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments)

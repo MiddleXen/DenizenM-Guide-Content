@@ -11,7 +11,7 @@ When you're ready to get started, open the [First Steps](/guides/first-steps/ind
 
 **WARNING:** This guide is very much still a work in progress, several pages are placeholdered with older tutorial videos.
 
-Please join us on [Discord](https://discord.gg/Q6pZGSR) to discuss or get further help with Denizen!
+Please join us on [Discord](https://discord.gg/F2nftfP3nq) to discuss or get further help with Denizen!
 
 See also the [Denizen homepage and links directory](https://denizenscript.com/).
 

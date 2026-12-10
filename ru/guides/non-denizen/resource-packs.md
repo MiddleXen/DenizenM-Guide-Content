@@ -42,7 +42,11 @@
 
 Поддерживает Unicode-последовательности вроде `\u00A7` для [кодов форматирования](https://minecraft.gamepedia.com/Formatting_codes) (`\u00A74Dark Red!`).
 
-### Папки `assets` и `assets/minecraft`
+### Папка `assets`
+
+Внутри `.minecraft/resourcepacks/MyResourcePack/assets/` лежат папки пространств имён (namespaces) — по умолчанию `minecraft`, а для кастомных шрифтов и ресурсов удобно создавать собственное пространство имён (например, `examplepack`).
+
+### Папка `minecraft`
 
 Внутри `.minecraft/resourcepacks/MyResourcePack/assets/minecraft/` могут находиться:
 - `blockstates` — состояния блоков
@@ -85,7 +89,13 @@ MyCustomSound:
         - playsound <player> sound:entity.player.defense.level custom
 ```
 
-### Папка `blockstates` и `models` (`custom_model_data`)
+### Папка `blockstates`
+
+Файлы в `assets/minecraft/blockstates/` определяют, какие модели используются для различных состояний блоков (поворот, открыто/закрыто, горит и т.д.).
+
+### Папка `models` (`custom_model_data`)
+
+В `assets/minecraft/models/` лежат JSON-модели блоков (`block/`) и предметов (`item/`). Через предикат `custom_model_data` можно привязать десятки уникальных 3D/2D-моделей к одному базовому предмету.
 
 #### Пример `wooden_sword.json`
 
@@ -155,11 +165,15 @@ UberSword:
         custom_model_data: 1
 ```
 
-### Кастомные шрифты и GUI-интерфейсы
+### Папка текстур (`textures`)
+
+Все текстуры в `assets/minecraft/textures/` должны быть в формате `.png` (обычно квадратные, со стороной, кратной степени двойки: `16x16`, `32x32`, `64x64`).
+
+### Кастомные шрифты
 
 Шрифты позволяют вставлять иконки, эмодзи и даже полностью кастомные фоны инвентарей.
 
-#### Создание шрифта
+#### Как создать кастомный шрифт?
 
 1. Создайте `assets/examplepack/font/examplefont.json`:
 
@@ -193,9 +207,15 @@ UberSword:
 
 ![](images/custom_font_demo.png)
 
-Размер картинки задаётся полями `height` и `ascent` в JSON, а не разрешением PNG.
+#### Как добавить ещё картинок в шрифт?
 
-#### Кастомный фон GUI-инвентаря
+Просто добавляйте новые объекты в массив `"providers"` с другим символом в `"chars"` (удобно использовать свободные Unicode-символы из Private Use Area, например `\uE001`, `\uE002`, чтобы не перекрывать обычные буквы).
+
+#### Как делать большие или маленькие картинки?
+
+Размер отображаемой картинки в игре задаётся полями `height` (высота в пикселях интерфейса) и `ascent` (смещение по вертикали, должно быть `<= height`), а не разрешением исходного PNG-файла.
+
+#### Как сделать кастомный GUI инвентаря?
 
 `assets/examplepack/font/gui.json`:
 
@@ -271,6 +291,10 @@ example_gui:
 Итоговая структура папок:
 
 ![](images/examplepack_structure.png)
+
+#### Итоги по шрифтам
+
+Совмещая кастомные символы шрифтов с отрицательными пробелами (`space.png`), вы можете оформлять заголовки GUI, HUD на actionbar/bossbar, кастомные иконки в чате и названиях предметов.
 
 ### Полезные советы
 
