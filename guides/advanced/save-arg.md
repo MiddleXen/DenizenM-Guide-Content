@@ -64,7 +64,7 @@ The most useful ones to start with:
 
 ### Example: Didn't Fit in the Inventory
 
-We give the player a lot of diamonds. Whatever doesn't fit gets dropped at their feet, so nothing is lost:
+We give the player a lot of diamonds and tell them whether everything fit:
 
 ```dscript_green
 big_gift:
@@ -75,10 +75,11 @@ big_gift:
         - narrate "<&a>Everything fit in your inventory!"
     - else:
         - narrate "<&e>Your inventory is full, the rest is on the ground."
-        - drop <entry[gift].leftover_items> <player.location>
 ```
 
-Here `leftover_items` is the list of items `give` couldn't fit. If it's empty, everything fit. If not, we drop the rest on the ground.
+Here `leftover_items` is the list of items `give` couldn't fit. If it's empty, everything fit.
+
+You don't need to drop the rest yourself: `give` already does that, by default anything that doesn't fit falls at the player's feet. If you don't want that, add `ignore_leftovers` to the command. Then nothing is dropped, and it's up to you what happens to the rest, for example saving it in a flag to hand out later. `leftover_items` holds the list either way.
 
 ![](images/save_big_gift.png)
 
