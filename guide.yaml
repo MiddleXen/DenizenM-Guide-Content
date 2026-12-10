@@ -1,21 +1,20 @@
-# DenizenM Guide site configuration
-# Edit this file to customize branding, links, and section groups on denizenm-guide.middlexen.dev
-
 siteName: "DenizenM Guide"
-siteSubtitle: "Step-by-step guide & documentation for DenizenM scripting"
+siteSubtitle: "Guide & documentation for DenizenM scripting"
+siteSubtitleRu: "Руководство и документация по скриптам DenizenM"
 brandPrefix: "DenizenM"
 brandAccent: "Guide"
 
-# Cross-links
 metaUrl: "https://denizenm-meta.middlexen.dev"
 discordUrl: "https://discord.gg/F2nftfP3nq"
 githubRepo: "MiddleXen/DenizenM-Guide-Content"
 githubBranch: "main"
 
-# Automatically rewrite official https://meta.denizenscript.com/Docs/... links to your DenizenM Meta site
 rewriteMetaLinks: true
 
-# Sidebar group labels corresponding to toctree blocks in index.md
 sidebarGroups:
   - "Beginner's Guide"
   - "Special Sections"
+
+sidebarGroupsRu:
+  - "Руководство новичка"
+  - "Специальные разделы"
