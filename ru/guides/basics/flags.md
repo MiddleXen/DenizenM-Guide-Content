@@ -110,7 +110,7 @@ once_a_day:
 
 - `expire:1d` принимает `DurationTag` (`1d`, `5h`, `30m` и т.д.).
 - `<player.flag_expiration[имя].from_now.formatted>` красиво выводит оставшееся время до сброса.
-- События «флаг истёк» не существует — срок проверяется по запросу (подробнее в [документации системы флагов](https://meta.denizenscript.com/Docs/Languages/flag%20system)).
+- События «флаг истёк» не существует — срок проверяется по запросу (подробнее в [документации системы флагов](https://denizenm-meta.middlexen.dev/Docs/Languages/flag%20system)).
 - Для коротких кулдаунов (секунды/минуты без сообщения об остатке) проще использовать `- ratelimit <player> 1h`.
 
 ### На какие объекты можно вешать флаги?
@@ -138,17 +138,17 @@ once_a_day:
 
 ### Другие хранилища
 
-Для особых задач интеграции с внешними данными в Denizen также есть [команда YAML](https://meta.denizenscript.com/Docs/Commands/yaml) и [команда SQL](https://meta.denizenscript.com/Docs/Commands/sql).
+Для особых задач интеграции с внешними данными в Denizen также есть [команда YAML](https://denizenm-meta.middlexen.dev/Docs/Commands/yaml) и [команда SQL](https://denizenm-meta.middlexen.dev/Docs/Commands/sql).
 
 ### Техническая документация
 
-- [Система флагов](https://meta.denizenscript.com/Docs/Languages/flag%20system)
-- [Документация команды flag](https://meta.denizenscript.com/Docs/Commands/flag)
-- [FlaggableObject.flag](https://meta.denizenscript.com/Docs/Tags/flaggableobject.flag)
-- [FlaggableObject.has_flag](https://meta.denizenscript.com/Docs/Tags/flaggableobject.has_flag)
-- [FlaggableObject.list_flags](https://meta.denizenscript.com/Docs/Tags/flaggableobject.list_flags)
-- [FlaggableObject.flag_expiration](https://meta.denizenscript.com/Docs/Tags/flaggableobject.flag_expiration)
-- [FlaggableObject.flag_map](https://meta.denizenscript.com/Docs/Tags/flaggableobject.flag_map)
-- [Команда chunkload](https://meta.denizenscript.com/Docs/Commands/chunkload)
-- [Команда ratelimit](https://meta.denizenscript.com/Docs/Commands/ratelimit)
-- [DurationTag](https://meta.denizenscript.com/Docs/ObjectTypes/DurationTag)
+- [Система флагов](https://denizenm-meta.middlexen.dev/Docs/Languages/flag%20system)
+- [Документация команды flag](https://denizenm-meta.middlexen.dev/Docs/Commands/flag)
+- [FlaggableObject.flag](https://denizenm-meta.middlexen.dev/Docs/Tags/flaggableobject.flag)
+- [FlaggableObject.has_flag](https://denizenm-meta.middlexen.dev/Docs/Tags/flaggableobject.has_flag)
+- [FlaggableObject.list_flags](https://denizenm-meta.middlexen.dev/Docs/Tags/flaggableobject.list_flags)
+- [FlaggableObject.flag_expiration](https://denizenm-meta.middlexen.dev/Docs/Tags/flaggableobject.flag_expiration)
+- [FlaggableObject.flag_map](https://denizenm-meta.middlexen.dev/Docs/Tags/flaggableobject.flag_map)
+- [Команда chunkload](https://denizenm-meta.middlexen.dev/Docs/Commands/chunkload)
+- [Команда ratelimit](https://denizenm-meta.middlexen.dev/Docs/Commands/ratelimit)
+- [DurationTag](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DurationTag)

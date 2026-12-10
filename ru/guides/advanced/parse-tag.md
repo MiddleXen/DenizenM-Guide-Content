@@ -5,4 +5,4 @@
 
 ### Техническая документация
 
-- [Тег Element.Parsed](https://meta.denizenscript.com/Docs/Tags/element.parsed)
+- [Тег Element.Parsed](https://denizenm-meta.middlexen.dev/Docs/Tags/element.parsed)

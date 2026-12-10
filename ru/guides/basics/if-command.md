@@ -226,7 +226,7 @@ magic_healing_bell:
 
 ### Техническая документация
 
-- [Документация команды if](https://meta.denizenscript.com/Docs/Commands/if)
-- [Документация команды else](https://meta.denizenscript.com/Docs/Commands/else)
-- [Сравниваемые значения (Comparable)](https://meta.denizenscript.com/Docs/Languages/comparable)
-- [Операторы сравнения (Operator)](https://meta.denizenscript.com/Docs/Languages/operator)
+- [Документация команды if](https://denizenm-meta.middlexen.dev/Docs/Commands/if)
+- [Документация команды else](https://denizenm-meta.middlexen.dev/Docs/Commands/else)
+- [Сравниваемые значения (Comparable)](https://denizenm-meta.middlexen.dev/Docs/Languages/comparable)
+- [Операторы сравнения (Operator)](https://denizenm-meta.middlexen.dev/Docs/Languages/operator)

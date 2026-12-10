@@ -149,7 +149,7 @@ Just like the `repeat` command, we have a `wait` command at the end of the loop.
 
 A word of warning: `while` loops should be avoided if possible. It is very easy to make what is known as an "infinite loop", as in a loop that never has a chance to stop. Once it's running, it's difficult to force it to stop beyond just stopping the server.
 
-Additionally, some users write commands like `while true` to achieve scripts that intentionally run forever - this is not an ideal method, usually you should use [the `delta time` event](https://meta.denizenscript.com/Docs/Events/delta%20time) to achieve this.
+Additionally, some users write commands like `while true` to achieve scripts that intentionally run forever - this is not an ideal method, usually you should use [the `delta time` event](https://denizenm-meta.middlexen.dev/Docs/Events/delta%20time) to achieve this.
 
 ### Stop The Loop
 
@@ -220,6 +220,6 @@ If you want to read a lot more about loops, here are a few technical guides you 
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [Foreach command doc](https://meta.denizenscript.com/Docs/Commands/foreach)
-- [Repeat command doc](https://meta.denizenscript.com/Docs/Commands/repeat)
-- [While command doc](https://meta.denizenscript.com/Docs/Commands/while)
+- [Foreach command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/foreach)
+- [Repeat command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/repeat)
+- [While command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/while)

@@ -57,7 +57,7 @@ random_sheep_colors:
 
 ### Команда `adjustblock`
 
-Для изменения свойств материалов у блоков в мире ([список механизмов MaterialTag](https://meta.denizenscript.com/Docs/Mechanisms/materialtag)) используется `adjustblock`. Например, мгновенный рост растений:
+Для изменения свойств материалов у блоков в мире ([список механизмов MaterialTag](https://denizenm-meta.middlexen.dev/Docs/Mechanisms/materialtag)) используется `adjustblock`. Например, мгновенный рост растений:
 
 ```dscript_green
 plant_grower:
@@ -181,9 +181,9 @@ pumpkin_meloner:
 
 ### Техническая документация
 
-- [Команда adjust](https://meta.denizenscript.com/Docs/Commands/adjust)
-- [Команда adjustblock](https://meta.denizenscript.com/Docs/Commands/adjustblock)
-- [Команда inventory](https://meta.denizenscript.com/Docs/Commands/inventory)
-- [Теги PropertyHolderObject](https://meta.denizenscript.com/Docs/Tags/propertyholderobject)
-- [EntityTag.describe](https://meta.denizenscript.com/Docs/Tags/entitytag.describe)
-- [Список всех механизмов](https://meta.denizenscript.com/Docs/Mechanisms/)
+- [Команда adjust](https://denizenm-meta.middlexen.dev/Docs/Commands/adjust)
+- [Команда adjustblock](https://denizenm-meta.middlexen.dev/Docs/Commands/adjustblock)
+- [Команда inventory](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory)
+- [Теги PropertyHolderObject](https://denizenm-meta.middlexen.dev/Docs/Tags/propertyholderobject)
+- [EntityTag.describe](https://denizenm-meta.middlexen.dev/Docs/Tags/entitytag.describe)
+- [Список всех механизмов](https://denizenm-meta.middlexen.dev/Docs/Mechanisms/)

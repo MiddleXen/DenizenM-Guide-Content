@@ -53,5 +53,5 @@
 
 Если захотите изучить тему глубже позже:
 
-- [Документация языка: команда ex](https://meta.denizenscript.com/Docs/Languages/ex%20command)
-- [Документация команды narrate](https://meta.denizenscript.com/Docs/Commands/narrate)
+- [Документация языка: команда ex](https://denizenm-meta.middlexen.dev/Docs/Languages/ex%20command)
+- [Документация команды narrate](https://denizenm-meta.middlexen.dev/Docs/Commands/narrate)

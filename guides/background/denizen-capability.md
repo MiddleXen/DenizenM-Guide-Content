@@ -27,8 +27,6 @@ What Can You Do With Denizen?
 
 ![](images/bankkeypad.gif)
 
-- Not enough for you yet? Need something even more wild and out-there? Weeeelll... here's someone [using a Denizen script to order pizza from within minecraft.](https://www.youtube.com/watch?v=5ml8EKTswu8)
-
 ### What Can A Normal User Do With Denizen?
 
 **What can you do with Denizen... if you're a more average user? Still quite a lot!**

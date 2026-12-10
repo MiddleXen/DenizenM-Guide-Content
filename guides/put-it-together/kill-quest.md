@@ -5,10 +5,6 @@ A Kill Quest (PARTIAL)
 
 **TODO: Write-up guiding players from start to finish through writing an NPC-driven kill quest.**
 
-### Historical Version
-
-You can still find the [old tutorial video here](https://one.denizenscript.com/denizen/vids/Putting%20It%20Together:%20A%20Kill%20Quest), however be warned that some of its techniques are outdated, notably the flag tags. Read through the list of [Updates Since The Tutorial Videos](/guides/troubleshooting/updates-since-videos) if you choose to watch the video.
-
 ### Sample Script
 
 This guide has not yet been written, however, here is a script with in-file explanation comments that demonstrates one possible implementation of an NPC-driven kill quest.

@@ -41,7 +41,7 @@ Notice the second line: the result goes straight into the `wolf` definition. You
 
 ### Finding Out What a Command Saves
 
-Every command has its own keys, and most commands have none at all: `narrate` or `heal` have nothing to save. The list of keys is on the command's page in the [meta documentation](https://meta.denizenscript.com/Docs/Commands/spawn), under **Tags**. The lines you want look like this:
+Every command has its own keys, and most commands have none at all: `narrate` or `heal` have nothing to save. The list of keys is on the command's page in the [meta documentation](https://denizenm-meta.middlexen.dev/Docs/Commands/spawn), under **Tags**. The lines you want look like this:
 
 ```text
 <entry[saveName].spawned_entities> returns a list of entities that were spawned.
@@ -112,7 +112,7 @@ Don't forget the `~` in front of `run`. Here `roll_dice` finishes instantly, but
 
 A saved result belongs to the **queue** the command ran in. That gives you three rules.
 
-**It survives a `wait`.** As long as the queue is alive, your saved result is still there:
+**A `wait` doesn't erase it.** The script can wait as long as it likes: until it has finished running, the saved result stays put. Here the wolf is spawned, and 5 seconds later we find it through the same `<entry[pet]>` and remove it:
 
 ```dscript_green
 temp_pet:
@@ -141,6 +141,8 @@ three_pets:
 ```
 
 On every pass `pet` points at the new wolf, and we add it to the `pets` list right away. After the loop, all three wolves are in the list.
+
+The `define pets <list>` line isn't required here. If there's no `pets` definition yet, `define pets:->:...` creates the list itself and puts the first item in it. Starting with an empty list just makes the script clearer: you can see right away that `pets` is going to be a list.
 
 ### Don't Make the Name Dynamic
 
@@ -187,7 +189,7 @@ If you want to read some more about the save argument, here are a few technical 
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [Save argument lang doc](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument)
-- [Spawn command doc](https://meta.denizenscript.com/Docs/Commands/spawn)
-- [Give command doc](https://meta.denizenscript.com/Docs/Commands/give)
-- [Webget command doc](https://meta.denizenscript.com/Docs/Commands/webget)
+- [Save argument lang doc](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20save%20argument)
+- [Spawn command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/spawn)
+- [Give command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/give)
+- [Webget command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/webget)

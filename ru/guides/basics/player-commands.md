@@ -292,6 +292,6 @@ warp_command:
 
 ### Техническая документация
 
-- [Контейнеры Command-скриптов](https://meta.denizenscript.com/Docs/Languages/command%20script%20containers)
-- [Тег server.match_player](https://meta.denizenscript.com/Docs/Tags/server.match_player)
-- [Тег server.match_offline_player](https://meta.denizenscript.com/Docs/Tags/server.match_offline_player)
+- [Контейнеры Command-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/command%20script%20containers)
+- [Тег server.match_player](https://denizenm-meta.middlexen.dev/Docs/Tags/server.match_player)
+- [Тег server.match_offline_player](https://denizenm-meta.middlexen.dev/Docs/Tags/server.match_offline_player)

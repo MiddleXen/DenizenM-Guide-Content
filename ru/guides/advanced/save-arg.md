@@ -41,7 +41,7 @@ pet_wolf:
 
 ### Где узнать, что сохраняет команда
 
-У каждой команды свои ключи, а у большинства команд их нет вовсе: `narrate` или `heal` сохранять нечего. Список ключей есть на странице команды в [мета-документации](https://meta.denizenscript.com/Docs/Commands/spawn), в разделе **Tags**. Нужные строки выглядят так:
+У каждой команды свои ключи, а у большинства команд их нет вовсе: `narrate` или `heal` сохранять нечего. Список ключей есть на странице команды в [мета-документации](https://denizenm-meta.middlexen.dev/Docs/Commands/spawn), в разделе **Tags**. Нужные строки выглядят так:
 
 ```text
 <entry[saveName].spawned_entities> returns a list of entities that were spawned.
@@ -112,7 +112,7 @@ dice_game:
 
 Сохранённое принадлежит **очереди**, в которой выполнилась команда. Отсюда три правила.
 
-**Результат переживает `wait`.** Пока очередь жива, ваше сохранение на месте:
+**`wait` результат не стирает.** Скрипт может ждать сколько угодно: пока он не закончил работу, сохранённое никуда не денется. Здесь волк заспавнен, через 5 секунд мы находим его через тот же `<entry[pet]>` и убираем:
 
 ```dscript_green
 temp_pet:
@@ -141,6 +141,8 @@ three_pets:
 ```
 
 На каждом круге `pet` указывает на нового волка, и мы тут же добавляем его в список `pets`. После цикла все три волка лежат в списке.
+
+Строчка `define pets <list>` здесь не обязательна. Если определения `pets` ещё нет, `define pets:->:...` само создаст список и положит в него первый элемент. Пустой список в начале просто делает скрипт понятнее: сразу видно, что `pets` будет списком.
 
 ### Не делайте имя динамическим
 
@@ -185,7 +187,7 @@ three_pets:
 
 Новичкам эти ссылки сейчас не нужны, лучше идите дальше по руководству. Вернитесь к ним позже.
 
-- [Аргумент save](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument)
-- [Команда spawn](https://meta.denizenscript.com/Docs/Commands/spawn)
-- [Команда give](https://meta.denizenscript.com/Docs/Commands/give)
-- [Команда webget](https://meta.denizenscript.com/Docs/Commands/webget)
+- [Аргумент save](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20save%20argument)
+- [Команда spawn](https://denizenm-meta.middlexen.dev/Docs/Commands/spawn)
+- [Команда give](https://denizenm-meta.middlexen.dev/Docs/Commands/give)
+- [Команда webget](https://denizenm-meta.middlexen.dev/Docs/Commands/webget)

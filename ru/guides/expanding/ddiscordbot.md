@@ -34,11 +34,11 @@ dDiscordBot устанавливается отдельным jar-файлом �
 
 ### Подключение бота
 
-Для подключения используется команда [`discordconnect`](https://meta.denizenscript.com/Docs/Commands/discordconnect).
+Для подключения используется команда [`discordconnect`](https://denizenm-meta.middlexen.dev/Docs/Commands/discordconnect).
 
 Токен бота хранится безопасно в файле `plugins/Denizen/secrets.secret`, например `discord_bot_token: 123.abc`, и читается через тег `<secret[discord_bot_token]>`.
 
-Обычно подключение выполняют один раз при запуске сервера через событие [`server start`](https://meta.denizenscript.com/Docs/Events/server%20start) с [waitable-префиксом `~`](https://meta.denizenscript.com/Docs/Languages/waitable):
+Обычно подключение выполняют один раз при запуске сервера через событие [`server start`](https://denizenm-meta.middlexen.dev/Docs/Events/server%20start) с [waitable-префиксом `~`](https://denizenm-meta.middlexen.dev/Docs/Languages/waitable):
 
 ```dscript_green
 connect_to_discord:
@@ -50,7 +50,7 @@ connect_to_discord:
 
 ### Отправка сообщений
 
-Команда [`discordmessage`](https://meta.denizenscript.com/Docs/Commands/discordmessage) принимает аргумент `channel:` — объект [`DiscordChannelTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordChannelTag) или ID канала ([как найти ID в Discord](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-)). Удобно сохранить канал в серверный флаг: `/ex flag server discord_botspam:<discord[mybot].group[Denizen].channel[bot-spam]>`.
+Команда [`discordmessage`](https://denizenm-meta.middlexen.dev/Docs/Commands/discordmessage) принимает аргумент `channel:` — объект [`DiscordChannelTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordChannelTag) или ID канала ([как найти ID в Discord](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-)). Удобно сохранить канал в серверный флаг: `/ex flag server discord_botspam:<discord[mybot].group[Denizen].channel[bot-spam]>`.
 
 ```dscript_green
 send_a_message:
@@ -63,7 +63,7 @@ send_a_message:
 
 ![](images/discord_embed.png)
 
-Embed создаётся тегом [`discord_embed`](https://meta.denizenscript.com/Docs/Tags/discord_embed) ([`DiscordEmbedTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordEmbedTag)) с помощью [`with[key].as[value]`](https://meta.denizenscript.com/Docs/Tags/discordembedtag.with.as), [`with_map`](https://meta.denizenscript.com/Docs/Tags/discordembedtag.with_map) или [`definemap`](https://meta.denizenscript.com/Docs/Commands/definemap):
+Embed создаётся тегом [`discord_embed`](https://denizenm-meta.middlexen.dev/Docs/Tags/discord_embed) ([`DiscordEmbedTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordEmbedTag)) с помощью [`with[key].as[value]`](https://denizenm-meta.middlexen.dev/Docs/Tags/discordembedtag.with.as), [`with_map`](https://denizenm-meta.middlexen.dev/Docs/Tags/discordembedtag.with_map) или [`definemap`](https://denizenm-meta.middlexen.dev/Docs/Commands/definemap):
 
 ```dscript_green
 send_an_embed:
@@ -77,7 +77,7 @@ send_an_embed:
 
 ### Автоматические ответы и мост чата
 
-Событие [`discord message received`](https://meta.denizenscript.com/Docs/Events/discord%20message%20received) реагирует на сообщения в Discord:
+Событие [`discord message received`](https://denizenm-meta.middlexen.dev/Docs/Events/discord%20message%20received) реагирует на сообщения в Discord:
 
 ```dscript_green
 ping_pong:
@@ -93,7 +93,7 @@ ping_pong:
 
 #### Пример: мост чата
 
-Из Minecraft в Discord через [`player chats`](https://meta.denizenscript.com/Docs/Events/player%20chats) (в Discord используется [Markdown](https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline-)):
+Из Minecraft в Discord через [`player chats`](https://denizenm-meta.middlexen.dev/Docs/Events/player%20chats) (в Discord используется [Markdown](https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline-)):
 
 ```dscript_green
 chat_bridge:
@@ -104,7 +104,7 @@ chat_bridge:
         - ~discordmessage id:mybot channel:<server.flag[discord_chatrelay]> <[message]>
 ```
 
-Из Discord в Minecraft (объект [`DiscordMessageTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordMessageTag)):
+Из Discord в Minecraft (объект [`DiscordMessageTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordMessageTag)):
 
 ```dscript_blue
 chat_bridge:
@@ -119,7 +119,7 @@ chat_bridge:
 
 ![](images/discord_slashcommands.png)
 
-Слэш-команду нужно зарегистрировать **один раз** через [`discordcommand`](https://meta.denizenscript.com/Docs/Commands/discordcommand). Для тестов указывайте `group:` (регистрация глобальной команды может занимать до часа).
+Слэш-команду нужно зарегистрировать **один раз** через [`discordcommand`](https://denizenm-meta.middlexen.dev/Docs/Commands/discordcommand). Для тестов указывайте `group:` (регистрация глобальной команды может занимать до часа).
 
 ```dscript_blue
 create_lastlogin:
@@ -135,7 +135,7 @@ create_lastlogin:
     - ~discordcommand id:mybot create name:lastlogin "description:Displays a player's last login time." "group:<discord[mybot].group[My server]>" options:<[options]>
 ```
 
-Обработка выполняется через событие [`discord slash command`](https://meta.denizenscript.com/Docs/Events/discord%20slash%20command) и команду [`discordinteraction`](https://meta.denizenscript.com/Docs/Commands/discordinteraction) (на взаимодействие нужно ответить или сделать `defer` в течение 5 секунд; подробнее об ограничениях [здесь](https://gist.github.com/MinnDevelopment/b883b078fdb69d0e568249cc8bf37fe9)):
+Обработка выполняется через событие [`discord slash command`](https://denizenm-meta.middlexen.dev/Docs/Events/discord%20slash%20command) и команду [`discordinteraction`](https://denizenm-meta.middlexen.dev/Docs/Commands/discordinteraction) (на взаимодействие нужно ответить или сделать `defer` в течение 5 секунд; подробнее об ограничениях [здесь](https://gist.github.com/MinnDevelopment/b883b078fdb69d0e568249cc8bf37fe9)):
 
 #### Пример: команда `/lastlogin`
 
@@ -150,7 +150,7 @@ lastlogin:
 
 ![](images/lastlogin_helloworld.png)
 
-Полноценный вариант с проверкой пользовательского ввода (см. [Частые ошибки: Не доверяйте игрокам](/guides/troubleshooting/common-mistakes#не-доверяйте-игрокам)), [`is_online`](https://meta.denizenscript.com/Docs/Tags/playertag.is_online), [`last_played_time`](https://meta.denizenscript.com/Docs/Tags/playertag.last_played_time) ([`TimeTag`](https://meta.denizenscript.com/Docs/ObjectTypes/timetag), [`format_discord`](https://meta.denizenscript.com/Docs/Tags/timetag.format_discord), [`format`](https://meta.denizenscript.com/Docs/Tags/timetag.format)):
+Полноценный вариант с проверкой пользовательского ввода (см. [Частые ошибки: Не доверяйте игрокам](/guides/troubleshooting/common-mistakes#не-доверяйте-игрокам)), [`is_online`](https://denizenm-meta.middlexen.dev/Docs/Tags/playertag.is_online), [`last_played_time`](https://denizenm-meta.middlexen.dev/Docs/Tags/playertag.last_played_time) ([`TimeTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/timetag), [`format_discord`](https://denizenm-meta.middlexen.dev/Docs/Tags/timetag.format_discord), [`format`](https://denizenm-meta.middlexen.dev/Docs/Tags/timetag.format)):
 
 ```dscript_green
 lastlogin:
@@ -176,7 +176,7 @@ lastlogin:
 
 ### Компоненты: кнопки и выпадающие списки
 
-Кнопки ([`DiscordButtonTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordButtonTag), [`<discord_button>`](https://meta.denizenscript.com/Docs/tags/discord_button), [свойства](https://meta.denizenscript.com/Docs/Tags/discordbuttontag.with.as)) и списки ([`DiscordSelectionTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordSelectionTag), [свойства](https://meta.denizenscript.com/Docs/Tags/discordselectiontag.with.as)) прикрепляются через аргумент `rows:`.
+Кнопки ([`DiscordButtonTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordButtonTag), [`<discord_button>`](https://denizenm-meta.middlexen.dev/Docs/tags/discord_button), [свойства](https://denizenm-meta.middlexen.dev/Docs/Tags/discordbuttontag.with.as)) и списки ([`DiscordSelectionTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordSelectionTag), [свойства](https://denizenm-meta.middlexen.dev/Docs/Tags/discordselectiontag.with.as)) прикрепляются через аргумент `rows:`.
 
 #### Кнопки
 
@@ -275,8 +275,8 @@ mood_menu:
 
 ### Техническая документация
 
-- [Команды dDiscordBot](https://meta.denizenscript.com/Docs/Commands/discor)
-- [Теги dDiscordBot](https://meta.denizenscript.com/Docs/Tags/discor)
-- [События dDiscordBot](https://meta.denizenscript.com/Docs/Events/discord)
+- [Команды dDiscordBot](https://denizenm-meta.middlexen.dev/Docs/Commands/discor)
+- [Теги dDiscordBot](https://denizenm-meta.middlexen.dev/Docs/Tags/discor)
+- [События dDiscordBot](https://denizenm-meta.middlexen.dev/Docs/Events/discord)
 - [GitHub dDiscordBot](https://github.com/DenizenScript/dDiscordBot)
 - [Документация Discord API](https://discord.com/developers/docs/reference)

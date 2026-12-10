@@ -111,7 +111,7 @@ my_move_task:
         - wait 2s
 ```
 
-В `while` почти всегда обязателен `wait`, иначе цикл начнёт крутиться без остановки и зависнет сервер. По возможности избегайте бесконечных `while true` — для периодических задач используйте событие [delta time](https://meta.denizenscript.com/Docs/Events/delta%20time).
+В `while` почти всегда обязателен `wait`, иначе цикл начнёт крутиться без остановки и зависнет сервер. По возможности избегайте бесконечных `while true` — для периодических задач используйте событие [delta time](https://denizenm-meta.middlexen.dev/Docs/Events/delta%20time).
 
 ### Остановка цикла (`stop`)
 
@@ -171,6 +171,6 @@ my_cow_task:
 
 ### Техническая документация
 
-- [Команда foreach](https://meta.denizenscript.com/Docs/Commands/foreach)
-- [Команда repeat](https://meta.denizenscript.com/Docs/Commands/repeat)
-- [Команда while](https://meta.denizenscript.com/Docs/Commands/while)
+- [Команда foreach](https://denizenm-meta.middlexen.dev/Docs/Commands/foreach)
+- [Команда repeat](https://denizenm-meta.middlexen.dev/Docs/Commands/repeat)
+- [Команда while](https://denizenm-meta.middlexen.dev/Docs/Commands/while)

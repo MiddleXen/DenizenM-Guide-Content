@@ -151,8 +151,8 @@ laggy_example:
 
 ### Техническая документация
 
-- [Контейнеры Procedure-скриптов](https://meta.denizenscript.com/Docs/Languages/procedure%20script%20containers)
-- [Тег proc](https://meta.denizenscript.com/Docs/Tags/proc)
-- [Тег proc.context](https://meta.denizenscript.com/Docs/Tags/proc.context)
-- [Тег ObjectTag.proc](https://meta.denizenscript.com/Docs/Tags/objecttag.proc)
-- [Команда determine](https://meta.denizenscript.com/Docs/Commands/determine)
+- [Контейнеры Procedure-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/procedure%20script%20containers)
+- [Тег proc](https://denizenm-meta.middlexen.dev/Docs/Tags/proc)
+- [Тег proc.context](https://denizenm-meta.middlexen.dev/Docs/Tags/proc.context)
+- [Тег ObjectTag.proc](https://denizenm-meta.middlexen.dev/Docs/Tags/objecttag.proc)
+- [Команда determine](https://denizenm-meta.middlexen.dev/Docs/Commands/determine)

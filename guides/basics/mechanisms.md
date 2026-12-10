@@ -61,7 +61,7 @@ The `adjust` command can be used to adjust mechanisms on most object types <span
 
 ### The AdjustBlock command
 
-The `adjustblock` command is a variant of the normal `adjust` command. It's built specifically to adjust `material` mechanisms on blocks <span class="parens">([a list of which can be found here](https://meta.denizenscript.com/Docs/Mechanisms/materialtag))</span>.
+The `adjustblock` command is a variant of the normal `adjust` command. It's built specifically to adjust `material` mechanisms on blocks <span class="parens">([a list of which can be found here](https://denizenm-meta.middlexen.dev/Docs/Mechanisms/materialtag))</span>.
 
 While the applicability of `adjustblock` is more niche, it can still be quite useful. For a quick usage example, you can use this script to force a plant block to immediately change to its maximum age <span class="parens">(eg. to cause newly-planted wheat to fully grow)</span>:
 
@@ -229,9 +229,9 @@ If you want to read a lot more about mechanisms and properties, here are a few t
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [Adjust command meta docs](https://meta.denizenscript.com/Docs/Commands/adjust)
-- [AdjustBlock command meta docs](https://meta.denizenscript.com/Docs/Commands/adjustblock)
-- [Inventory command meta docs](https://meta.denizenscript.com/Docs/Commands/inventory)
-- [PropertyHolderObject tag meta docs](https://meta.denizenscript.com/Docs/Tags/propertyholderobject)
-- [EntityTag.describe meta docs](https://meta.denizenscript.com/Docs/Tags/entitytag.describe)
-- [List of all mechanisms](https://meta.denizenscript.com/Docs/Mechanisms/)
+- [Adjust command meta docs](https://denizenm-meta.middlexen.dev/Docs/Commands/adjust)
+- [AdjustBlock command meta docs](https://denizenm-meta.middlexen.dev/Docs/Commands/adjustblock)
+- [Inventory command meta docs](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory)
+- [PropertyHolderObject tag meta docs](https://denizenm-meta.middlexen.dev/Docs/Tags/propertyholderobject)
+- [EntityTag.describe meta docs](https://denizenm-meta.middlexen.dev/Docs/Tags/entitytag.describe)
+- [List of all mechanisms](https://denizenm-meta.middlexen.dev/Docs/Mechanisms/)

@@ -51,13 +51,13 @@ If you're installing dDiscordBot for the first time, you have to restart your se
 
 Once you have a bot created on Discord's applications page, that bot added to your Discord group, and dDiscordBot installed onto your Minecraft server, the next step is to login to that Discord bot instance from your minecraft server.
 
-To log your server in as your bot, use the [`discordconnect` command](https://meta.denizenscript.com/Docs/Commands/discordconnect).
+To log your server in as your bot, use the [`discordconnect` command](https://denizenm-meta.middlexen.dev/Docs/Commands/discordconnect).
 
 For security reasons, you'll need to use a SecretTag for the token, by putting your token in the `plugins/Denizen/secrets.secret` file. Just add a key like `discord_bot_token: 123.abc` <span class="parens">(and swap `123.abc` for the token from the Discord applications page you created above)</span>.
 
 The `discordconnect` command takes an `id` argument. This can be anything you want, just choose a label that's memorable and fitting <span class="parens">(such as `mybot`, `ticketbot`, or `relay`)</span>, and is just used to uniquely identify a single bot in the case you have multiple bots in use at once on your server. Almost all Discord commands require this argument, and you just have to make sure to use the same label you chose every time.
 
-Note that while you can connect or disconnect at any time, you only *need* to connect once - usually done right after the server starts with the [`server start` event](https://meta.denizenscript.com/Docs/Events/server%20start). Additionally, make sure to [~wait for](https://meta.denizenscript.com/Docs/Languages/waitable) this command, as you should with all other Discord commands.
+Note that while you can connect or disconnect at any time, you only *need* to connect once - usually done right after the server starts with the [`server start` event](https://denizenm-meta.middlexen.dev/Docs/Events/server%20start). Additionally, make sure to [~wait for](https://denizenm-meta.middlexen.dev/Docs/Languages/waitable) this command, as you should with all other Discord commands.
 
 ```dscript_green
 connect_to_discord:
@@ -69,7 +69,7 @@ connect_to_discord:
 
 ### Sending a Message
 
-Now that you've logged in, you can send your first message. The [`discordmessage` command](https://meta.denizenscript.com/Docs/Commands/discordmessage) has a `channel` argument, which is the Discord channel you want the bot to send the message in. The bot must have permissions to view and send messages in that channel, of course. You can use the proper [channel object](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordChannelTag) anywhere you have the reference, or just use channel's internal Discord ID; if you don't know how to view IDs on Discord, [look here](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-).
+Now that you've logged in, you can send your first message. The [`discordmessage` command](https://denizenm-meta.middlexen.dev/Docs/Commands/discordmessage) has a `channel` argument, which is the Discord channel you want the bot to send the message in. The bot must have permissions to view and send messages in that channel, of course. You can use the proper [channel object](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordChannelTag) anywhere you have the reference, or just use channel's internal Discord ID; if you don't know how to view IDs on Discord, [look here](https://support.discord.com/hc/en-us/articles/206346498-Where-can-I-find-my-User-Server-Message-ID-).
 
 Note that if you're going to use a channel or server's ID a lot, you should put it in a data script/flag it somewhere. You can do this in-game for example by typing the command `/ex flag server discord_botspam:<discord[mybot].group[Denizen].channel[bot-spam]>` and filling in the appropriate names - of course, be sure to check the debug output to ensure it filled properly. You can try `/ex narrate <server.flag[discord_botspam].name>` to make sure it has the channel stored properly.
 
@@ -88,13 +88,13 @@ If you've ever interacted with a bot on Discord <span class="parens">(hopefully 
 
 ![](images/discord_embed.png)
 
-In Denizen, this is handled via [DiscordEmbedTag objects](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordEmbedTag). This is sent with the same `discordmessage` command, with the embed object replacing the message text.
+In Denizen, this is handled via [DiscordEmbedTag objects](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordEmbedTag). This is sent with the same `discordmessage` command, with the embed object replacing the message text.
 
-`DiscordEmbedTag` is basically just a wrapper around a MapTag of data. At the most basic, you can construct it via the [`discord_embed` tag](https://meta.denizenscript.com/Docs/Tags/discord_embed) and fill it with data via [`DiscordEmbedTag.with[key].as[value]`](https://meta.denizenscript.com/Docs/Tags/discordembedtag.with.as) or [`DiscordEmbedTag.with_map`](https://meta.denizenscript.com/Docs/Tags/discordembedtag.with_map).
+`DiscordEmbedTag` is basically just a wrapper around a MapTag of data. At the most basic, you can construct it via the [`discord_embed` tag](https://denizenm-meta.middlexen.dev/Docs/Tags/discord_embed) and fill it with data via [`DiscordEmbedTag.with[key].as[value]`](https://denizenm-meta.middlexen.dev/Docs/Tags/discordembedtag.with.as) or [`DiscordEmbedTag.with_map`](https://denizenm-meta.middlexen.dev/Docs/Tags/discordembedtag.with_map).
 
 There is a long list of keys supported by `DiscordEmbedTag`, so refer to the object's tag documentation for details. Titles and descriptions are used the most often.
 
-A very simple embed can be made completely inline using `with_map` and map syntax. More complicated input, especially when using tags, is probably better input using the `with[...].as[...]` tag variant to prevent mis-parsing, or a [`definemap` command](https://meta.denizenscript.com/Docs/Commands/definemap).
+A very simple embed can be made completely inline using `with_map` and map syntax. More complicated input, especially when using tags, is probably better input using the `with[...].as[...]` tag variant to prevent mis-parsing, or a [`definemap` command](https://denizenm-meta.middlexen.dev/Docs/Commands/definemap).
 
 Simple inline usage example:
 
@@ -110,7 +110,7 @@ Note as well that you can use the `<n>` tag to produce newlines in any message o
 
 ### Automatic Messaging
 
-Let's make this automated! Using the [`discord message received` event](https://meta.denizenscript.com/Docs/Events/discord%20message%20received), you can detect when a Discord user sends a message and run commands based off the message content. You can also respond in the same channel they sent the message in! For example, if you wanted to respond to the user if their message includes "ping", you'd do:
+Let's make this automated! Using the [`discord message received` event](https://denizenm-meta.middlexen.dev/Docs/Events/discord%20message%20received), you can detect when a Discord user sends a message and run commands based off the message content. You can also respond in the same channel they sent the message in! For example, if you wanted to respond to the user if their message includes "ping", you'd do:
 
 ```dscript_green
 ping_pong:
@@ -131,7 +131,7 @@ Now you've got the basic tools to make a chat bridge. A basic chat bridge functi
 - When a minecraft user chats, Send a message to a Discord channel
 - When a Discord user sends a message in the channel, broadcast it to the online Minecraft players
 
-Let's tackle the first part. You can use the [`player chats` event](https://meta.denizenscript.com/Docs/Events/player%20chats) for this one. Then all you have to do is use the `discordmessage` command like in the first example. You should also include the Minecraft player's name in the message, otherwise the Discord users won't know who it's from.
+Let's tackle the first part. You can use the [`player chats` event](https://denizenm-meta.middlexen.dev/Docs/Events/player%20chats) for this one. Then all you have to do is use the `discordmessage` command like in the first example. You should also include the Minecraft player's name in the message, otherwise the Discord users won't know who it's from.
 
 Note that Discord text formatting uses [Markdown](https://support.discord.com/hc/en-us/articles/210298617-Markdown-Text-101-Chat-Formatting-Bold-Italic-Underline-) - Denizen's Minecraft chat formatting tags like `<bold>` won't work here.
 
@@ -146,7 +146,7 @@ chat_bridge:
 
 Great! Now for the next step. You can use the `discord message received` event like in the earlier example, but we only want to relay the message if it's in a certain channel. Luckily, this event comes equipped with a `channel` switch, which is exactly what we need. This time, because the message will be displayed in Minecraft, we should use Denizen Minecraft chat formatting tags instead of Discord Markdown.
 
-Note that the received [`DiscordMessageTag` object](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordMessageTag) doesn't only represent the message content: you can get the author, channel, id, and much more.
+Note that the received [`DiscordMessageTag` object](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordMessageTag) doesn't only represent the message content: you can get the author, channel, id, and much more.
 
 ```dscript_blue
 chat_bridge:
@@ -175,11 +175,11 @@ You can read further about slash command limitations [here](https://gist.github.
 
 #### Applied: A Last-login Command
 
-Let's make a slash command for a player's last login time. If the player is online, we should say that instead. First, you have to create the command. You can do so with the [`discordcommand` command](https://meta.denizenscript.com/Docs/Commands/discordcommand) and the `create` argument. We want to take input from the user for the player name; this is called an option, and it needs to be attached to the command upon creation.
+Let's make a slash command for a player's last login time. If the player is online, we should say that instead. First, you have to create the command. You can do so with the [`discordcommand` command](https://denizenm-meta.middlexen.dev/Docs/Commands/discordcommand) and the `create` argument. We want to take input from the user for the player name; this is called an option, and it needs to be attached to the command upon creation.
 
 When creating a slash command, you can specify a server for it to be available to with the `group` argument. This is very useful for testing, even if you want it to be globally available in the future. **Registering a global command can take up to an hour!**
 
-The `options` argument is a map of maps, where the values follow a certain format. You can view the map format on the [meta page](https://meta.denizenscript.com/Docs/Commands/discordcommand). It's recommended to use the `definemap` command for this. 
+The `options` argument is a map of maps, where the values follow a certain format. You can view the map format on the [meta page](https://denizenm-meta.middlexen.dev/Docs/Commands/discordcommand). It's recommended to use the `definemap` command for this. 
 
 The `name` argument is required, and the `description` argument is optional, but it's useful for users. Let's throw everything into a task script:
 
@@ -197,9 +197,9 @@ create_lastlogin:
     - ~discordcommand id:mybot create name:lastlogin "description:Displays a player's last login time." "group:<discord[mybot].group[My server]>" options:<[options]>
 ```
 
-Once the command is created, you can use the [`discord slash command` event](https://meta.denizenscript.com/Docs/Events/discord%20slash%20command) to listen for uses. Be sure to use the `name` switch for the name of the command.
+Once the command is created, you can use the [`discord slash command` event](https://denizenm-meta.middlexen.dev/Docs/Events/discord%20slash%20command) to listen for uses. Be sure to use the `name` switch for the name of the command.
 
-Using slash commands, buttons, and selection menus is called an interaction, and these are the things we have to acknowledge, as mentioned previously. You can handle this with the [`discordinteraction` command](https://meta.denizenscript.com/Docs/Commands/discordinteraction), which has a required `interaction` argument. Note that this command **doesn't** need the `id` argument. All three corresponding events have a `<context.interaction>` tag, which includes the bot reference inherently.
+Using slash commands, buttons, and selection menus is called an interaction, and these are the things we have to acknowledge, as mentioned previously. You can handle this with the [`discordinteraction` command](https://denizenm-meta.middlexen.dev/Docs/Commands/discordinteraction), which has a required `interaction` argument. Note that this command **doesn't** need the `id` argument. All three corresponding events have a `<context.interaction>` tag, which includes the bot reference inherently.
 
 It's good practice to defer the response even if the interaction isn't going to take long to respond to. Use the `defer` instruction to acknowledge, and the `reply` instruction to reply with a message. For now, just test out the usage with a Hello World:
 
@@ -222,7 +222,7 @@ We can get the player name value they input via `<context.options.get[name]>`, a
 
 As we teach on the [Common Mistakes Page: Don't Trust Players](/guides/troubleshooting/common-mistakes#don-t-trust-players), never trust input from a user. Even for this simple interaction, the Discord user might: input the name of a player that doesn't exist, input something that isn't a player name at all or is formatted like an unrelated object, input an empty value, or glitch something to bypass the required options list and thus have no player input at all. So, make sure to verify every last piece of input with care, and handle the error cases with a simple refusal message.
 
-Next, you'll want to check if the player is online or offline, which you can do with the [`PlayerTag.is_online` tag](https://meta.denizenscript.com/Docs/Tags/playertag.is_online). If they are, you can just say so. If not, you can use the [`PlayerTag.last_played_time` tag](https://meta.denizenscript.com/Docs/Tags/playertag.last_played_time) and format the returned [`TimeTag`](https://meta.denizenscript.com/Docs/ObjectTypes/timetag). We can use the [`TimeTag.format_discord` tag](https://meta.denizenscript.com/Docs/Tags/timetag.format_discord) to display that time cleanly using Discord's automatic formatting - you can alternately use [`TimeTag.format[...]`](https://meta.denizenscript.com/Docs/Tags/timetag.format) to build a custom format.
+Next, you'll want to check if the player is online or offline, which you can do with the [`PlayerTag.is_online` tag](https://denizenm-meta.middlexen.dev/Docs/Tags/playertag.is_online). If they are, you can just say so. If not, you can use the [`PlayerTag.last_played_time` tag](https://denizenm-meta.middlexen.dev/Docs/Tags/playertag.last_played_time) and format the returned [`TimeTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/timetag). We can use the [`TimeTag.format_discord` tag](https://denizenm-meta.middlexen.dev/Docs/Tags/timetag.format_discord) to display that time cleanly using Discord's automatic formatting - you can alternately use [`TimeTag.format[...]`](https://denizenm-meta.middlexen.dev/Docs/Tags/timetag.format) to build a custom format.
 
 Make sure to include the player's name in the message! `<server.match_offline_player[...]>` returns the *best match* for the input, meaning the result player won't always be the one the user was thinking if they input a name incorrectly.
 
@@ -257,9 +257,9 @@ lastlogin:
 
 The rest of the interactions feature set includes buttons and selection menus, which are in their own category: *components*. Components can be attached to both interaction replies and basic messages (via the `rows` argument), and when used, return an interaction.
 
-You can construct a [`DiscordButtonTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordButtonTag) with [`<discord_button>`](https://meta.denizenscript.com/Docs/tags/discord_button). You can then attach properties using the `with` style tags just like `DiscordEmbedTag` used. [`DiscordSelectionTag`](https://meta.denizenscript.com/Docs/ObjectTypes/DiscordSelectionTag) also works this way.
+You can construct a [`DiscordButtonTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordButtonTag) with [`<discord_button>`](https://denizenm-meta.middlexen.dev/Docs/tags/discord_button). You can then attach properties using the `with` style tags just like `DiscordEmbedTag` used. [`DiscordSelectionTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordSelectionTag) also works this way.
 
-You can view the supported properties for a button [here](https://meta.denizenscript.com/Docs/Tags/discordbuttontag.with.as) and for a selection menu [here](https://meta.denizenscript.com/Docs/Tags/discordselectiontag.with.as).
+You can view the supported properties for a button [here](https://denizenm-meta.middlexen.dev/Docs/Tags/discordbuttontag.with.as) and for a selection menu [here](https://denizenm-meta.middlexen.dev/Docs/Tags/discordselectiontag.with.as).
 
 The `rows` argument is a list of lists. The main lists represent the separate rows, while the lists inside represent the components on each row (similarly to columns on a grid). You can use `definemap` to represent the layered list more simply. For a single button, you can just input it directly without any list wrapping. This argument is found on both `discordinteraction` and `discordmessage`. Additionally, you can mix and match components in rows as you please. However, a message is still required!
 
@@ -384,8 +384,8 @@ If something has gone wrong while testing your bot, here are some common issues 
 
 If you want to read some more about dDiscordBot, here are a few technical guides you might consider...
 
-- [dDiscordBot commands](https://meta.denizenscript.com/Docs/Commands/discor)
-- [dDiscordBot tags](https://meta.denizenscript.com/Docs/Tags/discor)
-- [dDiscordBot events](https://meta.denizenscript.com/Docs/Events/discord)
+- [dDiscordBot commands](https://denizenm-meta.middlexen.dev/Docs/Commands/discor)
+- [dDiscordBot tags](https://denizenm-meta.middlexen.dev/Docs/Tags/discor)
+- [dDiscordBot events](https://denizenm-meta.middlexen.dev/Docs/Events/discord)
 - [dDiscordBot GitHub page](https://github.com/DenizenScript/dDiscordBot)
 - [Discord's internal reference docs](https://discord.com/developers/docs/reference)

@@ -5,8 +5,8 @@
 
 ### Заглушка
 
-Пока доступна [техническая документация по аргументам player и npc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments).
+Пока доступна [техническая документация по аргументам player и npc](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20player%20and%20npc%20arguments).
 
 ### Техническая документация
 
-- [Аргументы player и npc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments)
+- [Аргументы player и npc](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20player%20and%20npc%20arguments)

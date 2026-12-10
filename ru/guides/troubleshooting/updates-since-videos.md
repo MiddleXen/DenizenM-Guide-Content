@@ -41,7 +41,7 @@ new_colon_syntax:
 
 ### Синтаксис определений (`<[name]>`)
 
-Вместо устаревших `%name%` и `<def[name]>` используется `<[name]>` и [Data Actions](https://meta.denizenscript.com/Docs/Languages/data%20actions) (см. [Определения](/guides/basics/definitions)):
+Вместо устаревших `%name%` и `<def[name]>` используется `<[name]>` и [Data Actions](https://denizenm-meta.middlexen.dev/Docs/Languages/data%20actions) (см. [Определения](/guides/basics/definitions)):
 
 ```dscript_red
 old_definition_syntax:
@@ -159,7 +159,7 @@ new_has_flag:
 
 ### Отмена событий и приоритеты
 
-В современном Denizen после отмены события остальные обработчики не запускаются (см. [Отмена событий](https://meta.denizenscript.com/Docs/Languages/Script%20Event%20Cancellation)). В [GUI-меню](/guides/put-it-together/inventory-guis) для этого теперь есть `gui: true`, либо задавайте `priority:100` общему обработчику отмены, чтобы он срабатывал последним.
+В современном Denizen после отмены события остальные обработчики не запускаются (см. [Отмена событий](https://denizenm-meta.middlexen.dev/Docs/Languages/Script%20Event%20Cancellation)). В [GUI-меню](/guides/put-it-together/inventory-guis) для этого теперь есть `gui: true`, либо задавайте `priority:100` общему обработчику отмены, чтобы он срабатывал последним.
 
 ### Теги `<^npc>` и `<^player>` удалены
 

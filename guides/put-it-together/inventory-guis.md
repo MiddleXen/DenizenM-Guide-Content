@@ -16,7 +16,7 @@ Inventory GUIs are among the most common ways to implement simple menu systems o
 
 ![](images/inv_gui_sample.png)
 
-An inventory GUI menu like this can be made in Denizen a few different ways, the easiest of which is to use the dedicated tool for the job: an [`inventory` script container](https://meta.denizenscript.com/Docs/Languages/inventory%20script%20containers).
+An inventory GUI menu like this can be made in Denizen a few different ways, the easiest of which is to use the dedicated tool for the job: an [`inventory` script container](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers).
 
 ### Initial Example
 
@@ -40,7 +40,7 @@ For `chest` based interfaces, slots are in rows of 9 items each. Note that each 
 
 #### How Do I Open That?
 
-You can open your new inventory menu by using [`inventory` command](https://meta.denizenscript.com/Docs/Commands/inventory), with the sub-command `open`, and the `destination` parameter set to the inventory script.
+You can open your new inventory menu by using [`inventory` command](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory), with the sub-command `open`, and the `destination` parameter set to the inventory script.
 
 In practice, using an `/ex` command, you'd write something like: `/ex inventory open d:my_inventory_script`.
 
@@ -80,7 +80,7 @@ When you use the `/ex` command to open this inventory script, you should now see
 
 ### So How Do I Make The Buttons Do Things?
 
-To make the buttons actually do something, you need the find important tool for this job: a `world` script, using the [player clicks &lt;item&gt; in &lt;inventory&gt;](https://meta.denizenscript.com/Docs/Events/player%20clicks%20in%20inventory) event.
+To make the buttons actually do something, you need the find important tool for this job: a `world` script, using the [player clicks &lt;item&gt; in &lt;inventory&gt;](https://denizenm-meta.middlexen.dev/Docs/Events/player%20clicks%20in%20inventory) event.
 
 This world event has two parameters to fill in: the item, and the inventory. You can probably guess how to fill these, right? Use the name of your inventory script <span class="parens">(in our example, `my_inventory_script`)</span> as the `<inventory>`, and use the name of your item script <span class="parens">(in our example, `big_button_item` and `my_inv_gui_cancel_item`)</span> as the `<item>`.
 
@@ -120,6 +120,6 @@ In the introduction of this section, I mentioned there are many different ways t
 
 If you want to read some more about tools used for Inventory GUIs, here are a few technical guides you might consider...
 
-- [Inventory script containers doc](https://meta.denizenscript.com/Docs/Languages/inventory%20script%20containers)
-- [player clicks item in inventory event doc](https://meta.denizenscript.com/Docs/Events/player%20clicks%20in%20inventory)
-- [Inventory command doc](https://meta.denizenscript.com/Docs/Commands/inventory)
+- [Inventory script containers doc](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers)
+- [player clicks item in inventory event doc](https://denizenm-meta.middlexen.dev/Docs/Events/player%20clicks%20in%20inventory)
+- [Inventory command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory)

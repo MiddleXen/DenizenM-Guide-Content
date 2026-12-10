@@ -104,13 +104,13 @@ This also means the *attached player and NPC* are unique to the queue - the same
 
 This also includes *context data*, such as in a `world` script, the same event can run many times with different context data in each queue.
 
-This also includes [the `save` argument](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument).
+This also includes [the `save` argument](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20save%20argument).
 
 ### Queues Are Temporary
 
 Queues only exist as long as they are running. The moment a queue is finished, it is gone forever <span class="parens">(though you can still in some advanced use cases grab determination values or other information from a stored reference to the `QueueTag` instance)</span>.
 
-Queues necessarily cannot continue to exist after a server restart - when the server shuts down, all queues are lost. This means you can't have a queue `wait` to run more commands after a server restart - what you can do instead, however, is use the [`RunLater` command](https://meta.denizenscript.com/Docs/Commands/runlater) to schedule a script to be activated in the future, even after restarts.
+Queues necessarily cannot continue to exist after a server restart - when the server shuts down, all queues are lost. This means you can't have a queue `wait` to run more commands after a server restart - what you can do instead, however, is use the [`RunLater` command](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater) to schedule a script to be activated in the future, even after restarts.
 
 ### Queues Are Unique
 
@@ -190,12 +190,12 @@ If you want to read a lot more about queues, here are a few technical guides you
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [The ex and exs commands](https://meta.denizenscript.com/Docs/Languages/ex%20command)
-- [QueueTag object type](https://meta.denizenscript.com/Docs/ObjectTypes/queuetag)
-- [QueueTag tag list](https://meta.denizenscript.com/Docs/Tags/queuetag)
-- [ScriptTag.queues tag](https://meta.denizenscript.com/Docs/Tags/ScriptTag.queues)
-- [util.queues tag](https://meta.denizenscript.com/Docs/Tags/util.queues)
-- [RunLater command](https://meta.denizenscript.com/Docs/Commands/runlater)
-- [The Player and NPC arguments language doc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments)
-- [the save argument language doc](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument)
-- [waitable commands language doc](https://meta.denizenscript.com/Docs/Languages/waitable)
+- [The ex and exs commands](https://denizenm-meta.middlexen.dev/Docs/Languages/ex%20command)
+- [QueueTag object type](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/queuetag)
+- [QueueTag tag list](https://denizenm-meta.middlexen.dev/Docs/Tags/queuetag)
+- [ScriptTag.queues tag](https://denizenm-meta.middlexen.dev/Docs/Tags/ScriptTag.queues)
+- [util.queues tag](https://denizenm-meta.middlexen.dev/Docs/Tags/util.queues)
+- [RunLater command](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater)
+- [The Player and NPC arguments language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20player%20and%20npc%20arguments)
+- [the save argument language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20save%20argument)
+- [waitable commands language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/waitable)

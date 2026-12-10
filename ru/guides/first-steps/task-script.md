@@ -79,7 +79,7 @@ my_second_task:
 
 #### Типы скриптов
 
-Под именем скрипта на втором уровне отступа идёт ключ `type`, который задаёт тип контейнера (`task`, `world`, `item`, `inventory` и т.д.). Полный список типов описан на [странице контейнеров в мета-документации](https://meta.denizenscript.com/Docs/Languages/container).
+Под именем скрипта на втором уровне отступа идёт ключ `type`, который задаёт тип контейнера (`task`, `world`, `item`, `inventory` и т.д.). Полный список типов описан на [странице контейнеров в мета-документации](https://denizenm-meta.middlexen.dev/Docs/Languages/container).
 
 ```dscript_blue
 my_first_task:
@@ -130,5 +130,5 @@ my_second_task:
 
 ### Техническая документация
 
-- [Контейнеры Task-скриптов](https://meta.denizenscript.com/Docs/Languages/task%20script%20containers)
-- [Документация команды run](https://meta.denizenscript.com/Docs/Commands/run)
+- [Контейнеры Task-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/task%20script%20containers)
+- [Документация команды run](https://denizenm-meta.middlexen.dev/Docs/Commands/run)

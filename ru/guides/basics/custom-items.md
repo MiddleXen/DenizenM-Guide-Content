@@ -3,10 +3,6 @@
 
 **Раздел в разработке:** подробное руководство по `item`-скриптам, крафтам, лору, механизмам и флагам предметов.
 
-### Временная ссылка
-
-Пока страница не дописана, можно посмотреть [старый видеоурок](https://one.denizenscript.com/denizen/vids/Custom%20Items).
-
 ### Пример скрипта
 
 ```dscript_green
@@ -24,5 +20,5 @@ my_item:
 
 ### Техническая документация
 
-- [Контейнеры Item-скриптов](https://meta.denizenscript.com/Docs/Languages/item%20script%20containers)
-- [Контейнеры Book-скриптов](https://meta.denizenscript.com/Docs/Languages/book%20script%20containers)
+- [Контейнеры Item-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/item%20script%20containers)
+- [Контейнеры Book-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/book%20script%20containers)

@@ -100,13 +100,13 @@ queue_demo:
 
 То же касается *привязанного игрока и NPC* — один и тот же скрипт может одновременно работать для десятков игроков, и у каждого будет своя очередь со своим `<player>`.
 
-То же относится к *контекстным данным* (`<context.*>`) в событиях `world`-скриптов и к [аргументу `save`](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument).
+То же относится к *контекстным данным* (`<context.*>`) в событиях `world`-скриптов и к [аргументу `save`](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20save%20argument).
 
 ### Очереди временны
 
 Очередь существует только пока выполняется. Как только она завершилась — она исчезает навсегда <span class="parens">(хотя в некоторых продвинутых сценариях можно прочитать значения `determination` из сохранённой ссылки на объект `QueueTag`)</span>.
 
-Очереди также не переживают перезапуск сервера — при выключении сервера все активные очереди теряются. Поэтому нельзя «переждать» рестарт через `wait`; для отложенного запуска сквозь перезапуск используйте [команду `RunLater`](https://meta.denizenscript.com/Docs/Commands/runlater).
+Очереди также не переживают перезапуск сервера — при выключении сервера все активные очереди теряются. Поэтому нельзя «переждать» рестарт через `wait`; для отложенного запуска сквозь перезапуск используйте [команду `RunLater`](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater).
 
 ### Очереди уникальны
 
@@ -178,12 +178,12 @@ wild_queue:
 
 Если хотите изучить очереди ещё глубже (новичкам лучше сначала пройти руководство до конца и вернуться к этим ссылкам позже):
 
-- [Команды ex и exs](https://meta.denizenscript.com/Docs/Languages/ex%20command)
-- [Тип объекта QueueTag](https://meta.denizenscript.com/Docs/ObjectTypes/queuetag)
-- [Теги QueueTag](https://meta.denizenscript.com/Docs/Tags/queuetag)
-- [Тег ScriptTag.queues](https://meta.denizenscript.com/Docs/Tags/ScriptTag.queues)
-- [Тег util.queues](https://meta.denizenscript.com/Docs/Tags/util.queues)
-- [Команда RunLater](https://meta.denizenscript.com/Docs/Commands/runlater)
-- [Аргументы player и npc](https://meta.denizenscript.com/Docs/Languages/the%20player%20and%20npc%20arguments)
-- [Аргумент save](https://meta.denizenscript.com/Docs/Languages/the%20save%20argument)
-- [Waitable-команды](https://meta.denizenscript.com/Docs/Languages/waitable)
+- [Команды ex и exs](https://denizenm-meta.middlexen.dev/Docs/Languages/ex%20command)
+- [Тип объекта QueueTag](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/queuetag)
+- [Теги QueueTag](https://denizenm-meta.middlexen.dev/Docs/Tags/queuetag)
+- [Тег ScriptTag.queues](https://denizenm-meta.middlexen.dev/Docs/Tags/ScriptTag.queues)
+- [Тег util.queues](https://denizenm-meta.middlexen.dev/Docs/Tags/util.queues)
+- [Команда RunLater](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater)
+- [Аргументы player и npc](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20player%20and%20npc%20arguments)
+- [Аргумент save](https://denizenm-meta.middlexen.dev/Docs/Languages/the%20save%20argument)
+- [Waitable-команды](https://denizenm-meta.middlexen.dev/Docs/Languages/waitable)

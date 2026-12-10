@@ -114,9 +114,9 @@ If you want to read a lot more about tags, here are a few technical guides you m
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [Fallbacks language doc](https://meta.denizenscript.com/Docs/Languages/tag%20fallbacks)
-- [ObjectTags language doc](https://meta.denizenscript.com/Docs/Languages/ObjectTags)
-- [Unique vs generic objects language doc](https://meta.denizenscript.com/Docs/Languages/Unique%20Objects%20vs%20Generic%20Objects)
-- [ElementTag related language docs](https://meta.denizenscript.com/Docs/Languages/ElementTag)
-- [List of all object types](https://meta.denizenscript.com/Docs/ObjectTypes)
-- [List of all tags](https://meta.denizenscript.com/Docs/Tags/)
+- [Fallbacks language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/tag%20fallbacks)
+- [ObjectTags language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/ObjectTags)
+- [Unique vs generic objects language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/Unique%20Objects%20vs%20Generic%20Objects)
+- [ElementTag related language docs](https://denizenm-meta.middlexen.dev/Docs/Languages/ElementTag)
+- [List of all object types](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes)
+- [List of all tags](https://denizenm-meta.middlexen.dev/Docs/Tags/)

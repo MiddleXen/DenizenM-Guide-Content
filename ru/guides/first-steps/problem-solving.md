@@ -42,5 +42,5 @@
 
 ### Техническая документация
 
-- [Команда /denizen debug](https://meta.denizenscript.com/Docs/Languages/denizen%20debug%20command)
-- [Команда /denizen submit](https://meta.denizenscript.com/Docs/Languages/denizen%20submit%20command)
+- [Команда /denizen debug](https://denizenm-meta.middlexen.dev/Docs/Languages/denizen%20debug%20command)
+- [Команда /denizen submit](https://denizenm-meta.middlexen.dev/Docs/Languages/denizen%20submit%20command)

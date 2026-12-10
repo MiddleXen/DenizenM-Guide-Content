@@ -23,8 +23,6 @@
 
 Инструкция ориентирована на Windows, но для Linux и macOS шаги почти те же.
 
-**Видеоинструкция:** [базовая настройка от hyper](https://www.youtube.com/watch?v=mwM5aQjm6f4)
-
 - **Шаг 0: Установите Java.** Скачайте [OpenJDK 21](https://adoptium.net/?variant=openjdk21) <span class="parens">(для Linux/macOS установите OpenJDK 21 через пакетный менеджер вашей системы)</span>. При установке в Windows включите опции «Add to PATH» и «Set JAVA_HOME variable». Требуемая версия Java зависит от версии Minecraft (актуальные версии используют JDK 21, чуть более старые — JDK 17).
 
 ![](images/javainstall.png)

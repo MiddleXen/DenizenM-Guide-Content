@@ -207,7 +207,7 @@ Without `path:`, `script:` runs. This is a nice way to keep small related things
 
 The script starts in 5 seconds, while the current queue keeps going right away. It's the same as a `wait` before the command, except it's the new queue doing the waiting, not yours.
 
-Keep in mind that a delayed queue like this only lives until the server restarts. If you need "in an hour, even if the server restarts in between", use the [`runlater` command](https://meta.denizenscript.com/Docs/Commands/runlater).
+Keep in mind that a delayed queue like this only lives until the server restarts. If you need "in an hour, even if the server restarts in between", use the [`runlater` command](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater).
 
 ### `inject`: Insert Into the Current Queue
 
@@ -283,7 +283,7 @@ If you want to read a lot more about the run command and its options, here are a
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [Run command doc](https://meta.denizenscript.com/Docs/Commands/run)
-- [Inject command doc](https://meta.denizenscript.com/Docs/Commands/inject)
-- [Waitable commands (`~`)](https://meta.denizenscript.com/Docs/Languages/waitable)
-- [RunLater command doc](https://meta.denizenscript.com/Docs/Commands/runlater)
+- [Run command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/run)
+- [Inject command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/inject)
+- [Waitable commands (`~`)](https://denizenm-meta.middlexen.dev/Docs/Languages/waitable)
+- [RunLater command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater)

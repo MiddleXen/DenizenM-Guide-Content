@@ -32,7 +32,7 @@ Noted objects have a few key advantages over simple server flags:
 
 ### So How Do I Make A Note?
 
-Well, as with most such non-beginner-level questions in Denizen, the answer is take the word you used to ask the question, and put it in [the documentation search](https://meta.denizenscript.com/). In this case, you will sure enough find the `note` command, which does exactly what it says on the tin.
+Well, as with most such non-beginner-level questions in Denizen, the answer is take the word you used to ask the question, and put it in [the documentation search](https://denizenm-meta.middlexen.dev/). In this case, you will sure enough find the `note` command, which does exactly what it says on the tin.
 
 The basic syntax of the `note` command is `- note [<object>/remove] [as:<name>]`
 
@@ -188,8 +188,8 @@ Be aware that this doesn't inherently destroy an underlying object. For example,
 
 If you want to read some more about notable objects, here are a few technical guides you might consider...
 
-- [Note command doc](https://meta.denizenscript.com/Docs/Commands/note)
-- [Inventory script containers doc](https://meta.denizenscript.com/Docs/Languages/inventory%20script%20containers)
+- [Note command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/note)
+- [Inventory script containers doc](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers)
 - [Cuboid selector wand script](https://forum.denizenscript.com/resources/cuboid-selector-tool.1/)
 - [Ellipsoid selector wand script](https://forum.denizenscript.com/resources/ellipsoid-selector-tool.3/)
 - [Polygon selector wand script](https://forum.denizenscript.com/resources/polygon-selector-tool.2/)

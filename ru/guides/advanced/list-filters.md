@@ -5,9 +5,9 @@
 
 ### Техническая документация
 
-- [List.filter](https://meta.denizenscript.com/Docs/Tags/list.filter)
-- [List.parse](https://meta.denizenscript.com/Docs/Tags/list.parse)
-- [List.sort_by_number](https://meta.denizenscript.com/Docs/Tags/list.sort_by_number)
-- [List.sort_by_value](https://meta.denizenscript.com/Docs/Tags/list.sort_by_value)
-- [List.highest](https://meta.denizenscript.com/Docs/Tags/list.highest)
-- [List.lowest](https://meta.denizenscript.com/Docs/Tags/list.lowest)
+- [List.filter](https://denizenm-meta.middlexen.dev/Docs/Tags/list.filter)
+- [List.parse](https://denizenm-meta.middlexen.dev/Docs/Tags/list.parse)
+- [List.sort_by_number](https://denizenm-meta.middlexen.dev/Docs/Tags/list.sort_by_number)
+- [List.sort_by_value](https://denizenm-meta.middlexen.dev/Docs/Tags/list.sort_by_value)
+- [List.highest](https://denizenm-meta.middlexen.dev/Docs/Tags/list.highest)
+- [List.lowest](https://denizenm-meta.middlexen.dev/Docs/Tags/list.lowest)

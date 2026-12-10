@@ -305,6 +305,6 @@ example_gui:
 
 ### Полезные ссылки
 
-* [Команда playsound](https://meta.denizenscript.com/Docs/Commands/playsound)
+* [Команда playsound](https://denizenm-meta.middlexen.dev/Docs/Commands/playsound)
 * [JSON Formatter and Validator](https://jsonformatter.curiousconcept.com/)
 * [Конвертер в OGG](https://audio.online-convert.com/convert-to-ogg)

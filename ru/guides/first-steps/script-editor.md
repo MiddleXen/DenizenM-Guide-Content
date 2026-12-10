@@ -14,8 +14,6 @@
 
 ### Установка
 
-**Видеоинструкция:** [настройка редактора от hyper](https://youtu.be/mwM5aQjm6f4?si=CzHSJlWt0eX9TqkH&t=405)
-
 - Скачайте и установите [VS Code](https://code.visualstudio.com/). Обратите внимание: это НЕ «Visual Studio», а отдельный лёгкий редактор.
 - После установки откройте страницу [расширения Denizen](https://marketplace.visualstudio.com/items?itemName=DenizenScript.denizenscript) и нажмите «Install».
 - <span class="parens">(Расширение также автоматически установит [.NET 6.0](https://dotnet.microsoft.com/download/dotnet/6.0). Иногда после установки требуется перезагрузить компьютер.)</span>

@@ -94,9 +94,9 @@ slowly_dying:
 
 ### Техническая документация
 
-- [Fallback-значения тегов](https://meta.denizenscript.com/Docs/Languages/tag%20fallbacks)
-- [ObjectTags](https://meta.denizenscript.com/Docs/Languages/ObjectTags)
-- [Уникальные и общие объекты](https://meta.denizenscript.com/Docs/Languages/Unique%20Objects%20vs%20Generic%20Objects)
-- [Документация по ElementTag](https://meta.denizenscript.com/Docs/Languages/ElementTag)
-- [Список всех типов объектов](https://meta.denizenscript.com/Docs/ObjectTypes)
-- [Список всех тегов](https://meta.denizenscript.com/Docs/Tags/)
+- [Fallback-значения тегов](https://denizenm-meta.middlexen.dev/Docs/Languages/tag%20fallbacks)
+- [ObjectTags](https://denizenm-meta.middlexen.dev/Docs/Languages/ObjectTags)
+- [Уникальные и общие объекты](https://denizenm-meta.middlexen.dev/Docs/Languages/Unique%20Objects%20vs%20Generic%20Objects)
+- [Документация по ElementTag](https://denizenm-meta.middlexen.dev/Docs/Languages/ElementTag)
+- [Список всех типов объектов](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes)
+- [Список всех тегов](https://denizenm-meta.middlexen.dev/Docs/Tags/)

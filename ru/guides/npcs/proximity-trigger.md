@@ -3,10 +3,6 @@
 
 **Раздел в разработке:** подробное описание proximity-триггеров (`entry`, `exit`, `move`). Не забывайте включать `trigger name:proximity state:true` в `on assignment`.
 
-### Временная ссылка
-
-Пока страница не дописана, можно посмотреть [старый видеоурок](https://one.denizenscript.com/denizen/vids/Proximity%20Triggers).
-
 ### Пример скрипта
 
 ```dscript_green
@@ -39,4 +35,4 @@ my_interact:
 
 ### Техническая документация
 
-- [Документация по триггерам приближения](https://meta.denizenscript.com/Docs/Languages/proximity%20triggers)
+- [Документация по триггерам приближения](https://denizenm-meta.middlexen.dev/Docs/Languages/proximity%20triggers)

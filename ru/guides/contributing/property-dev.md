@@ -52,7 +52,7 @@ tagProcessor.registerTag(ElementTag.class, "uuid_uppercase", (attribute, object)
 
 ### Мета-документация тегов
 
-[Мета-документация](https://meta.denizenscript.com/) автоматически парсится из специальных комментариев прямо над кодом тега:
+[Мета-документация](https://denizenm-meta.middlexen.dev/) автоматически парсится из специальных комментариев прямо над кодом тега:
 
 ```text
 // <--[tag]
@@ -137,7 +137,7 @@ if (mechanism.matches("wrap_brackets") && mechanism.requireInteger()) {
 }
 ```
 
-В игре к предмету в инвентаре механизм применяется через [`inventory`](https://meta.denizenscript.com/Docs/Commands/inventory).
+В игре к предмету в инвентаре механизм применяется через [`inventory`](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory).
 
 Шаблон мета-комментария для механизма:
 
@@ -155,7 +155,7 @@ if (mechanism.matches("wrap_brackets") && mechanism.requireInteger()) {
 
 ### Свойства (Properties)
 
-Каждое свойство (например, [`MaterialTag.half`](https://meta.denizenscript.com/Docs/Tags/materialtag.half) для `red_bed[half=head]`) реализуется отдельным классом с интерфейсом `Property` и регистрируется через `PropertyParser.registerProperty(...)`:
+Каждое свойство (например, [`MaterialTag.half`](https://denizenm-meta.middlexen.dev/Docs/Tags/materialtag.half) для `red_bed[half=head]`) реализуется отдельным классом с интерфейсом `Property` и регистрируется через `PropertyParser.registerProperty(...)`:
 
 - `getPropertyString` — текущее значение свойства в строковом формате (или `null` по умолчанию)
 - `getPropertyId` — имя свойства (совпадает с именем механизма)

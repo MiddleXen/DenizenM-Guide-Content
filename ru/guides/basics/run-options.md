@@ -207,7 +207,7 @@ shop_sounds:
 
 Скрипт стартует через 5 секунд, а текущая очередь продолжит работу сразу. Это то же самое, что `wait` перед командой, только ждёт не ваша очередь, а новая.
 
-Учтите, что такая отложенная очередь живёт только до перезапуска сервера. Если нужно «через час, даже если сервер перезагрузится», используйте [команду `runlater`](https://meta.denizenscript.com/Docs/Commands/runlater).
+Учтите, что такая отложенная очередь живёт только до перезапуска сервера. Если нужно «через час, даже если сервер перезагрузится», используйте [команду `runlater`](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater).
 
 ### `inject`: вставка в текущую очередь
 
@@ -281,7 +281,7 @@ buy_sword:
 
 Новичкам эти ссылки сейчас не нужны, лучше идите дальше по руководству. Вернитесь к ним, когда захочется знать всё до последнего аргумента.
 
-- [Команда run](https://meta.denizenscript.com/Docs/Commands/run)
-- [Команда inject](https://meta.denizenscript.com/Docs/Commands/inject)
-- [Waitable-команды (`~`)](https://meta.denizenscript.com/Docs/Languages/waitable)
-- [Команда runlater](https://meta.denizenscript.com/Docs/Commands/runlater)
+- [Команда run](https://denizenm-meta.middlexen.dev/Docs/Commands/run)
+- [Команда inject](https://denizenm-meta.middlexen.dev/Docs/Commands/inject)
+- [Waitable-команды (`~`)](https://denizenm-meta.middlexen.dev/Docs/Languages/waitable)
+- [Команда runlater](https://denizenm-meta.middlexen.dev/Docs/Commands/runlater)

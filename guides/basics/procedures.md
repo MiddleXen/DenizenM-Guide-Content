@@ -198,8 +198,8 @@ If you want to read a lot more about procedure scripts, the procedure tag, and i
 
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
-- [Procedure script doc](https://meta.denizenscript.com/Docs/Languages/procedure%20script%20containers)
-- [Proc tag doc](https://meta.denizenscript.com/Docs/Tags/proc)
-- [Proc.context tag doc](https://meta.denizenscript.com/Docs/Tags/proc.context)
-- [ObjectTag.proc tag doc](https://meta.denizenscript.com/Docs/Tags/objecttag.proc)
-- [Determine command doc](https://meta.denizenscript.com/Docs/Commands/determine)
+- [Procedure script doc](https://denizenm-meta.middlexen.dev/Docs/Languages/procedure%20script%20containers)
+- [Proc tag doc](https://denizenm-meta.middlexen.dev/Docs/Tags/proc)
+- [Proc.context tag doc](https://denizenm-meta.middlexen.dev/Docs/Tags/proc.context)
+- [ObjectTag.proc tag doc](https://denizenm-meta.middlexen.dev/Docs/Tags/objecttag.proc)
+- [Determine command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/determine)

@@ -189,6 +189,6 @@ data_actions_test:
 
 ### Техническая документация
 
-- [Документация команды define](https://meta.denizenscript.com/Docs/Commands/define)
-- [Тег definition](https://meta.denizenscript.com/Docs/Tags/definition)
-- [Документация по data actions](https://meta.denizenscript.com/Docs/Languages/data%20actions)
+- [Документация команды define](https://denizenm-meta.middlexen.dev/Docs/Commands/define)
+- [Тег definition](https://denizenm-meta.middlexen.dev/Docs/Tags/definition)
+- [Документация по data actions](https://denizenm-meta.middlexen.dev/Docs/Languages/data%20actions)

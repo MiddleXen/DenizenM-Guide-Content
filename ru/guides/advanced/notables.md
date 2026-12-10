@@ -168,8 +168,8 @@ my_inventory_script:
 
 ### Техническая документация
 
-- [Документация команды note](https://meta.denizenscript.com/Docs/Commands/note)
-- [Контейнеры Inventory-скриптов](https://meta.denizenscript.com/Docs/Languages/inventory%20script%20containers)
+- [Документация команды note](https://denizenm-meta.middlexen.dev/Docs/Commands/note)
+- [Контейнеры Inventory-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers)
 - [Инструмент выделения кубоидов](https://forum.denizenscript.com/resources/cuboid-selector-tool.1/)
 - [Инструмент выделения эллипсоидов](https://forum.denizenscript.com/resources/ellipsoid-selector-tool.3/)
 - [Инструмент выделения полигонов](https://forum.denizenscript.com/resources/polygon-selector-tool.2/)

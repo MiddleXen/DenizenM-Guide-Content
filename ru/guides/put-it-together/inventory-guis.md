@@ -16,7 +16,7 @@ Inventory GUI — один из самых популярных способов
 
 ![](images/inv_gui_sample.png)
 
-Такое меню можно собрать в Denizen несколькими способами, но самый простой — использовать специализированный инструмент: [контейнер `inventory`-скрипта](https://meta.denizenscript.com/Docs/Languages/inventory%20script%20containers).
+Такое меню можно собрать в Denizen несколькими способами, но самый простой — использовать специализированный инструмент: [контейнер `inventory`-скрипта](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers).
 
 ### Начальный пример
 
@@ -40,7 +40,7 @@ my_inventory_script:
 
 #### Как открыть это меню?
 
-Открыть меню можно [командой `inventory`](https://meta.denizenscript.com/Docs/Commands/inventory) с подкомандой `open` и параметром `destination`, указывающим на ваш inventory-скрипт.
+Открыть меню можно [командой `inventory`](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory) с подкомандой `open` и параметром `destination`, указывающим на ваш inventory-скрипт.
 
 Например, в игре через `/ex`: `/ex inventory open d:my_inventory_script`.
 
@@ -80,7 +80,7 @@ my_inv_gui_cancel_item:
 
 ### Как заставить кнопки работать?
 
-Для обработки нажатий нужен `world`-скрипт и событие [player clicks &lt;item&gt; in &lt;inventory&gt;](https://meta.denizenscript.com/Docs/Events/player%20clicks%20in%20inventory).
+Для обработки нажатий нужен `world`-скрипт и событие [player clicks &lt;item&gt; in &lt;inventory&gt;](https://denizenm-meta.middlexen.dev/Docs/Events/player%20clicks%20in%20inventory).
 
 В этом событии два параметра: предмет и инвентарь. В качестве `<inventory>` указываем имя inventory-скрипта <span class="parens">(`my_inventory_script`)</span>, а в качестве `<item>` — имя нужного item-скрипта <span class="parens">(`big_button_item` и `my_inv_gui_cancel_item`)</span>.
 
@@ -118,6 +118,6 @@ my_inventory_gui_world:
 
 ### Техническая документация
 
-- [Контейнеры Inventory-скриптов](https://meta.denizenscript.com/Docs/Languages/inventory%20script%20containers)
-- [Событие player clicks item in inventory](https://meta.denizenscript.com/Docs/Events/player%20clicks%20in%20inventory)
-- [Команда inventory](https://meta.denizenscript.com/Docs/Commands/inventory)
+- [Контейнеры Inventory-скриптов](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers)
+- [Событие player clicks item in inventory](https://denizenm-meta.middlexen.dev/Docs/Events/player%20clicks%20in%20inventory)
+- [Команда inventory](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory)
