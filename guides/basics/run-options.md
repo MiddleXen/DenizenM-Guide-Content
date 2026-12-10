@@ -78,7 +78,7 @@ It's short, but it's easy to mix up the order, and six months later you won't re
 
 Every value is labelled, and the order doesn't matter. The quotes are needed again because of the space, and note that they go around the whole argument, **including** `def.reason:`.
 
-This is the one I'd recommend using by default. It makes the script the easiest to read, and it saves you from the list trap described below.
+This is the best one to use by default. It makes the script the easiest to read, and it saves you from the list trap described below.
 
 #### As a Map: `defmap:`
 
