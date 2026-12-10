@@ -195,6 +195,8 @@ You choose which part to run with `path:`:
 - run shop_sounds path:fail
 ```
 
+You can also write this shorter, with a dot: `- run shop_sounds.success`. Denizen understands that everything after the dot is the path.
+
 Without `path:`, `script:` runs. This is a nice way to keep small related things in one script. In the example that's all the shop sounds, instead of three separate one-line scripts.
 
 ### Running Later: `delay:`
@@ -251,7 +253,7 @@ buy_sword:
 
 This is broken twice over. The new queue can't see `need_level`, so the console shows the error `Invalid definition name 'need_level'`. And `stop` would only stop that new queue, so the sword gets given anyway.
 
-`inject` supports `path:` just like `run` does: `- inject shop_checks path:level`. It has no `def:` though, since the definitions are already shared.
+`inject` supports `path:` just like `run` does: `- inject shop_checks path:level`, or the short form `- inject shop_checks.level`. It has no `def:` though, since the definitions are already shared.
 
 ### Which One to Use
 
