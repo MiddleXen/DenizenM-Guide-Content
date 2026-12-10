@@ -24,7 +24,7 @@ welcome_message:
     type: task
     script:
     - narrate "<&a>Welcome, <player.name>!"
-    - playsound <player> sound:entity_player_levelup
+    - playsound <player> sound:entity.player.levelup
 
 welcome_world:
     type: world
@@ -181,11 +181,11 @@ start_game:
 shop_sounds:
     type: task
     script:
-    - playsound <player> sound:ui_button_click
+    - playsound <player> sound:ui.button.click
     success:
-    - playsound <player> sound:entity_experience_orb_pickup
+    - playsound <player> sound:entity.experience_orb.pickup
     fail:
-    - playsound <player> sound:entity_villager_no
+    - playsound <player> sound:entity.villager.no
 ```
 
 Нужный кусок выбирается через `path:`:
