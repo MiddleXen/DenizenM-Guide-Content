@@ -44,6 +44,8 @@ Note that rather than raw copy-pasting, as much as possible you should be retypi
 
 That above example is just meant to output the message `hi (your name here)`, but as you can see in both your in-game chat and your server console, there's a bunch of extra lines. This is called *debug output*, which as the name implies is meant to help you figure out what went wrong if something does. You'll see a lot of this while you're working with Denizen, but don't worry: when you actually have finished user-ready scripts, you'll be able to hide all that output from any players and from your console. This will be explained more a few pages later.
 
+If the debug output gets in your way right now, add `-q` right after `/ex`: `/ex -q narrate "hi <player.name>"`. Then you'll only see the message itself.
+
 ### Back On Topic: What Can `/ex` Do?
 
 Basically anything! You can run any Denizen command from `/ex`, and there's Denizen commands for just about everything. In fact it's so powerful that I must note: on public servers, don't give permission access to `/ex` to anyone you wouldn't give full operator access to. If you have any doubts about that level of restriction: note that any player with access to `/ex` could easily do `/ex adjust <player> is_op:true`.
@@ -53,6 +55,8 @@ Basically anything! You can run any Denizen command from `/ex`, and there's Deni
 Denizen commands are at the heart of every script. Scripts can be described as simple config files listing a bunch of Denizen commands <span class="parens">(and the configuration parts just there to indicate when exactly it is the commands should run)</span>.
 
 `/ex` is a really handy way to test out individual commands in-game quickly. We'll be making a lot of use of it in the upcoming sections of this guide. It's one of several Denizen power-tools that make your life easy <span class="parens">(and make Java developers hate their choice to learn Java after seeing how much better it is on the Denizen side!)</span>.
+
+One thing to know about `/ex`: every run is its own little script that remembers nothing about the previous ones. If you need several commands in a row to work together, there's `/exs`. It's covered on the [queues](/guides/basics/queues) page, which you'll get to later.
 
 ### Related Technical Docs
 
