@@ -71,7 +71,7 @@ The name of the script here is `my_first_task`. It's at the top of the indentati
 my_first_task:
     type: task
     script:
-    - narrate "This is is task number one!"
+    - narrate "This is task number one!"
 
 my_second_task:
     type: task
