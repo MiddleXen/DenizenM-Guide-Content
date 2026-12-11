@@ -10,7 +10,7 @@ What is Denizen?
 
 In short: Denizen is a scripting language!
 
-A bit longer: Denizen is a plugin for Spigot servers that loads and runs user-written scripts automatically, allowing server owners to quickly and easily customize their server however they please, in a manner similar to developing your own plugins, but ten times faster and ten times easier!
+A bit longer: Denizen is a plugin for Paper servers that loads and runs user-written scripts automatically, allowing server owners to quickly and easily customize their server however they please, in a manner similar to developing your own plugins, but ten times faster and ten times easier!
 
 ### Let's Be Semi-Formal About It
 

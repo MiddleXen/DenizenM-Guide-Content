@@ -200,7 +200,7 @@ buttons:
             2: <discord_button.with[id].as[second].with[label].as[No, click me!].with[style].as[secondary]>
         2:
             1: <discord_button.with[id].as[secondrow_first].with[label].as[This row's better!].with[style].as[danger]>
-            2: <discord_button.with[id].as[https://denizenscript.com].with[label].as[This column's best!].with[style].as[link]>
+            2: <discord_button.with[id].as[https://denizenm-meta.middlexen.dev].with[label].as[This column's best!].with[style].as[link]>
     - ~discordmessage id:mybot channel:<server.flag[discord_botspam]> rows:<[buttons]> Buttons!
 ```
 
@@ -278,5 +278,4 @@ mood_menu:
 - [Команды dDiscordBot](https://denizenm-meta.middlexen.dev/Docs/Commands/discor)
 - [Теги dDiscordBot](https://denizenm-meta.middlexen.dev/Docs/Tags/discor)
 - [События dDiscordBot](https://denizenm-meta.middlexen.dev/Docs/Events/discord)
-- [GitHub dDiscordBot](https://github.com/DenizenScript/dDiscordBot)
 - [Документация Discord API](https://discord.com/developers/docs/reference)

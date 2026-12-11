@@ -202,7 +202,7 @@ UberSword:
 }
 ```
 
-2. Поместите картинки в `assets/examplepack/textures/samplefolder/` (тестовые картинки: [sampleimage.png](https://github.com/DenizenScript/Denizen-Beginners-Guide/raw/master/source/guides/non-denizen/images/denizen_pack_image.png), [sampleimage2.png](https://github.com/DenizenScript/Denizen-Beginners-Guide/raw/master/source/guides/non-denizen/images/denizen_pack_image2.png)). Все имена папок и файлов должны быть в нижнем регистре латиницей.
+2. Поместите картинки в `assets/examplepack/textures/samplefolder/` (тестовые картинки: [sampleimage.png](images/denizen_pack_image.png), [sampleimage2.png](images/denizen_pack_image2.png)). Все имена папок и файлов должны быть в нижнем регистре латиницей.
 3. Проверьте в игре: `/ex narrate <&font[examplepack:examplefont]>ab` (вернуть стандартный шрифт: `<&font[minecraft:default]>`).
 
 ![](images/custom_font_demo.png)
@@ -262,7 +262,7 @@ UberSword:
 }
 ```
 
-Референсы: [space.png](https://github.com/DenizenScript/Denizen-Beginners-Guide/raw/master/source/guides/non-denizen/images/space.png), [vanilla_inventory_reference.png](https://github.com/DenizenScript/Denizen-Beginners-Guide/raw/master/source/guides/non-denizen/images/vanilla_inventory_reference.png), [custom_inventory.png](https://github.com/DenizenScript/Denizen-Beginners-Guide/raw/master/source/guides/non-denizen/images/custom_inventory.png).
+Референсы: [space.png](images/space.png), [vanilla_inventory_reference.png](images/vanilla_inventory_reference.png), [custom_inventory.png](images/custom_inventory.png).
 
 Подключение в `inventory`-скрипте:
 
@@ -284,7 +284,7 @@ example_gui:
 
 ![](images/example_inv_demo.png)
 
-Ещё пример ([скачать шаблон](https://github.com/DenizenScript/Denizen-Beginners-Guide/raw/master/source/guides/non-denizen/images/awful_inv_demo.png)):
+Ещё пример ([скачать шаблон](images/awful_inv_demo.png)):
 
 ![](images/masterpiece_inv.png)
 

@@ -78,11 +78,11 @@ To test that it worked, you can walk around the room and type `/ex narrate <play
 
 ### Convenience Script
 
-You're probably thinking: "**that's such an awkward way of doing it, I want a magic wand to just click and be done**" and you're in luck! This is Denizen after all, noting areas involves tags and commands, this is a problem easily solved by a script. In fact, being such a common request, there's a high quality premade script to do exactly this - give you a magic wand to click and note areas with. You can download it [here from the Denizen forum resources section](https://forum.denizenscript.com/resources/area-selector-tool.1/).
+You're probably thinking: "**that's such an awkward way of doing it, I want a magic wand to just click and be done**" and you're in luck! This is Denizen after all, noting areas involves tags and commands, this is a problem easily solved by a script. A wand script lets you click two corners and have the area ready. You can write one yourself once you know the basics, or ask for a ready-made one on the [DenizenM Discord](https://discord.gg/F2nftfP3nq).
 
 ![](images/cuboid_wand.png)
 
-To use it, simply download the `.dsc` file and put it in your scripts folder. Give the file a look-through in your script editor if you'd like, to see what's it doing, how it does it, etc. When you're ready, go into your server and type `/ex reload` to load the script, then `/seltool` to get the magic wand. You can then left click any block to start a selection, and right click to expand it. It will automatically create particle highlights to show you the selected region thus far. When you have an area selected, type `/selnote myareaname`. You now have a noted cuboid named `myareaname`.
+A wand like that usually works like this: left click sets the first corner, right click the second, particles highlight the borders, and a separate command saves the selection with `note`. But even without a wand, it's all a single `/ex` line, as shown above.
 
 #### Using An Area Note
 
@@ -121,7 +121,7 @@ Limiting events in this way is useful for countless scenarios. You can use it to
 
 Ellipsoid notes work larger the same as cuboids, they're just rounder. Also unlike cuboids, ellipsoids values can have decimal points on them.
 
-I'll cut to the chase here, you can basically do all the same things, just use the word `ellipsoid` instead of `cuboid`. If you use the premade script linked above, just use `/seltool ellipsoid` or `/etool` to get the wand, left click to start, right click to expand, and `/selnote` to make a note of it.
+I'll cut to the chase here, you can basically do all the same things, just use the word `ellipsoid` instead of `cuboid`. The easiest way is to create an ellipsoid around yourself: stand in the center of the area and run `/ex note <player.location.to_ellipsoid[5,3,5]> as:mylake`. The three numbers are the size along X, Y and Z: here the area reaches 5 blocks to the sides and 3 up and down.
 
 ![](images/ellipsoid_note.png)
 
@@ -133,7 +133,7 @@ Polygons are a little bit more complicated. Polygons are defined by a minimum an
 
 Outside of their complicated formation, they're otherwise used the same as cuboids and ellipsoids - there are commands and tags that operate with polygons, and any event input that takes an "area" accepts a polygon just the same as an ellipsoid or a cuboid.
 
-If you use the premade selector tool script, you can use `/seltool polygon` or `/ptool` to get the wand, then left click the first corner of a region, and right click each additional corner. Be careful which blocks you select, make sure you keep moving in a single rotational direction (clockwise or counter-clockwise) around the area, make sure you don't turn backwards or bend in on yourself, don't keep going past the start point. Once you've placed at least 3 corners, particles will start appearing. If you want to expand the polygon up or down, simply fly to the height you need and use `/selheight`. If this is all confusing... well just give it a try and experiment a little, you'll probably understand after you've tried it and see the particle boundaries of your region. If you get lost, don't be afraid to join the [Discord](https://discord.gg/Q6pZGSR) and ask for help.
+You can write a polygon down directly by coordinates: the world, the minimum and maximum height, then an X and Z pair for each corner. For example, `/ex note <polygon[world,60,80,0,0,20,0,20,10,0,15]> as:myarea` creates a shape from height 60 to 80 with corners at (0,0), (20,0), (20,10) and (0,15). List the corners in order, going around the area in one direction - clockwise or counter-clockwise. If you get lost, don't be afraid to join the [Discord](https://discord.gg/F2nftfP3nq) and ask for help.
 
 ![](images/polygon_note.png)
 
@@ -190,6 +190,3 @@ If you want to read some more about notable objects, here are a few technical gu
 
 - [Note command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/note)
 - [Inventory script containers doc](https://denizenm-meta.middlexen.dev/Docs/Languages/inventory%20script%20containers)
-- [Cuboid selector wand script](https://forum.denizenscript.com/resources/cuboid-selector-tool.1/)
-- [Ellipsoid selector wand script](https://forum.denizenscript.com/resources/ellipsoid-selector-tool.3/)
-- [Polygon selector wand script](https://forum.denizenscript.com/resources/polygon-selector-tool.2/)

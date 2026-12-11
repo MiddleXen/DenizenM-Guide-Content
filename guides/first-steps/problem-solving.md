@@ -36,13 +36,18 @@ In other cases, the error message will identify the rough problem but not necess
 
 Sometimes a problem is too confusing to figure out, other times you just need another set of eyes to look at your script to spot something obvious that you've merely glazed over.
 
-In these cases, the best place to be is [the Discord](https://discord.gg/Q6pZGSR). The Discord has an open support channel (`#denizen`) where you can ask for help from other Denizen users. It also has several chat bots that can search documentation (check `!help`), and much more in the bot usage channel (`#bot-spam`).
+In these cases, the best place to be is the [DenizenM Discord](https://discord.gg/F2nftfP3nq), where you can ask other scripters for help.
 
-[![](images/thediscord.png)](https://discord.gg/Q6pZGSR)
+[![](images/thediscord.png)](https://discord.gg/F2nftfP3nq)
 
-When asking for help with a script, it's usually best to provide a link to your script through the [script sharing paste service](https://paste.denizenscript.com/), and a copy of your debug log - which you can record by typing `/denizen debug -r` in-game, then running the script, then typing `/denizen submit` - it will generate a link to a recorded copy of the debug logs for your script, that you can post alongside the script link for helpers to look through.
+When asking for help with a script, attach two files to your message:
 
-When you join the Discord, before you post anything, be sure to read the rules (in the `#rules`) channel to make sure you don't start off on the wrong foot. The discord is generally pretty chill and friendly, but the rules will be enforced <span class="parens">(lightly, that is - a simple accident isn't going to get you banned or anything, don't worry. Most caught rule breaks will just have a warning recorded... not much more will happen except to users that repeatedly break the same rules over and over)</span>.
+1. The script itself, the `.dsc` file from `plugins/Denizen/scripts`. You can just drag it into the Discord window.
+2. The server log, the `logs/latest.log` file in your server folder. Run the script first so the problem happens again: then all the debug output, errors included, will be in that file.
+
+With the script and the log, helpers won't have to guess what's going on.
+
+When you join the Discord, before you post anything, be sure to read the server rules. The Discord is generally pretty chill and friendly, but the rules will be enforced <span class="parens">(lightly, that is - a simple accident isn't going to get you banned or anything, don't worry)</span>.
 
 Be prepared, however, for some potential tough-love support with fixing particularly messy scripts. If you post a script full of errors, you're likely to see a helper reply with a long angry-looking listing of every single problem and how to fix it. Don't read too much into the tone <span class="parens">(remember that text based conversations can often lose the intended tone, and tend to come across sounding more negative than was meant)</span> - we do long breakdowns because we want you to learn and achieve the best scripting you can. If we were actually angry or anything like that at you, we probably wouldn't be replying at all.
 
@@ -53,4 +58,3 @@ If you want to read a lot more about problem solving, here are a few technical g
 Note: most users, especially those learning from the Denizen for the first time, should just continue on to the next guides page. These references might be of interest to later come back to after you've learned Denizen as far as this guide teaches.
 
 - [Denizen debug command command language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/denizen%20debug%20command)
-- [Denizen submit command language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/denizen%20submit%20command)

@@ -23,11 +23,11 @@
 
 Инструкция ориентирована на Windows, но для Linux и macOS шаги почти те же.
 
-- **Шаг 0: Установите Java.** Скачайте [OpenJDK 21](https://adoptium.net/?variant=openjdk21) <span class="parens">(для Linux/macOS установите OpenJDK 21 через пакетный менеджер вашей системы)</span>. При установке в Windows включите опции «Add to PATH» и «Set JAVA_HOME variable». Требуемая версия Java зависит от версии Minecraft (актуальные версии используют JDK 21, чуть более старые — JDK 17).
+- **Шаг 0: Установите Java.** Нужная версия Java зависит от версии сервера: для Paper `1.21.11` нужна Java 21, для версий `26.x` — Java 25. Скачать её можно с сайта [Adoptium](https://adoptium.net/) <span class="parens">(на Linux и macOS её проще поставить через пакетный менеджер системы)</span>. При установке на Windows включите пункты «Add to PATH» и «Set JAVA_HOME variable».
 
 ![](images/javainstall.png)
 
-- **Шаг 1: Скачайте ядро сервера.** Рекомендуем Paper — это оптимизированный форк Spigot, который скачивается в один клик: [Скачать Paper](https://papermc.io/downloads). При желании можно собрать Spigot через [BuildTools](https://www.spigotmc.org/wiki/buildtools/).
+- **Шаг 1: Скачайте ядро сервера.** DenizenM работает только на Paper <span class="parens">(или его форках вроде Purpur)</span>, Spigot не подойдёт. Paper скачивается в один клик: [Скачать Paper](https://papermc.io/downloads). Выберите версию `1.21.11` или новее.
 
 Удобно переименовать скачанный файл в `paper.jar`, чтобы не менять скрипт запуска при обновлении версии.
 
@@ -45,7 +45,7 @@
 
 ![](images/seteulatotrue.png)
 
-- **Шаг 5: Установите плагины.** Создайте папку `plugins` и положите туда jar-файл Denizen (и Citizens при необходимости). Для тестового сервера подойдёт [Dev-сборка Denizen](https://ci.citizensnpcs.co/job/Denizen_Developmental/), для боевого — [Релизная сборка](https://ci.citizensnpcs.co/job/Denizen/).
+- **Шаг 5: Установите плагины.** Создайте папку `plugins` и положите туда jar-файл DenizenM со [страницы релизов](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1/releases) <span class="parens">(подробнее — на странице [Как скачать Denizen](/guides/background/download-denizen))</span>. Если собираетесь работать с NPC, положите туда же [Citizens](https://ci.citizensnpcs.co/job/Citizens2/).
 
 ![](images/denizeninpluginsfolder.png)
 

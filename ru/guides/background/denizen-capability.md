@@ -14,13 +14,12 @@
 
 **Что можно сделать с Denizen, если уделить этому время? Практически всё, что придёт в голову!**
 
-- Подборка качественных открытых скриптов в [разделе ресурсов форума Denizen](https://forum.denizenscript.com/resources/categories/denizen-scripts.1/?prefix_id=2)
-- (Устарело) Менеджер регионов уровня WorldGuard, написанный полностью на Denizen: [Spigot - dRegions](https://www.spigotmc.org/resources/denizen-dregions.26864/)
-- (Устарело) Скрипт всего на ~20 строк, заставляющий факел светиться в руке: [Forums - Denizen Torch Light](https://forum.denizenscript.com/viewtopic.php?f=13&t=8)
+- Менеджер регионов уровня WorldGuard, написанный полностью на Denizen <span class="parens">(dRegions, сейчас уже устарел)</span>.
+- Скрипт всего на ~20 строк, с которым факел в руке освещает всё вокруг:
 
 ![](images/torchlight.png)
 
-- (Устарело) До создания плагина Sentinel та же идея была реализована в виде скрипта Denizen: [Old Repo Archive - dSentry](https://one.denizenscript.com/denizen/repo/entry/0)
+- Плагин охранников-NPC Sentinel до своего появления существовал как скрипт Denizen — dSentry:
 
 ![](images/dsentry.png)
 

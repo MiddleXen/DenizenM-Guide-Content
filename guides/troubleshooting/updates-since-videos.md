@@ -20,7 +20,7 @@ Note that as part of this, the `.yml` file extension is no longer used. Instead,
 
 The tutorial videos showcase some interactions with a bot on IRC - if you've tried to reach this IRC, you've already seen the messages that we moved to Discord. You're probably also aware of that if you got to this guide.
 
-But, just in case you haven't yet seen it - we're on Discord, so [join us there!](https://discord.gg/Q6pZGSR). We provide human support and bot-assisted searches/script-checking/etc. there.
+But, just in case you haven't yet seen it - we're on Discord, so [join us there!](https://discord.gg/F2nftfP3nq). We provide human support and bot-assisted searches/script-checking/etc. there.
 
 ### Colon Syntax
 

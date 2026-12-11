@@ -12,7 +12,7 @@ Denizen и Citizens
 
 - В Denizen есть множество команд, тегов и событий специально для работы с NPC из Citizens.
 - Кроме того, Denizen добавляет полезные инструменты прямо в сам Citizens: например, `/npc mirrorskin` <span class="parens">(NPC отображает скин смотрящего игрока)</span>, `/npc sit`, `/npc sneak`, `/npc invisible`, а также удобные трейты вроде `health` или `fishing`.
-- Оба подхода можно комбинировать — исторически многие функции Citizens вроде [установки скина по URL](https://forum.denizenscript.com/viewtopic.php?f=13&t=241) или [привязки команд по ПКМ](https://forum.denizenscript.com/viewtopic.php?f=13&t=149) сначала появились как скрипты Denizen <span class="parens">(сейчас они уже встроены в Citizens)</span>.
+- Оба подхода можно комбинировать — исторически многие функции Citizens вроде установки скина по ссылке на картинку или команд, которые NPC выполняет по ПКМ, сначала появились как скрипты Denizen <span class="parens">(сейчас они уже встроены в Citizens)</span>.
 
 ### Квесты
 

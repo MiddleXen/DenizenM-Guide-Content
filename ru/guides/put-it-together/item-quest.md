@@ -17,8 +17,6 @@
 
 Возможно, его будет удобнее читать в [редакторе скриптов](/guides/first-steps/script-editor), чем на этой странице.
 
-Также доступна [ссылка на скрипт на Pastebin](https://paste.denizenscript.com/View/89670).
-
 ```dscript_green
 # | Как использовать этот скрипт:
 # /npc create Questy McQuestface

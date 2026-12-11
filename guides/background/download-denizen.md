@@ -8,26 +8,26 @@ How Do I Download Denizen?
 
 ### Requirements
 
-Before you use Denizen at all, there is one basic requirement: You need to be running a Spigot server on a recent minecraft version.
+This guide is written for DenizenM, a build of Denizen for Paper servers. To use it, you need two things.
 
-That means a Spigot server or fork thereof (like Paper), as opposed to a vanilla server, a Forge server, or some other platform.
+**A Paper server.** Paper itself or a fork of it, like Purpur. A vanilla server, Forge, Fabric, and even Spigot won't work: DenizenM runs on Paper only.
 
-What constitutes a "recent version" changes with time of course, but generally that means the current version of minecraft - but if you're one or two major versions behind, that's fine. Note that you must always be on the latest *minor* version though. Minecraft versions are of the format `1.major.minor`, so for example in `1.15.2`, `15` is major and `2` is minor. If `1.15.2` is the current latest version, then `1.15.2` is a good version, but `1.15.1` is unsupported, and `1.15` (implied `.0`) is also unsupported. `1.14.4` (ie, latest minor version of the previous major version) is also supported. Major versions older than this are also supported sometimes.
+**A recent Minecraft version.** DenizenM supports Paper `1.21.11`, `26.1.2`, `26.2`, `26.3` and `26.4`. Versions below `1.21.11` are not supported. The list changes with new releases; the current one is always in the project description on [GitHub](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1).
 
-At time of writing, the supported versions are `1.21.1`, `1.20.6`, `1.19.4`, `1.18.2`, `1.17.1`. Note that these versions are just examples, and this page will not necessarily be updated with new Minecraft releases. Check the Discord's news and changelog channels for information about current version support.
+The server also needs the right Java version: Java 21 for `1.21.11`, Java 25 for the `26.x` versions. How to install it is covered on the [test server](/guides/first-steps/local-test-server) page.
 
-### Chocolate Or Vanilla?
+### Where To Download
 
-Denizen downloads come in two "flavors": Release, and Development.
+All DenizenM builds are published on GitHub, on the releases page:
 
-Release builds are expected to be stable and reliable, while dev builds are expected to be unstable and potentially even have major server-breaking issues in some builds.
+[Download DenizenM](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1/releases)
 
-Generally, your main public/live server should use only the release builds. Your test/dev servers *can* use dev builds, but are often better off running release builds. If you choose to use a dev build on your test server, you are expected to update the build every few days at most - if you ask for help on our support channels while running a dev build from more than a few days ago, the first thing we'll tell you is to stop running dev builds as they're clearly not for you.
+Open the topmost release, it's the newest one. At the bottom, under "Assets", there's a file like `Denizen-1.3.5-b7316M-DEV.jar`. Download it and put it into your server's `plugins` folder. Despite the `DEV` in the name, it's a regular build meant for real use.
 
-[Release Builds Can Be Downloaded Here](https://ci.citizensnpcs.co/job/Denizen/)
+Update regularly: new builds fix bugs, and if you ask for help with a script, the first question will be which version you're on. You can check it with `/version Denizen`.
 
-[Developmental Builds Can Be Downloaded Here](https://ci.citizensnpcs.co/job/Denizen_Developmental/)
+### Add-Ons
 
-### Don't Touch That Spigot Resource
+Many scripts work with NPCs, which needs the [Citizens](https://ci.citizensnpcs.co/job/Citizens2/) plugin. It's not required, but you can't do the NPC sections without it.
 
-We maintain a Spigot Resources [here](https://www.spigotmc.org/resources/denizen.21039/) page for the sake of public visibility, but it is not updated often and its builds should not be used. Updates are only pushed to Spigot for the purpose of keeping the resource page alive.
+DenizenM also works right away with the [Denizen Utilities](https://modrinth.com/plugin/denizen-utilities) and [Denizen Reflect](https://modrinth.com/plugin/denizen-reflect) add-ons. This guide doesn't need them.

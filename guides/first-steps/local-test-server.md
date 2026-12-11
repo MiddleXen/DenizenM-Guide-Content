@@ -27,11 +27,11 @@ It's pretty simple! Let's go through the steps...
 
 **Fair warning** that this guide is focused on Windows PCs, as they are the most common (but will note differences for other OS's where applicable).
 
-- **Step 0: Install Java.** You might not already have Java installed on your PC - if not, you'll need to have it installed. You can download [OpenJDK 21 from here](https://adoptium.net/?variant=openjdk21). <span class="parens">(for Linux/Mac, just google how to download OpenJDK 21 for your specific OS/Distro)</span>. When installing, make sure to enable the options "Add to PATH" and "Set JAVA_HOME variable". Note that the correct Java version to install depends on your Minecraft server version. Current versions use JDK 21, in recent previous versions JDK 17 was used, in the distance past Java 8 used to be the usual version.
+- **Step 0: Install Java.** You might not have Java installed on your PC yet. The version you need depends on your server version: Paper `1.21.11` needs Java 21, the `26.x` versions need Java 25. You can download it from [Adoptium](https://adoptium.net/) <span class="parens">(on Linux and Mac it's easier to install it through your system's package manager)</span>. When installing on Windows, make sure to enable the options "Add to PATH" and "Set JAVA_HOME variable".
 
 ![](images/javainstall.png)
 
-- **Step 1: Download a server jar.** Conventionally, this would be Spigot ... however, Spigot is a bit of a pain to get downloaded properly. You can read the [BuildTools Wiki Page](https://www.spigotmc.org/wiki/buildtools/) if you want to do that, but I recommend instead just using Paper, which is an easy click-to-download - [Download Paper here](https://papermc.io/downloads) - For reference, Paper is a fork of Spigot designed to run more efficiently, with the added benefit of being way easier to get started. 99% of the time, Paper and Spigot jars are effectively interchangeable without issue.
+- **Step 1: Download a server jar.** DenizenM runs on Paper only <span class="parens">(or Paper forks like Purpur)</span>, Spigot won't work. Paper is an easy click-to-download: [Download Paper here](https://papermc.io/downloads). Pick version `1.21.11` or newer.
 
 Note also that many users like to rename the jar to `paper.jar` <span class="parens">(ie, remove the version from the filename)</span> to avoid having to alter the launch script you'll make in step 3.
 
@@ -49,7 +49,7 @@ Note also that many users like to rename the jar to `paper.jar` <span class="par
 
 ![](images/seteulatotrue.png)
 
-- **Step 5: Add the plugins.** Create a `plugins` folder if you don't already have one, and download the latest jar file for Denizen, Citizens, etc. <span class="parens">(any plugins you want to include)</span> and place them into that folder. For your test server, you'll probably want to install the latest [Developmental Build of Denizen](https://ci.citizensnpcs.co/job/Denizen_Developmental/) - though for your production server, you'll generally want the latest [Release Build of Denizen](https://ci.citizensnpcs.co/job/Denizen/).
+- **Step 5: Add the plugins.** Create a `plugins` folder if you don't already have one, and put the DenizenM jar from the [releases page](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1/releases) into it <span class="parens">(see [How Do I Download Denizen?](/guides/background/download-denizen) for details)</span>. If you plan to work with NPCs, put [Citizens](https://ci.citizensnpcs.co/job/Citizens2/) there too.
 
 ![](images/denizeninpluginsfolder.png)
 

@@ -30,12 +30,11 @@ Denizen относится именно ко второй категории: в
 
 ### Denizen с открытым исходным кодом?
 
-Да, Denizen полностью свободен и открыт (FOSS). Исходные коды основных проектов на GitHub:
-- [Denizen (Spigot)](https://github.com/DenizenScript/Denizen)
-- [Denizen-Core](https://github.com/DenizenScript/Denizen-Core)
-- [Репозиторий этого руководства (DenizenM Guide Content)](https://github.com/MiddleXen/DenizenM-Guide-Content)
-- [DenizenMetaBot (Discord-бот мета-документации)](https://github.com/DenizenScript/DenizenMetaBot)
-- [Расширение Denizen для VS Code](https://github.com/DenizenScript/DenizenVSCode)
+Да, Denizen полностью свободен и открыт (FOSS), и DenizenM тоже. Исходный код на GitHub:
+- [DenizenM (плагин для Paper)](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1)
+- [DenizenM-Core (ядро)](https://github.com/Energobro/DenizenM-Core)
+- [Это руководство](https://github.com/MiddleXen/DenizenM-Guide-Content)
+- [Расширение refined DenizenScript для VS Code](https://github.com/Humususus/refined-denizenScript)
 
 ### Можно ли сделать Pull Request?
 
