@@ -50,16 +50,38 @@ To see the full current config, rename the old file (to `config_old.yml`, for ex
 
 ### Debugging: The `Debug` Section
 
-#### `Show`: Don't Turn It Off
+#### `Show`: Best Turned Off On A Live Server
 
 ```dscript_blue
 Debug:
-    Show: true
+    Show: false
 ```
 
-This setting decides whether Denizen debug can appear in the console at all. You almost never want it off: error messages disappear along with the debug, and any problem in your scripts becomes invisible. If you do turn it off, Denizen will warn in the console every time the config loads that this is almost certainly a mistake.
+This setting decides whether Denizen debug can appear in the console at all. Debug isn't free: for every command and every tag, Denizen builds and prints a line of text. With a handful of scripts you won't notice. But on a live server with lots of scripts and players, debug can eat a noticeable share of performance. So on a live server it's recommended to turn it off: `Show: false`.
 
-If debug output gets in the way, turn it off for the specific scripts that already work, using the `debug: false` key in the script itself. More on that on the [Problem Solving](/guides/first-steps/problem-solving) page.
+On a test server, keep `Show: true`. There you need debug all the time: without it you can't see what a script is doing or where it breaks.
+
+When something goes wrong on the live server, you don't have to edit the config. The `/denizen debug` command toggles debug on the fly, until the next config reload or restart. Turn it on, reproduce the problem, read the console, turn it off.
+
+Keep two things in mind:
+
+- With `Show: false`, *error messages* don't reach the console either. The error is still there, you just can't see it.
+- On startup Denizen prints a warning that debug is disabled and that this is "almost always a mistake". On a live server where you did it on purpose, you can ignore it.
+
+To keep catching errors with debug off, use the `script generates error` event. It fires on every script error regardless of this setting. For example, this writes errors to a separate file:
+
+```dscript_green
+error_logger:
+    type: world
+    debug: false
+    events:
+        on script generates error:
+        - log "<context.script.name.if_null[unknown]> line <context.line.if_null[?]>: <context.message.strip_color>" file:plugins/Denizen/logs/errors.log
+```
+
+Then a look at `plugins/Denizen/logs/errors.log` tells you which script failed and on which line, and you can turn on `/denizen debug` to dig in.
+
+If you only want to silence specific scripts that already work, use the `debug: false` key in the script itself. More on that on the [Problem Solving](/guides/first-steps/problem-solving) page.
 
 #### The Rest Of The Debug Settings
 
@@ -67,7 +89,7 @@ If debug output gets in the way, turn it off for the specific scripts that alrea
 - `Ex command help`: whether `/ex` reminds you to check the debug for details.
 - `Line length`: the max length of a line of debug output. Shorten it if long lines make your console hard to read.
 - `Limit per tick`: how many debug messages can appear in one tick before Denizen starts dropping them. It's a safeguard against debug output itself freezing the server.
-- `Container default`: the `debug:` value for scripts that don't set one. Best left at `true`.
+- `Container default`: the `debug:` value for scripts that don't set one. Set it to `false` and only scripts with `debug: true` show debug.
 - `Prefix`: text put in front of every debug line. Handy for telling Denizen output apart from other plugins.
 - `Show loading info`: print in detail which scripts loaded. Useful when you're not sure whether a file was picked up.
 
