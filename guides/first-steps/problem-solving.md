@@ -38,6 +38,8 @@ Sometimes a problem is too confusing to figure out, other times you just need an
 
 In these cases, the best place to be is the [DenizenM Discord](https://discord.gg/F2nftfP3nq), where you can ask other scripters for help.
 
+[![](images/denizenm_discord.png)](https://discord.gg/F2nftfP3nq)
+
 When asking for help with a script, attach two files to your message:
 
 1. The script itself, the `.dsc` file from `plugins/Denizen/scripts`. You can just drag it into the Discord window.

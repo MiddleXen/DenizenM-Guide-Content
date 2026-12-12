@@ -42,6 +42,8 @@
 
 Для этого есть [Discord DenizenM](https://discord.gg/F2nftfP3nq). Там можно задать вопрос и получить помощь от других скриптеров.
 
+[![](images/denizenm_discord.png)](https://discord.gg/F2nftfP3nq)
+
 Когда просите помочь со скриптом, приложите к сообщению два файла:
 
 1. Сам скрипт — файл `.dsc` из папки `plugins/Denizen/scripts`. Его можно просто перетащить в окно Discord.
