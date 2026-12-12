@@ -191,7 +191,9 @@ The data actions that can be used with ListTag values are:
 - `<-` removes an existing value from the list. For example: `- define mydef:<-:old_value`
 - `|` splits the input list into the original list. For example: `- define mydef:|:a|b|c`
 
-For the sake of ensuring you understand what each of these do, considering write a task script that performs the example changes on an existing definition and observing the result.
+Two handy details. If the definition doesn't exist yet, `:->:` creates the list by itself and puts the value in it, so you don't need a `- define mydef <list>` beforehand. And `:++` on a definition that doesn't exist starts from zero and gives `1`.
+
+To make sure you understand what each of these do, consider writing a task script that performs the example changes on an existing definition and observing the result.
 
 ```dscript_blue
 data_actions_test:
@@ -214,6 +216,8 @@ You can also use the `define` command (and the special-case variant, the `define
 ### Other Definition Sources
 
 As an added note, be aware that there are some things that create definitions other than the `define` command, including [loops](/guides/basics/loops), some various commands <span class="parens">(like shoot)</span> that will say when they create a definition in the relevant command's documentation, and sometimes external plugins that hook into Denizen.
+
+> **In DenizenM:** there's `~define`. With it, the value is worked out on a separate thread without loading the server, while the script waits for the result and then carries on. For example, `- ~define result <[huge_list].parse_tag[<[parse_value].to_uppercase>]>`. But handing the result back to the script costs up to one tick <span class="parens">(50 ms)</span>, so `~define` only makes sense for genuinely heavy work, like processing huge lists. A plain `define` with a simple tag takes microseconds, and the `~` would only hurt it. Also, not every tag can be worked out on a separate thread. If a tag needs the server's main thread, DenizenM hands it over there by itself: the script works, but nothing is gained. Which tags are safe is shown in the "Async Safety" row of each tag on the documentation site.
 
 ### Related Technical Docs
 
