@@ -185,10 +185,10 @@ Materials with properties, when parsed by a tag like `<player.cursor_on.material
 
 #### Entity Properties
 
-Entities have properties too! Entity properties can be read and modified just like material properties, and you can see a list of all of an entity's properties with the `<EntityTag.describe>` tag. For example, here's a sample output of `/ex narrate <player.target.describe>` when targeting a sheep modified by our color script:
+Entities have properties too! Entity properties can be read and modified just like material properties, and you can see a list of all of an entity's properties with the `<EntityTag.describe>` tag. For example, `/ex narrate <player.target.describe>` when targeting a sheep modified by our color script returns a very long line. Shortened, it looks roughly like this:
 
 ```
-e@sheep[age=0;has_ai=true;is_aware=true;color=orange;equipment=li@i@air|i@air|i@air|i@air|;health_data=8/8;speed=0.23]
+e@sheep[age=0;aggressive=false;has_ai=true;...;color=orange;...]
 ```
 
 As you can see above, all of the data about the sheep is captured by Denizen and output in the format of an EntityTag with various properties. Each property is separated by a semicolon, and the data stored in each property varies based on the nature of the property. 
