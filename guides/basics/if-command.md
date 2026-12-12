@@ -79,7 +79,17 @@ this is fine, as you will never have both `<` and `>` in a single argument of a 
 
 <hr>
 
-- `matches` for advanced-matcher checks, like `- if <player.item_in_hand> matches diamond_sword:`
+- `matches` for advanced-matcher checks, like `- if <player.item_in_hand> matches *_sword:`, which passes for any sword.
+
+<hr>
+
+You can put a `!` in front of any of these words too, and the comparison flips: `- if <[fruit]> !in apple|pear:`, `- if <player.item_in_hand> !matches *_sword:`.
+
+#### Two Things Worth Knowing
+
+**Letter case doesn't matter.** `- if <player.name> == steve:` passes for `Steve` and for `STEVE` too. Same for `in` and `contains`: `- if Apple in apple|pear:` passes.
+
+**`==` compares as text, not as numbers.** To it, `10` and `10.0` are different values, so `- if 10 == 10.0:` does *not* pass. Usually this doesn't get in the way: tags like `<player.health>` return numbers without extra zeros. But when comparing numbers that came out of calculations, `>=` and `<=` are safer: they compare actual numbers.
 
 ### Combining Conditions: The Venti Mocha Frap With Extra Sugar and No Cream
 
