@@ -13,5 +13,6 @@
     denizen-capability
     denizen-citizens
     download-denizen
+    config
     new-user-faq
 ```
