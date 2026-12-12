@@ -63,7 +63,7 @@ my_lightning_task:
     - narrate "no more lightning"
 ```
 
-The narrate will now say "you have been struck by lightning 1 times!", "you have been struck by lightning 2 times!", etc. up to 5.
+The narrate will now say "you have been struck by lightning 1 times!", "you have been struck by lightning 2 times!", etc. up to 5. If you leave off `as:`, the repeat number is still available as `<[value]>`.
 
 ### The Foreach Command
 
@@ -80,7 +80,7 @@ my_cow_task:
     - repeat <[cows].size> as:index:
         - define cow <[cows].get[<[index]>]>
         - narrate "There's a cow just <[cow].location.distance[<player.location>].round> blocks away!"
-        - playeffect effect:fireworks_spark at:<[cow].location> visibility:50 quantity:100 data:0 offset:3
+        - playeffect effect:firework at:<[cow].location> visibility:50 quantity:100 offset:3
 ```
 
 However, there is a much better way using the `foreach` command.
@@ -101,12 +101,12 @@ my_cow_task:
     script:
     - foreach <player.location.find_entities[cow].within[30]> as:cow:
         - narrate "There's a cow <[cow].location.distance[<player.location>].round> blocks away!"
-        - playeffect effect:fireworks_spark at:<[cow].location> visibility:50 quantity:100 data:0 offset:3
+        - playeffect effect:firework at:<[cow].location> visibility:50 quantity:100 offset:3
 ```
 
 Try this in-game via `/ex run my_cow_task` while standing near some cows.
 
-Much better. Most notably, we don't have have to get the entry `cow` from the list: it's already defined.
+Much better. Most notably, we don't have to get the entry `cow` from the list: it's already defined. If you leave off `as:`, the entry is in `<[value]>`.
 
 Additionally, foreach has a built-in definition of `<[loop_index]>` that keeps track of how many times it has looped. For an example of using that:
 
@@ -116,7 +116,7 @@ my_cow_task:
     script:
     - foreach <player.location.find_entities[cow].within[30]> as:cow:
         - narrate "<[loop_index]> - There's a cow <[cow].location.distance[<player.location>].round> blocks away!"
-        - playeffect effect:fireworks_spark at:<[cow].location> visibility:50 quantity:100 data:0 offset:3
+        - playeffect effect:firework at:<[cow].location> visibility:50 quantity:100 offset:3
 ```
 
 The narrate will now be prefaced with a "1- ", "2- ", etc. as the loop goes on.
@@ -179,7 +179,7 @@ my_cow_task:
     script:
     - foreach <player.location.find_entities[cow].within[30]> as:cow:
         - narrate "There's a cow <[cow].location.distance[<player.location>].round> blocks away!"
-        - playeffect effect:fireworks_spark at:<[cow].location> visibility:50 quantity:100 data:0 offset:3
+        - playeffect effect:firework at:<[cow].location> visibility:50 quantity:100 offset:3
         - if <[cow].is_baby>:
             - narrate "omg its a baby!!"
             - foreach stop
@@ -198,7 +198,7 @@ my_cow_task:
     - foreach <player.location.find_entities[cow].within[30]> as:cow:
         - if !<[cow].is_baby>:
             - narrate "<[loop_index]> - There's a cow just <[cow].location.distance[<player.location>].round> blocks away!"
-            - playeffect effect:fireworks_spark at:<[cow].location> visibility:50 quantity:100 data:0 offset:3
+            - playeffect effect:firework at:<[cow].location> visibility:50 quantity:100 offset:3
 ```
 
 You could instead use `next`:
@@ -211,7 +211,7 @@ my_cow_task:
         - if <[cow].is_baby>:
             - foreach next
         - narrate "There's a cow <[cow].location.distance[<player.location>].round> blocks away!"
-        - playeffect effect:fireworks_spark at:<[cow].location> visibility:50 quantity:100 data:0 offset:3
+        - playeffect effect:firework at:<[cow].location> visibility:50 quantity:100 offset:3
 ```
 
 ### Related Technical Docs
