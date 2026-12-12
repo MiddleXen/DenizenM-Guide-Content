@@ -129,7 +129,7 @@ list_ok:
     - run show_list def.items:<[fruits]>
 ```
 
-Теперь `items` получает весь список целиком. <span class="parens">(Если очень хочется именно `def:`, можно завернуть список ещё в один: `def:<list_single[<[fruits]>]>`. Но `def.items:` проще.)</span>
+Теперь `items` получает весь список целиком. <span class="parens">(Если очень хочется именно `def:`, можно завернуть список ещё в один: `def:<list.include_single[<[fruits]>]>`. Но `def.items:` проще.)</span>
 
 ### Скрипт не ждёт: `~run`
 

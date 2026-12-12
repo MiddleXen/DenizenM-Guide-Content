@@ -129,7 +129,7 @@ list_ok:
     - run show_list def.items:<[fruits]>
 ```
 
-Now `items` gets the whole list. <span class="parens">(If you really want to use `def:`, you can wrap the list in another list: `def:<list_single[<[fruits]>]>`. But `def.items:` is simpler.)</span>
+Now `items` gets the whole list. <span class="parens">(If you really want to use `def:`, you can wrap the list in another list: `def:<list.include_single[<[fruits]>]>`. But `def.items:` is simpler.)</span>
 
 ### The Script Doesn't Wait: `~run`
 
