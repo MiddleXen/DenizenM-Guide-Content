@@ -91,7 +91,7 @@ toggler_task:
         - narrate "Enabled your toggle."
 ```
 
-The above example script, when ran via `/ex run toggler_task`, will toggle the flag `my_first_toggle` on or off, by removing it or setting it <span class="parens">(if you have no value to give, you can just leave the value off from the flag command)</span>, using the `has_flag` tag to determine whether to add or remove it.
+The above example script, when ran via `/ex run toggler_task`, will toggle the flag `my_first_toggle` on or off, by removing it or setting it <span class="parens">(if you have no value to give, you can just leave the value off from the flag command, and the flag will hold `true`)</span>, using the `has_flag` tag to determine whether to add or remove it.
 
 As you learn about more features like [player commands](/guides/basics/player-commands), you can use these for simple yet powerful options, like a command that toggles some flag on or off when used, that then ties into some world event that checks if the player has the flag to determine whether to apply some special effect.
 
