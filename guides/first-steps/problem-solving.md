@@ -36,7 +36,7 @@ In other cases, the error message will identify the rough problem but not necess
 
 Sometimes a problem is too confusing to figure out, other times you just need another set of eyes to look at your script to spot something obvious that you've merely glazed over.
 
-In these cases, the best place to be is the [DenizenM Discord](https://discord.gg/F2nftfP3nq), where you can ask other scripters for help.
+In these cases, the best place to be is [our Discord](https://discord.gg/F2nftfP3nq), where you can ask other scripters for help.
 
 [![](images/denizenm_discord.png)](https://discord.gg/F2nftfP3nq)
 

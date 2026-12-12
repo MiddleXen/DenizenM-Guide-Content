@@ -78,7 +78,7 @@ To test that it worked, you can walk around the room and type `/ex narrate <play
 
 ### Convenience Script
 
-You're probably thinking: "**that's such an awkward way of doing it, I want a magic wand to just click and be done**" and you're in luck! This is Denizen after all, noting areas involves tags and commands, this is a problem easily solved by a script. A wand script lets you click two corners and have the area ready. You can write one yourself once you know the basics, or ask for a ready-made one on the [DenizenM Discord](https://discord.gg/F2nftfP3nq).
+You're probably thinking: "**that's such an awkward way of doing it, I want a magic wand to just click and be done**" and you're in luck! This is Denizen after all, noting areas involves tags and commands, this is a problem easily solved by a script. A wand script lets you click two corners and have the area ready. You can write one yourself once you know the basics, or ask for a ready-made one on [our Discord](https://discord.gg/F2nftfP3nq).
 
 ![](images/cuboid_wand.png)
 
