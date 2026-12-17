@@ -1,7 +1,7 @@
 Advanced Scripting
 ------------------
 
-**TODO: Warning about learning the basics before opening this section.**
+This section assumes you already know [Your First Steps](/guides/first-steps/index) and [the basics](/guides/basics/index). If you skipped them, start there: the pages here rely on definitions, flags, loops and lists without explaining them again.
 
 ``` toctree::
     :maxdepth: 1
