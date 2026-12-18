@@ -80,7 +80,7 @@ When you use the `/ex` command to open this inventory script, you should now see
 
 ### So How Do I Make The Buttons Do Things?
 
-To make the buttons actually do something, you need the find important tool for this job: a `world` script, using the [player clicks &lt;item&gt; in &lt;inventory&gt;](https://denizenm-meta.middlexen.dev/Docs/Events/player%20clicks%20in%20inventory) event.
+To make the buttons actually do something, you need the final important tool for this job: a `world` script, using the [player clicks &lt;item&gt; in &lt;inventory&gt;](https://denizenm-meta.middlexen.dev/Docs/Events/player%20clicks%20in%20inventory) event.
 
 This world event has two parameters to fill in: the item, and the inventory. You can probably guess how to fill these, right? Use the name of your inventory script <span class="parens">(in our example, `my_inventory_script`)</span> as the `<inventory>`, and use the name of your item script <span class="parens">(in our example, `big_button_item` and `my_inv_gui_cancel_item`)</span> as the `<item>`.
 
@@ -104,11 +104,13 @@ Yep, it's that simple! That's just about all you need to build your own inventor
 
 ### Going Beyond
 
-To really give your inventory menus some flair, you can take things a step further and make use of [Resource Packs](/guides/non-denizen/resource-packs) to make completely unique visual appearances for buttons, or even the entire menu itself. One common trick is to an image of an entire custom interface background attached to a custom font character, which can then be used as the title of the inventory, to override the inventory's default appearance with the custom image.
+To really give your inventory menus some flair, you can take things a step further and make use of [Resource Packs](/guides/non-denizen/resource-packs) to make completely unique visual appearances for buttons, or even the entire menu itself. One common trick is to attach an image of an entire custom interface background to a custom font character, which can then be used as the title of the inventory, to override the inventory's default appearance with the custom image.
+
+> **In DenizenM:** buttons can also use the new `custom_model_data` format with strings, which is easier to read than numbers, and the menu title can include item icons with `<&sprite[...]>`. Both are covered in [DenizenM Features](/guides/denizenm/new-features).
 
 ### Other Methods
 
-In the introduction of this section, I mentioned there are many different ways to accomplish inventory GUI menus. Some examples of alternates include:
+As mentioned in the introduction, there are many different ways to accomplish inventory GUI menus. Some examples of alternates include:
 - Replacing the `gui: true` with a generic `on player clicks in my_inventory_script:` + `- determine cancelled`, alongside the same for the `drags` event. This is how we used to do it before the `gui` option was added.
 - Replacing the `inventory` script container with a dynamically constructed generic inventory.
 - Replacing the `item` scripts with in-line defined items, like `stone[display=<&c>Button;lore=<&7>Click me!]`
