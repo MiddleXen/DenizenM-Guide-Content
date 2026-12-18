@@ -32,6 +32,17 @@ If you're bringing scripts over from regular Denizen, check these spots:
 - **Clickable text** works for every player right away. In regular Denizen you have to grant the `denizen.clickable` permission; here it's there by default.
 - **`/denizen submit`** is gone. To show someone your debug, send the log file, as described in [Problem Solving](/guides/first-steps/problem-solving).
 - **The `.scriptname` tag** is gone from all objects. For items and entities use `.script.name`.
+- **The "Confirm Command Execution" screen.** Clients on 1.21.6+ show it for every click on text that runs a hidden command. In DenizenM, clickable text from the `clickable` command is sent as a special click instead, so there's no screen and no script has to change. The side effect: those clicks no longer fire `on command` and no longer show up in the console as "issued server command". Typing the command by hand still works as before.
+- **`execute as_server`** returns the command's output in `<entry[name].output>` again, vanilla commands included.
+
+### What's Fixed
+
+A few things that misbehave in regular Denizen work properly here:
+
+- `showfake cancel` with thousands of blocks no longer freezes the server. 16,000 blocks used to take 1.2 seconds, now it's nearly instant.
+- Blocks with contents, like signs and chests, work with `showfake` again.
+- `div` and long chains of math are exact again, and fast.
+- On 26.4, old particle names no longer break `playeffect`, and `reload` no longer fails because another plugin has a recipe 26.4 rejects.
 
 ### Documentation
 

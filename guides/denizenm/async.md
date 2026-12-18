@@ -75,6 +75,8 @@ The only difference is speed:
 
 Whether a given tag is safe is listed in [the documentation](https://denizenm-meta.middlexen.dev) under "Async Safety".
 
+DenizenM can read about 180 more tags off-thread than regular Denizen, right away and without waiting: most entity properties, a player's `client_options`, a world's `gamerule`, most cuboid tags, and a location's `biome` and `highest`.
+
 ### The One Rule
 
 **The first call to the main thread can cost up to a full tick, which is up to 50 ms.** The ones right after it take microseconds.
@@ -117,6 +119,28 @@ The `<queue.async_stats>` tag shows how many times the script went to the main t
 ```
 
 If the waiting takes longer than the work itself, the block is better off removed.
+
+### The Fine Print
+
+**`~define` learns.** DenizenM remembers what each `~` line cost. The first time, it always goes to another thread. If the work turned out tiny, later runs do it right where they are, with no crossing at all. So the first run of a script can be noticeably slower than the rest: when you measure, start from the second one.
+
+**Which thread is running.** `<queue.is_async>` tells you whether the queue is async, and `<util.current_thread>` which thread is reading the tag right now. They don't always agree: inside `~define` the queue is a normal one, but the tag is read on a worker thread.
+
+```dscript_green
+- narrate "<util.current_thread> <queue.is_async>"
+- async:
+    - narrate "<util.current_thread> <queue.is_async>"
+```
+
+The first line shows `Server thread false`, the second something like `Denizen Async #1 true`.
+
+**Don't bounce back and forth.** If you're already in an async queue and start another task, write `run ... async`. A plain `run` brings the work back to the main thread, and an `async:` block inside that task takes it away again: two crossings for nothing.
+
+**How many at once.** Each async queue holds a thread for as long as it lives, `wait` included. So there can be at most 256 of them at a time (`Max queue count` in the config), and any extra ones run on the main thread instead. At 128 the console prints a warning. If you see it, a script is probably starting async queues in a loop, or one per player with a long `wait` inside.
+
+**Waiting has a limit.** If an async script waits for the main thread longer than 15 seconds (`Main thread wait timeout`), it gives up with an error. That only happens when the server really was frozen all that time.
+
+**Placeholders too.** PlaceholderAPI's `%denizen_<...>%` placeholders are parsed on whatever thread asked for them. A placeholder that shows a flag or a name never waits; one that reads the live world costs a single crossing. You can turn this off in the config with `Scripts.Placeholders.Async parsing`.
 
 ### When Something Breaks
 

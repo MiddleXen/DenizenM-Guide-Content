@@ -42,6 +42,22 @@ biome_setup:
 
 Названия всех свойств перечислены в [документации](https://denizenm-meta.middlexen.dev/Docs/Mechanisms/biometag.attribute).
 
+Ещё пара примеров. В пустыне нельзя спать, и игрок узнаёт почему:
+
+```dscript_green
+- adjust <biome[desert]> attribute:<map[bed_rule=<map[can_sleep=NEVER;error_message=<&c>It is far too hot to sleep here.]>]>
+```
+
+Над равнинами летит белый пепел:
+
+```dscript_green
+- adjust <biome[plains]> attribute:<map[ambient_particles=<map[WHITE_ASH=0.12]>]>
+```
+
+Текущее значение вернёт тег с тем же именем: `<biome[desert].attribute[bed_rule]>`. Он отдаёт карту в том же виде, в каком её принимает механизм, поэтому прочитанное можно сохранить и потом вернуть через `adjust`. Только звуки читаются через точку: записали `AMBIENT_CAVE` — прочитаете `AMBIENT.CAVE`. Механизм понимает обе записи.
+
+На 26.3 и новее у `bed_rule` вместо `explodes` два ключа: `destroy_on_use` и `destroy_on_leave`. Старый `explodes` по-прежнему работает и задаёт оба.
+
 ### Телепорт без рывка: `teleport ... async`
 
 Если телепортировать игрока далеко, сервер должен сначала загрузить там чанки, и все на нём в этот момент чувствуют рывок. С `async` чанки подгружаются в фоне, а игрок перемещается, когда они готовы:
@@ -63,12 +79,20 @@ biome_setup:
 
 Место при этом не указывают: звук идёт либо из точки, либо от сущности.
 
+Звук от сущности сам замолкает, когда она умирает.
+
 **Звук для конкретных игроков.** `- playsound <[location]> sound:block_note_block_bell targets:<player>` услышит только указанный игрок.
 
 **Частицы издалека.** Клиент не показывает частицы дальше 32 блоков, даже если указать большую видимость. Аргумент `forced` это обходит:
 
 ```dscript_green
 - playeffect effect:end_rod at:<[location]> quantity:100 visibility:100 forced
+```
+
+**Снежок на 26.4.** В Minecraft 26.4 убрали частицу `item_snowball`, и `playeffect effect:item_snowball` там выдаст ошибку. Теперь это частица предмета со снежком:
+
+```dscript_green
+- playeffect effect:item special_data:[item=snowball] at:<[location]> quantity:10
 ```
 
 ### Повернуть вместе с транспортом
@@ -102,6 +126,16 @@ magic_wand:
 
 Старая запись с числом, `custom_model_data: 1000`, тоже работает.
 
+### Событие экипировки
+
+`on <entity> equips|unequips ...` работает для любых сущностей и знает слот `body` — это броня лошадей и волков. Вместо предмета можно указать слот: `on player equips helmet`, `on wolf unequips body`. `<context.is_swap>` отвечает, заменили ли один предмет другим, а не надели на пустое место.
+
+### Табличка без таблички
+
+Обычное событие `on player changes sign` срабатывает, только если на месте действительно стоит табличка. Событие Paper `on player changes unchecked sign` срабатывает до этой проверки, на любое редактирование. Значит, оно ловит и фейковые таблички, показанные через `showfake`, — их удобно использовать как поле для ввода текста.
+
+Текст, который написал игрок, лежит в `<context.new>` списком строк, сторона таблички — в `<context.side>`. `<context.old>` здесь может ничего не вернуть, ведь настоящей таблички может и не быть, поэтому сначала проверяйте его через `.exists`.
+
 ### Полезные теги
 
 | Тег | Что возвращает |
@@ -110,6 +144,20 @@ magic_wand:
 | `<[location].find_entities.within[50].unsorted>` | Сущности рядом без сортировки по расстоянию. Быстрее, если порядок не важен |
 | `<util.is_main_thread>` | Выполняется ли скрипт в основном потоке |
 | `<util.current_time_nanos>` | Точное время, удобно для замеров скорости |
+| `<util.current_thread>` | Имя потока, который читает тег |
+| `<[a].dot_product[<[b]>]>` | Скалярное произведение двух списков чисел |
+| `<[values].activation[sigmoid]>` | Применяет `relu`, `sigmoid` или `tanh` к каждому числу либо `softmax` ко всему списку |
+| `<[rows].matrix_mul[<[vector]>]>` | Умножает матрицу, то есть список строк, на вектор |
+| `<material[oak_shelf].chain_part>` | Как полка соединена с соседними: `LEFT`, `CENTER`, `RIGHT` или `UNCONNECTED` |
+
+Матрицу для `matrix_mul` собирайте через `include_single`. Запись `<list[<list[1|0]>|<list[0|2]>]>` склеит всё в один плоский список, и строк не останется:
+
+```dscript_green
+- define matrix <list_single[<list[1|0]>].include_single[<list[0|2]>]>
+- narrate <[matrix].matrix_mul[3|4]>
+```
+
+Этот пример выведет 3 и 8.
 
 ### Техническая документация
 
