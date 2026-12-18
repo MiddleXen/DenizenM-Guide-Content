@@ -1,7 +1,7 @@
 Updates Since the Tutorial Videos
 ---------------------------------
 
-Denizen has had quite a number of updates over the years since the original tutorial videos were published <span class="parens">(5-6 years ago)</span>! This guide page documents the changes that you should know about for best practices.
+Denizen has had quite a number of updates over the years since the original tutorial videos were published, years ago! This guide page documents the changes that you should know about for best practices.
 
 ```eval_rst
 .. contents:: Table of Contents
@@ -20,7 +20,7 @@ Note that as part of this, the `.yml` file extension is no longer used. Instead,
 
 The tutorial videos showcase some interactions with a bot on IRC - if you've tried to reach this IRC, you've already seen the messages that we moved to Discord. You're probably also aware of that if you got to this guide.
 
-But, just in case you haven't yet seen it - we're on Discord, so [join us there!](https://discord.gg/F2nftfP3nq). We provide human support and bot-assisted searches/script-checking/etc. there.
+But, just in case you haven't yet seen it - we're on Discord, so [join us there!](https://discord.gg/F2nftfP3nq) We provide human support and bot-assisted searches/script-checking/etc. there.
 
 ### Colon Syntax
 
@@ -166,7 +166,7 @@ new_stop:
 
 ### Use .has_flag[] To Check Flag Existence
 
-In the past, including [the Kill Quest](/guides/put-it-together/kill-quest) tutorial video, `.flag[]` was used to check both the value of a flag and whether the flag existed.
+In the past, including in the kill quest tutorial video, `.flag[]` was used to check both the value of a flag and whether the flag existed.
 
 Now, the correct way to check whether a flag exists is to use `.has_flag[]`. `.flag[]` is now only for reading the value of a flag, and should only be used where the flag is known to exist <span class="parens">(or with a fallback)</span>. Here is an example:
 
@@ -196,9 +196,9 @@ Due to the significant general changes to the flag system, more modern documenta
 
 ### Event Cancellation Is A Little More Advanced Now
 
-In the tutorial video for [Inventory GUIs](/guides/put-it-together/inventory-guis), it is taught to cancel the generic clicks event, and run actions in response to the more specific event.
+In the tutorial video for inventory GUIs, it is taught to cancel the generic clicks event, and run actions in response to the more specific event.
 
-While this is still correct, it is missing a necessary component to work well in modern Denizen.
+While this is still correct, it is missing a necessary component to work well in modern Denizen. <span class="parens">(Today the simplest way is `gui: true` in the inventory script, as shown on the [Inventory GUIs](/guides/put-it-together/inventory-guis) page.)</span>
 
 In the past, events would just all fire, and if an event got cancelled that just means the underlying action wouldn't be performed. In modern Denizen, the system more intelligently knows to not fire more script events after the event was cancelled. While this [can be simply disabled for the relevant events](https://denizenm-meta.middlexen.dev/Docs/Languages/Script%20Event%20Cancellation) a better solution is to instead guarantee that the generic event that cancels it will run *last*. This is as easy as adding a high-valued `priority` to the cancelling event line.
 
@@ -219,4 +219,4 @@ better_npc_handler:
 
 In the above example, the `define` command and the tag `<[npc]>` are used to replace what would have otherwise been the `<^npc>` tag.
 
-(This was removed due to a combination of been extremely rarely used, and having very complex internals weighing down the script engine even when not in use).
+(This was removed due to a combination of being extremely rarely used, and having very complex internals weighing down the script engine even when not in use).
