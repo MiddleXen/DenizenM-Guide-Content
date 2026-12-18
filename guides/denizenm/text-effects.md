@@ -118,7 +118,7 @@ A few small things:
 To see exactly what a player will get, print the text with `to_raw_json`:
 
 ```dscript_green
-- narrate "<element[Hello].shadow_color[#ff0000].to_raw_json>"
+- narrate <element[Hello].shadow_color[#ff0000].to_raw_json>
 ```
 
 It shows every piece, with its color and shadow. The shadow is written as one number: `1694433280` is red at 39%, and `-65536` is solid red.

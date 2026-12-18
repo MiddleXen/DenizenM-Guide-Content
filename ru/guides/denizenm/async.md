@@ -192,7 +192,7 @@ Async не ускоряет скрипт, а убирает его с основ
 ```dscript_green
 - async:
     - define total <[numbers].sum>
-    - narrate "<queue.async_stats>"
+    - narrate <queue.async_stats>
 ```
 
 Если ожидание занимает больше времени, чем сама работа, блок лучше убрать.

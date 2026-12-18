@@ -192,7 +192,7 @@ The `<queue.async_stats>` tag shows how many trips to the main thread and back t
 ```dscript_green
 - async:
     - define total <[numbers].sum>
-    - narrate "<queue.async_stats>"
+    - narrate <queue.async_stats>
 ```
 
 If the waiting takes longer than the work itself, the block is better off removed.

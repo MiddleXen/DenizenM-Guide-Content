@@ -118,7 +118,7 @@ shop_click:
 Чтобы увидеть, что именно получит игрок, выведите текст через `to_raw_json`:
 
 ```dscript_green
-- narrate "<element[Hello].shadow_color[#ff0000].to_raw_json>"
+- narrate <element[Hello].shadow_color[#ff0000].to_raw_json>
 ```
 
 Там видно каждый кусок, его цвет и тень. Тень записана одним числом: `1694433280` — это красный на 39%, а `-65536` — сплошной красный.
