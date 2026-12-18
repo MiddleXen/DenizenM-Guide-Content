@@ -47,6 +47,8 @@ When we say dDiscordBot is an addon plugin, that means it's not in the main Deni
 
 If you're installing dDiscordBot for the first time, you have to restart your server to load it in. Once you've restarted, your server has access to a variety of Discord related commands, tags, and events.
 
+> **In DenizenM:** dDiscordBot is built for regular Denizen. If any part of it doesn't work with DenizenM, let us know on [our Discord](https://discord.gg/F2nftfP3nq).
+
 ### Logging In
 
 Once you have a bot created on Discord's applications page, that bot added to your Discord group, and dDiscordBot installed onto your Minecraft server, the next step is to login to that Discord bot instance from your minecraft server.
@@ -54,6 +56,8 @@ Once you have a bot created on Discord's applications page, that bot added to yo
 To log your server in as your bot, use the [`discordconnect` command](https://denizenm-meta.middlexen.dev/Docs/Commands/discordconnect).
 
 For security reasons, you'll need to use a SecretTag for the token, by putting your token in the `plugins/Denizen/secrets.secret` file. Just add a key like `discord_bot_token: 123.abc` <span class="parens">(and swap `123.abc` for the token from the Discord applications page you created above)</span>.
+
+<span class="parens">The token is your bot's password. Never show it to anyone, put it in a script, or paste it in chat. If it leaks, generate a new one on the application page right away.</span>
 
 The `discordconnect` command takes an `id` argument. This can be anything you want, just choose a label that's memorable and fitting <span class="parens">(such as `mybot`, `ticketbot`, or `relay`)</span>, and is just used to uniquely identify a single bot in the case you have multiple bots in use at once on your server. Almost all Discord commands require this argument, and you just have to make sure to use the same label you chose every time.
 
@@ -218,7 +222,7 @@ This command relies on dealing with the passed-in option. Since we set the `play
 
 The `<context.options>` tag for the `discord slash command` event returns a MapTag of option names and their supplied values.
 
-We can get the player name value they input via `<context.options.get[name]>`, and put that into `<server.match_offline_player[...]>` to retrieve the actual player object corresponding to the name.
+We can get the player name value they input via `<context.options.get[player]>`, and put that into `<server.match_offline_player[...]>` to retrieve the actual player object corresponding to the name.
 
 As we teach on the [Common Mistakes Page: Don't Trust Players](/guides/troubleshooting/common-mistakes#don-t-trust-players), never trust input from a user. Even for this simple interaction, the Discord user might: input the name of a player that doesn't exist, input something that isn't a player name at all or is formatted like an unrelated object, input an empty value, or glitch something to bypass the required options list and thus have no player input at all. So, make sure to verify every last piece of input with care, and handle the error cases with a simple refusal message.
 
@@ -257,7 +261,7 @@ lastlogin:
 
 The rest of the interactions feature set includes buttons and selection menus, which are in their own category: *components*. Components can be attached to both interaction replies and basic messages (via the `rows` argument), and when used, return an interaction.
 
-You can construct a [`DiscordButtonTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordButtonTag) with [`<discord_button>`](https://denizenm-meta.middlexen.dev/Docs/tags/discord_button). You can then attach properties using the `with` style tags just like `DiscordEmbedTag` used. [`DiscordSelectionTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordSelectionTag) also works this way.
+You can construct a [`DiscordButtonTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordButtonTag) with [`<discord_button>`](https://denizenm-meta.middlexen.dev/Docs/Tags/discord_button). You can then attach properties using the `with` style tags just like `DiscordEmbedTag` used. [`DiscordSelectionTag`](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/DiscordSelectionTag) also works this way.
 
 You can view the supported properties for a button [here](https://denizenm-meta.middlexen.dev/Docs/Tags/discordbuttontag.with.as) and for a selection menu [here](https://denizenm-meta.middlexen.dev/Docs/Tags/discordselectiontag.with.as).
 
@@ -362,7 +366,7 @@ mood_menu:
 
 ### Some Things To Try
 
-This guide page covers two small projects, plus the basics of message components. For more ideas, you might want to look back at the [What Can It Be Used For?](#what-can-it-be-used-for?) section. If you're looking for a challenge, you could try:
+This guide page covers two small projects, plus the basics of message components. For more ideas, you might want to look back at the [What Can It Be Used For?](#what-can-it-be-used-for) section. If you're looking for a challenge, you could try:
 
 - Mixing components in messages
 - Replying to interactions privately (hint: docs!)
@@ -378,7 +382,7 @@ If something has gone wrong while testing your bot, here are some common issues 
 - Make sure your bot has permissions to do what you're trying to make it do! The bot needs to be able to view the channel you're using, read messages in that channel, and be able to send messages there. When first testing your bot, more permissions are better permissions. Once you're putting your bot into real use, limit the bot to only the permissions it needs.
 - If you're unable to register slash commands (with a `50001: Missing Access` error in your console) you may have forgotten to enable the `applications.commands` scope when adding your bot to your server.
 - As with all Denizen issues, monitor your console - the debug output contains a lot of helpful information to diagnose precisely what went wrong.
-- If you're stuck or lost, ask for help on Discord. See also the general Denizen [solving problems you encounter page](/guides/first-steps/problem-solving)
+- If you're stuck or lost, ask for help on [our Discord](https://discord.gg/F2nftfP3nq). See also the general Denizen [solving problems you encounter page](/guides/first-steps/problem-solving)
 
 ### Related Technical Docs
 
