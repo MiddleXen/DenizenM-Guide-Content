@@ -136,6 +136,10 @@ pay_command:
 
 That's an awful lot of things that needed checking! Unfortunately, good user-input scripts tend to get pretty long from all the input validation that's needed. Luckily, nobody should be able to break these longer scripts!
 
+<span class="parens">The `money` command works when the server has Vault and an economy plugin.</span>
+
+> **In DenizenM:** the same goes for [clicks without commands](/guides/denizenm/text-effects). A modified client can send any `id` and any `payload`, so check them the same way you'd check command arguments.
+
 ### Don't Compare Raw Objects
 
 Raw object comparison is one that seems at first natural to do, and you don't realize the problems until they bite you much later on.
@@ -263,15 +267,17 @@ This is right:
 
 When you're writing scripts, you should always have your server debug console open and ready. When you run a script, keep that console in your corner of your eye and look over it when applicable. If an error message appears in your console, that will both tell you that you need to fix something, and tell you *what* you need to fix far faster than trying to review your script to find what you might have screwed up.
 
-When users come to the support Discord to ask for help with a problem, we usually ask for a debug recording. Far too often, they'll post a debug recording with a bright red visible error message that says exactly what went wrong. Had the user simply been watching their debug console and saw the error message, they could have resolved the issue quickly on their own, without having to ask for help.
+When people ask for help and share their debug output, far too often it contains a bright red error message that says exactly what went wrong. Had they simply been watching their debug console, they could have fixed the issue on their own in a minute.
 
 Debug output also shows a lot of non-error information, which tends to be very useful when working on a script. Your custom-drops script is dropping too many items - why is that? The debug logs will show you a repeat loop going too long, or a quantity value being set different than you expected, or whatever else happened. You're not sure what that event context of an enum value might be when the event fires... the debug logs will show you what it is!
 
+More on reading debug output is in [Problem Solving](/guides/first-steps/problem-solving).
+
 ### Toggle Debug Settings With Care
 
-First of all: **NEVER** disable the global debug output. Debug information is extremely important to have. A global disable will hide everything, even error messages! Instead, simply set `debug: false` on scripts you want to stop showing debug output.
+There are two ways to turn debug output off, and they're for different things.
 
-Here's where you fit a `debug: false` onto a script:
+**`debug: false` on a script** turns off the debug output of that one script. Its error messages still show. It goes right after the `type:` line, at the same level of indentation:
 
 ```dscript_blue
 No debug script:
@@ -282,17 +288,15 @@ No debug script:
     - (commands here)
 ```
 
-It should always be right after the `type:` line, at the same level of indentation.
-
-When `debug: false` is set, the only debug information from that script that will show will be error messages. When it is not set, all debug information will show.
-
 As a general rule of thumb:
 - When you are editing a script / working on it, in any way, you should never have debug disabled.
 - When you are FULLY DONE with a script, it works, it's tested, you're happy with it - THEN you can disable debug on it.
 
+**`Debug.Show` in the config** turns off all debug output, error messages included. Don't do this on a test server: you'd stop seeing what's going on. On a live server, though, it's recommended, because debug output puts a noticeable load on the server. How to still catch errors with it off is explained on [the config page](/guides/background/config).
+
 ### Live Servers Are Not Test Servers
 
-When helping people on our Discord, we sometimes hear things like "I can't restart the server right now, players are on" or "oh woops a player accidentally triggered the event".
+When helping people, we sometimes hear things like "I can't restart the server right now, players are on" or "oh woops a player accidentally triggered the event".
 
 If you have a LIVE server, with ACTUAL PLAYERS online, you should NOT be writing scripts on it. ALWAYS [set up a local test server](/guides/first-steps/local-test-server) for script writing, and move the scripts to the live server later, after the script fully works.
 
@@ -340,7 +344,7 @@ The same logic applies to flagging items - don't use the `flag` command, use `in
 
 ### Don't Script Raw Locations
 
-On the Denizen Discord, we often get questions like "how do I put in the coordinates for a location" or "how do I make the NPC walk to x,y,z 1,5,7" or something like that. Sometimes it even gets phrased like "how do I give raw coordinate values instead of using a LocationTag".
+A common question is something like "how do I put in the coordinates for a location" or "how do I make the NPC walk to x,y,z 1,5,7" or something like that. Sometimes it even gets phrased like "how do I give raw coordinate values instead of using a LocationTag".
 
 The short answer: You don't do that.
 
