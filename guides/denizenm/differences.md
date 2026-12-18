@@ -19,7 +19,7 @@ With Citizens, Depenizen and dDiscordBot, DenizenM works just like regular Deniz
 
 ### What's Been Added
 
-- **Async scripts.** Heavy calculations can be moved off the main thread so they don't lag the server. That's [a page of its own](/guides/denizenm/async).
+- **Async scripts.** Heavy calculations can be moved off the main thread so they don't lag the server. That's [a page of its own](/guides/denizenm/async). It also covers `thread:network`, which keeps packet and message events off the main thread entirely.
 - **New text styling.** Colored shadows, item icons and player heads right in chat, [with examples and pictures](/guides/denizenm/text-effects).
 - **Commands and tags** regular Denizen doesn't have: shaders, teleporting without loading chunks on the main thread, biome skies and more. [Overview here](/guides/denizenm/new-features).
 

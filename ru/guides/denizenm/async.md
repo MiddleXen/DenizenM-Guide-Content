@@ -215,6 +215,72 @@ Async не ускоряет скрипт, а убирает его с основ
 
 Если скрипт уже работает асинхронно и запускает ещё один, пишите `run ... async`. Обычный `run` запустит новый скрипт в основном потоке, и если внутри у него тяжёлые расчёты, они снова будут тормозить сервер.
 
+### События в сетевом потоке: `thread:network`
+
+Игра и сервер общаются *пакетами*: игрок нажал кнопку — его клиент отправил пакет, серверу нужно показать сообщение — он отправил пакет клиенту. Принимает и отправляет пакеты отдельный *сетевой поток*, а не основной.
+
+События о пакетах начинаются в этом сетевом потоке, но скрипт для них по умолчанию выполняется в основном. Из-за этого скрипт нагружает основной поток, а пакетов бывают сотни в секунду. К тому же он может опоздать: пока до него дойдёт очередь, пакет уже обработан, и отменить его нельзя.
+
+Переключатель `thread:network` запускает скрипт сразу, прямо в сетевом потоке. Основной поток он не трогает, а `determine cancelled` успевает остановить пакет.
+
+Он есть у пяти событий:
+
+- `player sends packet` — игрок отправил пакет серверу;
+- `player receives packet` — сервер отправляет пакет игроку;
+- `player receives message` — игроку приходит сообщение в чат;
+- `player receives actionbar` — игроку приходит actionbar;
+- `player hears sound` — игроку отправляется звук.
+
+Например, так можно скрыть чужую рекламу в чате:
+
+```dscript_green
+hide_discord_ads:
+    type: world
+    debug: false
+    events:
+        on player receives message thread:network:
+        - if <context.message.contains_text[Join our Discord]>:
+            - determine cancelled
+```
+
+А так — посчитать, сколько раз игрок использовал предмет:
+
+```dscript_green
+item_use_counter:
+    type: world
+    debug: false
+    events:
+        on player sends packet class:ServerboundUseItemPacket thread:network:
+        - flag <player> item_uses:++
+```
+
+Имена пакетов для `class:` — это названия классов Minecraft. Между версиями игры они иногда меняются, поэтому после обновления сервера такие скрипты нужно проверять.
+
+#### Чего нельзя делать в `thread:network`
+
+Один сетевой поток обслуживает сразу нескольких игроков. Пока ваш скрипт в нём работает или чего-то ждёт, пакеты всех этих игроков стоят, и у них растёт пинг. Поэтому скрипт должен быть коротким и без переходов в основной поток: только безопасные команды и теги.
+
+Особенно легко ошибиться с `run`. Обычный `run` выполняется в основном потоке, и сетевой поток будет ждать, пока весь запущенный скрипт не закончится:
+
+```dscript_red
+# Сетевой поток стоит, пока check_item_use не закончится
+on player sends packet class:ServerboundUseItemPacket thread:network:
+- run check_item_use
+```
+
+С `async` скрипт запускается в своём потоке, и никто никого не ждёт:
+
+```dscript_green
+on player sends packet class:ServerboundUseItemPacket thread:network:
+- run check_item_use async
+```
+
+#### Когда `thread:network` ничего не меняет
+
+- Сообщения, звуки и пакеты *игроку* часто отправляет сам основной поток. Тогда и скрипт выполнится в нём, с переключателем или без. Разница есть, только когда их отправляет другой поток.
+- В событиях с `after` переключатель не нужен: они всё равно выполняются позже, в основном потоке.
+- У `player receives message`, `player receives actionbar` и `player hears sound` каждый обработчик без `thread:network` заставляет отправителя ждать основной поток. Если таких событий несколько, ставьте переключатель во всех.
+
 ### Сколько асинхронных скриптов может работать сразу
 
 Одновременно может работать не больше 256 асинхронных очередей. Если запустить ещё, лишние выполнятся в основном потоке, как обычные скрипты. Уже на 128 в консоли появится предупреждение.
@@ -243,6 +309,7 @@ Async не ускоряет скрипт, а убирает его с основ
 
 - [Очереди и async](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20queues)
 - [Безопасность тегов в async](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20tag%20safety)
+- [События в сетевом потоке](https://denizenm-meta.middlexen.dev/Docs/Languages/network%20thread%20events)
 - [Команда async](https://denizenm-meta.middlexen.dev/Docs/Commands/async)
 - [Команда definemap](https://denizenm-meta.middlexen.dev/Docs/Commands/definemap)
 - [Команда run](https://denizenm-meta.middlexen.dev/Docs/Commands/run)

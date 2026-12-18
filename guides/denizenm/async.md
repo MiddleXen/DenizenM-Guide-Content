@@ -215,6 +215,72 @@ On a `~define` or `~definemap` line the two disagree: the queue itself is a norm
 
 If a script is already running async and starts one more, write `run ... async`. A plain `run` starts the new script on the main thread, and if it does heavy calculations, they'll slow the server down again.
 
+### Events On The Network Thread: `thread:network`
+
+The game and the server talk in *packets*: a player presses a button, and their client sends a packet; the server needs to show a message, and it sends a packet to the client. Packets are received and sent by a separate *network thread*, not the main one.
+
+Events about packets start on that network thread, but by default the script for them runs on the main one. So the script loads the main thread, and there can be hundreds of packets a second. It may also be too late: by the time its turn comes, the packet has already been handled and can't be cancelled.
+
+The `thread:network` switch runs the script right away, on the network thread itself. It doesn't touch the main thread, and `determine cancelled` is in time to stop the packet.
+
+Five events have it:
+
+- `player sends packet`: a player sent a packet to the server;
+- `player receives packet`: the server is sending a packet to a player;
+- `player receives message`: a chat message is coming to a player;
+- `player receives actionbar`: an actionbar is coming to a player;
+- `player hears sound`: a sound is being sent to a player.
+
+For example, this hides someone else's ads in chat:
+
+```dscript_green
+hide_discord_ads:
+    type: world
+    debug: false
+    events:
+        on player receives message thread:network:
+        - if <context.message.contains_text[Join our Discord]>:
+            - determine cancelled
+```
+
+And this counts how many times a player used an item:
+
+```dscript_green
+item_use_counter:
+    type: world
+    debug: false
+    events:
+        on player sends packet class:ServerboundUseItemPacket thread:network:
+        - flag <player> item_uses:++
+```
+
+The packet names for `class:` are Minecraft class names. They sometimes change between game versions, so check scripts like this after updating your server.
+
+#### What Not To Do In `thread:network`
+
+One network thread serves several players at once. While your script is working there, or waiting for something, the packets of all those players stand still and their ping goes up. So the script has to be short and make no trips to the main thread: only safe commands and tags.
+
+`run` is an especially easy mistake. A plain `run` happens on the main thread, and the network thread waits until the whole script it started is done:
+
+```dscript_red
+# The network thread stands still until check_item_use is done
+on player sends packet class:ServerboundUseItemPacket thread:network:
+- run check_item_use
+```
+
+With `async` the script starts in a thread of its own, and nobody waits for anybody:
+
+```dscript_green
+on player sends packet class:ServerboundUseItemPacket thread:network:
+- run check_item_use async
+```
+
+#### When `thread:network` Changes Nothing
+
+- Messages, sounds and packets *to* a player are often sent by the main thread itself. Then the script runs there too, with the switch or without it. It only matters when another thread sends them.
+- Events with `after` don't need the switch: they run later on the main thread anyway.
+- For `player receives message`, `player receives actionbar` and `player hears sound`, every handler without `thread:network` makes the sender wait for the main thread. If you have several of these events, put the switch on all of them.
+
 ### How Many Async Scripts Can Run At Once
 
 At most 256 async queues can run at the same time. Start more, and the extra ones run on the main thread like regular scripts. The console already prints a warning at 128.
@@ -243,6 +309,7 @@ To quickly find out whether async is to blame, turn it off entirely with `Script
 
 - [Async queues language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20queues)
 - [Async tag safety language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20tag%20safety)
+- [Network thread events language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/network%20thread%20events)
 - [Async command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/async)
 - [Definemap command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/definemap)
 - [Run command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/run)
