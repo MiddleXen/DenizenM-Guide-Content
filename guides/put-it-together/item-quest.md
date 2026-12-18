@@ -1,204 +1,332 @@
-An Item Quest (PARTIAL)
--------------
+Item Quest
+----------
 
-**TODO: Notice about required section reading before starting this.**
+```eval_rst
+.. contents:: Table of Contents
+    :local:
+```
 
-**TODO: Write-up guiding players from start to finish through writing an NPC-driven get-me-an-item quest.**
+### What You'll Build
 
-### Sample Script
+A thief has stolen the village elder's family heirloom. The player agrees to help, finds the thief, takes the heirloom back and returns it. The reward is five emeralds, and the quest can be repeated three days later.
 
-This guide has not yet been written, however, here is a script with in-file explanation comments that demonstrates one possible implementation of an NPC-driven item quest.
+What sets this apart from the [kill quest](/guides/put-it-together/kill-quest) is that there are two NPCs, and one changes how the other behaves. It also adds a custom item and the proximity trigger. If any of that is new to you, look at these first:
 
-This sample assumes you have a **modern Denizen configuration file**. That is, your `plugins/Denizen/config.yml` was generated after November 2021 (Release 1750 or later). If your config is older but you wish to use this script, you can either
-- A: Delete your `config.yml` file and restart your server so Denizen can regenerate it.
-- or B: go into your `config.yml` in your text editor, find the line `Queue speed: 0.5s` under `Interact:`, and change the `0.5s` to `instant`, then `/denizen reload config`
+- [Custom items](/guides/basics/custom-items);
+- [Interact scripts](/guides/npcs/interact-scripts), [chat trigger](/guides/npcs/chat-trigger) and [proximity trigger](/guides/npcs/proximity-trigger).
 
-This script is designed such that you could copy/paste and load it in to your server, and assign it to NPCs with the commands listed at its top, and it will all work. You can then customize it and/or use it as a reference to learn from.
+The whole script is at the end of the page.
 
-This may be easier to read within [the script editor](/guides/first-steps/script-editor) than on this webpage.
+### The Plan
+
+For each player, the elder has four steps:
+
+1. **`offer`**: offers the quest. The default step.
+2. **`answer`**: waits for an answer.
+3. **`waiting`**: the quest is taken, and the elder waits for the heirloom.
+4. **`done`**: the quest is complete, and a break is on.
+
+The thief has three steps:
+
+1. **`idle`**: sends everyone away. The default step.
+2. **`has_quest`**: the player comes from the elder, and the thief hands over the heirloom.
+3. **`gave_item`**: the heirloom has been handed over.
+
+No flags are needed here: the steps show where the player is in the quest. The main trick is that the elder switches the thief's step when the player agrees.
+
+### Step 1. The Heirloom
+
+First, describe the item the player will go after:
 
 ```dscript_green
-# | To use this script:
-# /npc create Questy McQuestface
-# /npc assignment --set item_questgiver_assign
-# Then go to the destination area
-# /npc create Thiefy McThiefface
-# /npc assignment --set item_quest_goal_assign
-# For beginner usage, you can simply copy/paste and fill in the details (item name, chat messages, etc)
-# If using multiple times, be sure to rename each script container appropriately
-# If you're testing the script and want to manually reset your cooldown, you can use:
-# /ex zap item_questgiver_interact *
-# Don't forget to add 'debug: false' on each container when you're done testing.
-
-
-
-# First, we define a custom item for the quest to use
-my_item_quest_item:
+heirloom:
     type: item
-    # Probably make it something the player wouldn't steal
     material: golden_hoe
-    # Make it look important
-    display name: <&b><bold>Priceless Heirloom
+    display name: <aqua><bold>Family Heirloom
     lore:
-    - <&7>Questy McQuestface's priceless family heirloom.
-    - <&6>[Must Return To Quest Town]
-    # We can give a useless enchantment and hide it to add a glow effect to the item
+    - <gray>The village elder's family heirloom.
+    - <gold>Bring it back to the elder.
+    enchantments:
+    - lure:1
+    mechanisms:
+        hides: all
+```
+
+A golden hoe is used because nobody will want to keep it. The `lure` enchantment is useless on a hoe, but it makes the item glow. The `hides: all` mechanism hides the enchantment line, so only the glow is left.
+
+### Step 2. The Elder: The Offer
+
+```dscript_green
+elder_assignment:
+    type: assignment
+    actions:
+        on assignment:
+        - trigger name:click state:true
+        - trigger name:chat state:true
+        - trigger name:proximity state:true radius:6
+    interact scripts:
+    - elder_interact
+```
+
+Besides click and chat, the proximity trigger is on, with a radius of 6 blocks: the elder calls out to people walking by.
+
+```dscript_green
+offer*:
+    proximity trigger:
+        entry:
+            script:
+            - chat "Hey, you! Over here! I need help!"
+    click trigger:
+        script:
+        - chat "A thief took my family heirloom. Will you get it back?"
+        - narrate "<gray>Answer: <element[<green>[Yes]].click_chat[yes]> <element[<red>[No]].click_chat[no]>"
+        - zap answer 2m
+```
+
+`entry` fires when a player enters the radius. A click asks the question, shows the buttons, and moves the player to the `answer` step for two minutes.
+
+### Step 3. The Answer
+
+```dscript_green
+answer:
+    chat trigger:
+        1:
+            trigger: /Yes/, I'll find it.
+            script:
+            - chat "Thank you! The thief hides by the old well."
+            - narrate "<gray>Quest started: get the heirloom back from the thief."
+            - zap thief_interact has_quest
+            - zap waiting
+        2:
+            trigger: /regex:(?i)\b(no|nope)\b/, too dangerous.
+            script:
+            - chat "I understand. It's dangerous."
+            - zap *
+    proximity trigger:
+        exit:
+            script:
+            - chat "Not even a simple 'no'?"
+            - zap *
+```
+
+The key line here is `zap thief_interact has_quest`. When you give `zap` a script name, it switches the step in that other interact script, not the current one. Steps are kept for each player separately, so the thief only starts talking differently to this player.
+
+There's also a `proximity trigger` with `exit`: if the player walks off without a word, the elder takes offense and sends them back to `offer`. This trigger only exists on the `answer` step, so walking away does nothing on the other steps.
+
+![](images/heirloom_accept.png)
+
+### Step 4. The Thief
+
+```dscript_green
+thief_assignment:
+    type: assignment
+    actions:
+        on assignment:
+        - trigger name:click state:true
+    interact scripts:
+    - thief_interact
+
+thief_interact:
+    type: interact
+    steps:
+        idle*:
+            click trigger:
+                script:
+                - chat "What are you looking at?"
+        has_quest:
+            click trigger:
+                script:
+                - chat "The old man sent you, didn't he? Fine, take this junk."
+                - give heirloom
+                - narrate "<gray>Bring the heirloom back to the elder."
+                - zap gave_item
+        gave_item:
+            click trigger:
+                script:
+                - if <player.inventory.contains_item[heirloom]>:
+                    - chat "You got what you came for. Go away!"
+                    - stop
+                - chat "Lost it already? Here, and don't come back."
+                - give heirloom
+
+```
+
+By default the thief is rude. On the `has_quest` step he hands over the heirloom and moves to `gave_item`.
+
+On `gave_item` he checks whether the player has the heirloom. If the player dropped or lost it, the thief gives a new one. Without this the quest could get stuck forever: the elder waits for the item, and there's nowhere left to get it.
+
+### Step 5. The Return
+
+```dscript_green
+waiting:
+    click trigger:
+        1:
+            trigger: heirloom
+            script:
+            - take iteminhand
+            - chat "My heirloom! I can't thank you enough."
+            - give emerald quantity:5
+            - toast "Quest complete: The Family Heirloom" icon:heirloom
+            - zap thief_interact idle
+            - zap done 3d
+        2:
+            script:
+            - chat "Did you find the thief? He hides by the old well."
+```
+
+The first option fires if the player is holding the heirloom: the `trigger` key holds the item script's name. Then `take iteminhand` takes it, the player gets emeralds, and `toast` shows a notification in the corner of the screen, like an advancement does.
+
+The second option, without `trigger`, fires in every other case and reminds the player where to go.
+
+![](images/heirloom_return.png)
+
+After the reward, the thief goes back to `idle`, otherwise you could take heirlooms from him forever. The elder moves to `done` for three days.
+
+### Step 6. The Break
+
+```dscript_green
+done:
+    click trigger:
+        script:
+        - chat "Thank you again, <player.name>."
+        - narrate "<gray>You can repeat this quest in <script.step_expiration.from_now.formatted>."
+```
+
+`<script.step_expiration>` returns when the time on the current step runs out. Three days later `zap` sends the player back to `offer` by itself, and the quest can be taken again.
+
+### The Whole Script
+
+```dscript_green
+heirloom:
+    type: item
+    material: golden_hoe
+    display name: <aqua><bold>Family Heirloom
+    lore:
+    - <gray>The village elder's family heirloom.
+    - <gold>Bring it back to the elder.
     enchantments:
     - lure:1
     mechanisms:
         hides: all
 
-# Now, we make an assignment and interact script for the quest giver - the one that needs an item brought back
-item_questgiver_assign:
+elder_assignment:
     type: assignment
     actions:
         on assignment:
         - trigger name:click state:true
         - trigger name:chat state:true
-        - trigger name:proximity state:true radius:10
+        - trigger name:proximity state:true radius:6
     interact scripts:
-    - item_questgiver_interact
+    - elder_interact
 
-item_questgiver_interact:
+elder_interact:
     type: interact
     steps:
-        # The default step will be offering the quest to any passers by
-        default*:
-            # First: when players walk close, say hi
+        offer*:
             proximity trigger:
                 entry:
                     script:
-                    - chat "Hey! Over here! I need help!"
+                    - chat "Hey, you! Over here! I need help!"
             click trigger:
                 script:
-                - chat "Hi <player.name>! Can you help me? I lost my valuable item!"
-                # Use click_chat to make chat triggers easier, and on_hover to make it clear that the text is clickable
-                - narrate "<&7>[<element[<&b>Yes I accept].click_chat[yes].on_hover[Click to start quest]> or <element[<&b>No not right now].click_chat[no].on_hover[Click to refuse quest]>]"
-                # Jump to the possible acceptance step, with a duration limit to be safe (if the player does nothing for 5 minutes, reset to default step again)
-                - zap wait_for_accept 5m
-        # After clicking the NPC, this step is used to allow the player to accept or refuse the quest
-        wait_for_accept:
-            # If the player doesn't speak and just clicks the NPC again...
-            click trigger:
-                script:
-                - chat "... Well? Yes or no?!"
-                # Copy/paste the narrate.
-                # In some cases it might be better to move this into a task script or a data key for reuse, but copy/pasta is quick and easy for just one duplicate.
-                - narrate "<&7>[<element[<&b>Yes I accept].click_chat[yes].on_hover[Click to start quest]> or <element[<&b>No not right now].click_chat[no].on_hover[Click to refuse quest]>]"
+                - chat "A thief took my family heirloom. Will you get it back?"
+                - narrate "<gray>Answer: <element[<green>[Yes]].click_chat[yes]> <element[<red>[No]].click_chat[no]>"
+                - zap answer 2m
+        answer:
             chat trigger:
                 1:
-                    # If the player says yes...
-                    trigger: /Yes/ I accept
+                    trigger: /Yes/, I'll find it.
                     script:
-                    # Tell the player the quest
-                    - chat "Great! Thiefy McThiefface has my item over in Destination Townshiplandplaceville."
-                    - chat "It's a priceless family heirloom and I need it returned! I'll reward you well!"
-                    - narrate "<&7>[Quest <&b><bold>Priceless Example Quest Of Generations<&7> accepted. Travel to Destination Townshiplandplaceville and speak to Thiefy McThiefface.]"
-                    # Jump the goal NPC's script to correct step for when the quest is active
-                    - zap item_quest_goal_interact can_give_item
-                    # Jump this NPC to the waiting step
-                    - zap wait_for_return
+                    - chat "Thank you! The thief hides by the old well."
+                    - narrate "<gray>Quest started: get the heirloom back from the thief."
+                    - zap thief_interact has_quest
+                    - zap waiting
                 2:
-                    # But also the player can refuse...
-                    trigger: /No/ not right now
+                    trigger: /regex:(?i)\b(no|nope)\b/, too dangerous.
                     script:
-                    - chat "Okay. Maybe somebody more cool and heroic than you will do my quest for me."
-                    - narrate "<&7>[Quest refused]"
+                    - chat "I understand. It's dangerous."
                     - zap *
-            # If the player walks away after clicking the NPC, reset to default step
             proximity trigger:
                 exit:
                     script:
-                    - chat "Wow! Rude! Not even a simple 'no'? :("
-                    - narrate "<&7>[Quest refused]"
+                    - chat "Not even a simple 'no'?"
                     - zap *
-        # This step handles when the player has the quest, but has not yet returned the item
-        wait_for_return:
+        waiting:
             click trigger:
-                # If the player has the item,
                 1:
-                    trigger: my_item_quest_item
+                    trigger: heirloom
                     script:
-                    # Thank the player and take the item
-                    - chat "Wow! My heirloom!"
-                    - take item:my_item_quest_item
-                    - narrate "<&7>[<&b><bold>Priceless Family Heirloom<&7> removed]"
-                    - chat "Thank you adventurer! Here's your reward!"
-                    # Maybe show some pretty effects to make the player feel special
-                    - toast "Quest Complete: <&b><bold>Priceless Example Quest Of Generations" icon:my_item_quest_item
-                    # Give a reward - xp in this case, maybe instead give money or something like that
-                    - give xp quantity:1000
-                    - narrate "<&7>[Got <&b>1000 XP<&7>]"
-                    # Jump to the idle 'on_cooldown' step for a cooldown duration. When the duration is up, the player will automatically reset to the default step.
-                    - narrate "<&7>[Quest <&b><bold>Priceless Example Quest Of Generations<&7> complete. May be repeated in 3 days.]"
-                    - zap on_cooldown 3d
-                    # TODO: You should consider what happens if the player simply loses the item. Do you prevent this via world script events (player drops item / clicks in inventory), or add a backup time limit, or...?
+                    - take iteminhand
+                    - chat "My heirloom! I can't thank you enough."
+                    - give emerald quantity:5
+                    - toast "Quest complete: The Family Heirloom" icon:heirloom
+                    - zap thief_interact idle
+                    - zap done 3d
                 2:
-                    # If the player lacks the item,
                     script:
-                    - chat "Well? Where is it!?"
-                    # Remind the player of their quest
-                    - narrate "<&7>[Travel to Destination Townshiplandplaceville and speak to Thiefy McThiefface.]"
-        # This step is idly waited on for the cooldown duration of the quest
-        on_cooldown:
+                    - chat "Did you find the thief? He hides by the old well."
+        done:
             click trigger:
                 script:
-                # Tell the player they're still on cooldown so they don't get confused
-                - narrate "Thanks for returning my item :D"
-                - narrate "<&7>[You may repeat this quest after <&b><script.step_expiration.from_now.formatted><&7>]"
+                - chat "Thank you again, <player.name>."
+                - narrate "<gray>You can repeat this quest in <script.step_expiration.from_now.formatted>."
 
-# Now an assignment and interact for the destination - the NPC that has the item to be retrieved
-item_quest_goal_assign:
+thief_assignment:
     type: assignment
     actions:
         on assignment:
         - trigger name:click state:true
-        - trigger name:chat state:true
     interact scripts:
-    - item_quest_goal_interact
+    - thief_interact
 
-item_quest_goal_interact:
+thief_interact:
     type: interact
     steps:
-        # The default step: if you're not on the quest, begone!
-        default*:
+        idle*:
             click trigger:
                 script:
-                - chat "Who are you? What do you want?"
-        # This step is for players that are on the quest already, to initially speak with the NPC
-        can_give_item:
+                - chat "What are you looking at?"
+        has_quest:
             click trigger:
                 script:
-                # Give the player some interaction options
-                - chat "Questy McQuestface sent you, didn't he?"
-                - narrate "<&7>[<element[<&b>Yes, give me his item back now!].click_chat[yes].on_hover[Click here to advance quest]> or <element[<&b>No I don't know what you're talking about].click_chat[no].on_hover[Don't click this]><&7>]"
-                # Note for caution: if you put a cooldown on this, it would revert to the default step, which is bad, so don't do that.
-                - zap give_item
-        # This step is to talk to the NPC and get the item
-        give_item:
+                - chat "The old man sent you, didn't he? Fine, take this junk."
+                - give heirloom
+                - narrate "<gray>Bring the heirloom back to the elder."
+                - zap gave_item
+        gave_item:
             click trigger:
                 script:
-                # This part, same idea as the wait_for_accept click trigger in the previous interact script above
-                - narrate "<&7>[<element[<&b>Yes, give me his item back now!].click_chat[yes].on_hover[Click here to advance quest]> or <element[<&b>No I don't know what you're talking about].click_chat[no].on_hover[Don't click this]><&7>]"
-            chat trigger:
-                1:
-                    trigger: /Yes/ I can take it back
-                    script:
-                    - chat "Oh dang okay fine take it i didn't even want it anyway"
-                    - give my_item_quest_item
-                    - narrate "<&7>[Return the <&b><bold>Priceless Family Heirloom<&7> to Questy McQuestface]"
-                    # Jump to a waiting step in case the player tries to interact with this NPC more
-                    # This can have a cooldown - after it's up, they go back to the default step, which is idly waiting
-                    - zap please_return_it 1h
-                2:
-                    # It can sometimes be nice to have a 'no' button even if it doesn't do anything useful
-                    trigger: /No/ I don't know what you're talking about
-                    script:
-                    - chat "... oh okay go away then"
-                    - zap can_give_item
-        # This step is for players that already took the item but are trying to interact with the NPC more
-        please_return_it:
-            click trigger:
-                script:
-                - chat "Well?! You got your heirloom! Go away!"
+                - if <player.inventory.contains_item[heirloom]>:
+                    - chat "You got what you came for. Go away!"
+                    - stop
+                - chat "Lost it already? Here, and don't come back."
+                - give heirloom
 ```
+
+### How To Test It
+
+Create the two NPCs well apart, more than six blocks, so the elder's proximity trigger doesn't get in the way:
+
+```
+/npc create Elder
+/npc assignment --set elder_assignment
+/npc create Thief
+/npc assignment --set thief_assignment
+```
+
+Go through the quest: the elder, the thief, then the elder again with the heirloom in hand.
+
+To do it again without waiting, send the elder back to the first step: `/ex zap elder_interact *`.
+
+### What You Could Add
+
+- **Keep the heirloom from being dropped.** An `on player drops heirloom` event with `determine cancelled` stops it from being thrown on the ground.
+- **A time limit.** `zap waiting 1h` instead of `zap waiting` sends the player back to `offer` if they don't make it within an hour. Just remember to send the thief back to `idle` too.
+- **A quest chain.** Instead of `done`, move the player to a step that offers the next task.
+
+### Related Technical Docs
+
+- [Zap command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/zap)
+- [Take command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/take)
+- [Toast command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/toast)
+- [ScriptTag.step_expiration tag doc](https://denizenm-meta.middlexen.dev/Docs/Tags/scripttag.step_expiration)
