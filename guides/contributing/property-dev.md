@@ -10,7 +10,7 @@ You should already be familiar with how to use tags and mechanisms within script
 
 ### Registering Tags
 
-Tags that don't belong to properties are registered in the class definition of the object type, specifically in the `registerTags` static method. Take a look at the `PlayerTag` class located in the `objects` package.
+Tags that don't belong to properties are registered in the class definition of the object type, specifically in its static `register` method. Take a look at the `PlayerTag` class located in the `objects` package.
 
 Every tag type has a **tag processor**, which is defined as a static member of the type's class as `tagProcessor`. To register a tag, you'll need to call `registerTag` on this object. This method takes three parameters: the return type's class, the name of the tag, and a lambda expression that takes two parameters of its own.
 
@@ -36,7 +36,7 @@ tagProcessor.registerTag(ElementTag.class, "uuid_uppercase", (attribute, object)
 });
 ```
 
-Put this into the `registerTags` method, build Denizen, and put the jar into your `plugins` folder. Now, if you start the server and run `/ex narrate <player.uuid_uppercase>` in-game, it'll display your UUID in uppercase.
+Put this into the `register` method, build Denizen, and put the jar into your `plugins` folder. Now, if you start the server and run `/ex narrate <player.uuid_uppercase>` in-game, it'll display your UUID in uppercase.
 
 ![](images/uuid_uppercase.png)
 
@@ -109,73 +109,54 @@ Note that while meta-documentation is, as far as your IDE cares, just a text com
 
 ### Creating Mechanisms
 
-**NOTE**: This section is subject to change in the future when mechanisms are updated to use a registration system akin to the tag registration system.
+Mechanisms are registered the same way as tags: on the type's `tagProcessor`, inside the static `register` method, with `registerMechanism`. It takes the mechanism's name, whether it may be used as property input, the class of the input it expects, and a lambda.
 
-Unlike modern tags, mechanisms undergo a series of checks to "match" the mechanism. This is done in the class definition's `adjust` method, which takes a `mechanism` parameter. Mechanisms have a variety of methods to match and check input, which we'll see shortly.
+The lambda gets three parameters: `object`, the object being adjusted; `mechanism`, which holds the input and has helper methods; and `input`, the input already converted to the class you asked for.
 
-To match a mechanism, use the `matches(String)` method and provide the mechanism name. To require a specific input type, you can make use of the methods starting with `require`, such as `requireBoolean()` and `requireObject(Object)`. Wrap these methods in an if statement to start a mechanism block.
-
-```java
-if (mechanism.matches("some_mechanism") && mechanism.requireBoolean()) {
-    // do stuff
-}
-```
-
-Let's make a mechanism for an ItemTag called `wrap_brackets` that takes an integer as input. It'll wrap its display name in brackets with the specified amount of spaces in between. We can make use of the `requireInteger()` method for the input.
-
-The `ItemTag` class has an `Item` instance variable named `item`. Since `adjust` isn't a static method, we can use instance variables directly inside of mechanism code. The display name, lore, enchantments, etc. all fall under "item meta," which we can check exists with `hasItemMeta()` and get with `getItemMeta()`. In the case there isn't any existing item meta, we'll throw an error. 
-
-Generally, you should try to check for reasonably possible invalid inputs and give a clean error to explain the user. This is not strictly necessary, but it is encouraged to help ensure that Denizen remains friendly to new scripters, as unchecked errors may be hard to track down and fix for the inexperienced.
-
-There is an `echoError("...")` method for both `attribute` in tags and `mechanism` in mechanisms. That doesn't stop the code, however, so you'll need to return in both cases. Since you need to return something in a tag, you'll return `null`, as that is understood by the tag system to indicate the tag was invalid.
+Let's make a mechanism for ItemTag called `wrap_brackets` that takes an integer. It wraps the item's display name in brackets, with that many spaces inside them:
 
 ```java
-if (mechanism.matches("wrap_brackets") && mechanism.requireInteger()) {
-    if (getItemMeta() == null || !getItemMeta().hasDisplayName()) {
+// <--[mechanism]
+// @object ItemTag
+// @name wrap_brackets
+// @input ElementTag(Number)
+// @description
+// Wraps the item's display name in brackets, with the given number of spaces inside them.
+// -->
+tagProcessor.registerMechanism("wrap_brackets", false, ElementTag.class, (object, mechanism, input) -> {
+    if (!mechanism.requireInteger()) {
+        return;
+    }
+    int amount = input.asInt();
+    if (amount < 0) {
+        mechanism.echoError("The number of spaces can't be negative!");
+        return;
+    }
+    if (object.getItemMeta() == null || !object.getItemMeta().hasDisplayName()) {
         mechanism.echoError("This item doesn't have a display name!");
         return;
     }
-}
+    String spaces = " ".repeat(amount);
+    String newName = "[" + spaces + NMSHandler.itemHelper.getDisplayName(object) + spaces + "]";
+    NMSHandler.itemHelper.setDisplayName(object, newName);
+});
 ```
 
-Now that we're free of errors, we can use the `getValue()` method, which returns the input as an ElementTag. Building off of the [Taking Tag Input](#taking-tag-input) section, we can use `asInt()` for the amount of brackets. After that, we can use some basic `StringBuilder` logic to repeat spaces.
+Let's go through it.
 
-```java
-if (mechanism.matches("wrap_brackets") && mechanism.requireInteger()) {
-    // ...
-    int amount = mechanism.getValue().asInt();
-    StringBuilder spaces = new StringBuilder(amount);
-    for (int i = 0; i < amount; i++) {
-        spaces.append(" ");
-    }
-}
-```
+**Input checks.** `requireInteger()` checks that the input is a whole number. If it isn't, it shows an error itself and returns `false`, so we just stop. Methods starting with `require` exist for other types as well, like `requireBoolean()` and `requireObject(...)`.
 
-It's time we talk about **NMS** <span class="parens">(short for `net.minecraft.server`, the core Minecraft server package)</span>. "NMS" code in Denizen is generally used any time the Spigot API does not support a feature, or code must be written differently depending on the Minecraft version. In the case of item display names, the Spigot API has a method for display names that improperly handles advanced text features <span class="parens">(for example, alternate fonts)</span> and as such a special NMS assisted implementation is used instead in Denizen.
+**Errors.** Generally, try to catch reasonably possible bad input and explain it cleanly. It isn't strictly required, but it keeps Denizen friendly to new scripters: an unchecked error can be very hard for them to track down. `echoError("...")` exists both on `attribute` in tags and on `mechanism` in mechanisms. It doesn't stop the code by itself, so return right after it. In a tag you return `null`, which the tag system understands as an invalid tag.
 
-Denizen provides NMS tooling through the class `NMSHandler` and its attached sub-classes. The specific class we want to access is `ItemHelper`, which can be accessed via `NMSHandler.getItemHelper()`. We can then use `getDisplayName(ItemTag)` and `setDisplayName(ItemTag, String)` to achieve what we want.
+**`false` as the second argument** means the mechanism can't be used as property input, that is, inside object notation like `stick[wrap_brackets=2]`. That's right for mechanisms that change an existing object rather than describe it.
 
-Going back to the item mechanism - it's a simple call to those two methods, and some string concatenation. Here's our final implementation:
+It's time we talk about **NMS** <span class="parens">(short for `net.minecraft.server`, the core Minecraft server package)</span>. Denizen uses NMS code when the Paper API doesn't support a feature, or when code has to differ between Minecraft versions. Display names are a good example: they are handled through a special helper so advanced text features like alternate fonts survive.
 
-```java
-if (mechanism.matches("wrap_brackets") && mechanism.requireInteger()) {
-    if (getItemMeta() == null || !getItemMeta().hasDisplayName()) {
-        mechanism.echoError("This item doesn't have a display name!");
-        return;
-    }
-    int amount = mechanism.getValue().asInt();
-    StringBuilder spaces = new StringBuilder(amount);
-    for (int i = 0; i < amount; i++) {
-        spaces.append(" ");
-    }
-    String newName = "[" + spaces + NMSHandler.getItemHelper().getDisplayName(item) + spaces + "]";
-    NMSHandler.getItemHelper().setDisplayName(this, newName);
-}
-```
+Denizen gives access to NMS tools through the `NMSHandler` class and its helpers. Here we need `ItemHelper`, which is `NMSHandler.itemHelper`. Its `getDisplayName(ItemTag)` and `setDisplayName(ItemTag, String)` do the rest.
 
-Remember that you'll need to use the [`inventory`](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory) command to adjust an item in your inventory. The item will also need to have its `display` property set beforehand <span class="parens">(that's what the error check is for)</span>.
+Remember that you'll need the [`inventory`](https://denizenm-meta.middlexen.dev/Docs/Commands/inventory) command to adjust an item in your inventory, for example `- inventory adjust slot:hand wrap_brackets:2`. The item also needs a display name first <span class="parens">(that's what the error check is for)</span>.
 
-Mechanisms also have meta entries! Try to fill out one on your own based on this template:
+Mechanisms have meta entries too, as you can see above. Here's the template:
 
 ```text
 // <--[mechanism]
@@ -189,37 +170,89 @@ Mechanisms also have meta entries! Try to fill out one on your own based on this
 // -->
 ```
 
+<span class="parens">Some older types still match mechanisms by name inside an `adjust(Mechanism)` method, with `mechanism.matches("name")`. You'll see that in older code; new mechanisms should use `registerMechanism`.</span>
+
 ### Properties?
 
 Many objects in Denizen can be described by some core type, combined with a set of specific details about that object. Each specific detail that is necessary to accurately define the identity of an object is called a **Property**.
 
-For example, `MaterialTag`, when used to identify block types, has a core type - the Material enum value - and various specific datapoints about the block data. For example, [`MaterialTag.half`](https://denizenm-meta.middlexen.dev/Docs/Tags/materialtag.half) is the "half" value of a material like a bed - the head half, or the foot half. The head-half of a bed is a different precise block-type than the foot-half of a bed. This shows up in Denizen like `red_bed[half=head]`. When this material is read by Denizen, it creates an instance of `MaterialTag` with the material type `red_bed`, and the adjusts the `half` mechanism with a value of `head` to produce the final valid object. When `identify()` is called on the instance, it reads through all properties and includes them in the output.
+For example, `MaterialTag`, when used to identify block types, has a core type - the Material enum value - and various specific datapoints about the block data. For example, [`MaterialTag.half`](https://denizenm-meta.middlexen.dev/Docs/Tags/materialtag.half) is the "half" value of a material like a bed - the head half, or the foot half. The head-half of a bed is a different precise block-type than the foot-half of a bed. This shows up in Denizen like `red_bed[half=head]`. When this material is read by Denizen, it creates an instance of `MaterialTag` with the material type `red_bed`, and then adjusts the `half` mechanism with a value of `head` to produce the final valid object. When `identify()` is called on the instance, it reads through all properties and includes them in the output.
 
-Each Property in Denizen is defined in its own class that implements the `Property` interface. A valid property must necessarily have a name, a mechanism, and a value getter that corresponds to the mechanism. Properties should almost always have one or more tags to read the relevant data directly as well.
+Each property lives in its own class. A property needs a name, a mechanism to set it, and a way to read the current value back in a form the mechanism accepts. Almost always it also gets a tag with the same name.
 
-Tags are registered in the static `registerTags` method, and mechanisms are applied in the `adjust` method. You might recognize that this is exactly how it works in the tag type classes!
+Here's a complete modern property from the Denizen source, `ItemFireworkPower`:
 
-Here are the methods a property needs to implement:
+```java
+public class ItemFireworkPower extends ItemProperty<ElementTag> {
 
-- `getPropertyString` - the current value of the property as a String, formatted to be input directly back into the mechanism. For simple properties such as boolean values, this can return `"true"` or `"false"`. However, with more complex tag outputs, you can use the relevant object type's `identify()` method. This can return `null` in cases where a property's value is a default or 'unset' state. It can also return `null` for extension properties <span class="parens">(further explanation below)</span>.
-- `getPropertyId` - the property's name. This must be the same as the mechanism name. For example, `half` in `MaterialTag.half`.
-- `describes` - this is a static class called through reflection by the property engine and by `getFrom`. It takes an ObjectTag and determines if it can be used for the property. This must both check the tag type and validate that the object's specific sub-type can be described by the property. For example, `leaf_size` is only relevant to `bamboo` blocks, so `MaterialLeafSize` checks if the material provided is bamboo.
-- `getFrom` - this is a static class called through reflection by the property engine. It must return an instance of the property if valid to, or `null` if not. This method's body in practice is almost always just copy/pasted from reference implementations.
+    // <--[property]
+    // @object ItemTag
+    // @name firework_power
+    // @input ElementTag(Number)
+    // @description
+    // Controls the firework's power.
+    // Power primarily affects how high the firework flies, with each level of power corresponding to approximately half a second of additional flight time.
+    // -->
 
-Currently, when creating mechanisms, you need to add the mechanism name to the `handledMechs` array. There used to be the equivalent for tags, but that was deprecated in favor of the registry system. If your mechanism isn't recognized, chances are you probably forgot to put it in the array.
+    public static boolean describes(ItemTag item) {
+        return item.getItemMeta() instanceof FireworkMeta;
+    }
 
-For a property to be recognized, it itself needs to be registered. The `properties` package holds all the packages for the different types of properties as well as the `PropertyRegistry` class. To register a property, use `PropertyParser.registerProperty()` and pass in the property class and the tag type it applies to. Make sure to place this call in alphabetical order with the other properties of the same type.
+    @Override
+    public ElementTag getPropertyValue() {
+        return new ElementTag(as(FireworkMeta.class).getPower());
+    }
 
-Take a look at the existing property classes for examples!
+    @Override
+    public String getPropertyId() {
+        return "firework_power";
+    }
 
-#### Extension Properties
+    @Override
+    public void setPropertyValue(ElementTag value, Mechanism mechanism) {
+        if (mechanism.requireInteger()) {
+            editMeta(FireworkMeta.class, fireworkMeta -> fireworkMeta.setPower(value.asInt()));
+        }
+    }
 
-An additional usage of the property system that comes up is as an extension to existing object types. Notably, the Spigot implementation of Denizen has a few extensions of core types such as `BukkitElementProperties`. Also, Depenizen heavily utilizes extension properties to add external-plugin-relevant features to Spigot object types like PlayerTag.
+    public static void register() {
+        autoRegister("firework_power", ItemFireworkPower.class, ElementTag.class, false);
+    }
+}
+```
 
-At a technical level, an extension property:
-- implements `Property` like any normal property would
-- usually does not have any checks in the `describes` method other than object type
-- always returns null from `getPropertyString`
-- has a generic name (usually the class name) as the return from `getPropertyId`
-- does not necessarily have any mechanism(s)
-- exists in a separate project from the one that defines the relevant object
+What each part does:
+
+- `extends ItemProperty<ElementTag>`: the base class for item properties, with the type of the property's value. Other types have their own base classes, such as `EntityProperty` and `MaterialProperty`.
+- `describes`: whether this property applies to the given object at all. Firework power only makes sense for fireworks, so it checks for `FireworkMeta`.
+- `getPropertyValue`: the current value. If it returns `null`, the property is left out of the object's notation, which is right for default or unset values.
+- `getPropertyId`: the property's name, the same as the mechanism and tag names.
+- `setPropertyValue`: what the mechanism does.
+- `register`: `autoRegister` creates the tag and the mechanism by that name in one go. The last argument says whether the tag is *static*, meaning its result depends only on the object and its input, so Denizen may work it out in advance. When in doubt, `false` is the safe choice.
+- The `// <--[property]` meta entry documents the tag and the mechanism at once.
+
+`as(...)` and `editMeta(...)` are helpers from `ItemProperty` for reading and changing the item's meta.
+
+For a property to be recognized, it has to be registered itself. Registrations live in the `PropertyRegistry` class in the `properties` package:
+
+```java
+PropertyParser.registerProperty(ItemFireworkPower.class, ItemTag.class);
+```
+
+Keep the call in alphabetical order with the other properties of the same type.
+
+<span class="parens">Older properties implement the `Property` interface directly, with static `describes` and `getFrom` methods, a `handledMechs` array and an `adjust` method. About half of the properties still look like that. They work, but for a new property use the base classes above.</span>
+
+Take a look at the existing property classes for more examples!
+
+#### Extensions
+
+Sometimes a project needs to add tags to a type that's defined somewhere else. The Paper implementation of Denizen does this for core types: `BukkitElementExtensions` adds tags to ElementTag by calling `ElementTag.tagProcessor.registerTag(...)` from its own static `register` method. Depenizen does the same to add plugin-specific tags to PlayerTag and other types.
+
+An extension class like that:
+- holds no state and isn't a property, it only registers tags and mechanisms;
+- calls the other type's `tagProcessor` directly;
+- lives in a different project or package than the type it extends;
+- has its `register` method called once when the plugin starts.
+
+Older code does the same with an "extension property": a class that implements `Property`, has no checks in `describes` other than the object type, and always returns `null` from `getPropertyString`. You'll still come across those.
