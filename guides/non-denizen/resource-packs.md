@@ -1,425 +1,313 @@
-Resource Packs - Custom Items And Sounds
-----------------------------------------
+Resource Packs: Custom Items, Sounds And Fonts
+----------------------------------------------
 
-This page will answer some common questions from programmers interested in creating visually custom items and adding new sounds into a resource pack.
-There are plenty of tutorials on creating your own resource pack, and less commonly how to implement custom model data and manage sounds within one.
-This guide primarily, details how to correctly format your resource pack, and then implement it into Minecraft using Denizen scripts.
+A resource pack changes how the game looks and sounds for the player. Denizen can't draw a new sword or play a new tune by itself, but it can tell the client which model to show and which sound to play. This page walks through building a small pack with a custom item, a custom sound and custom font images, and using all of them from Denizen scripts.
+
+Everything here was checked on Minecraft 1.21.11 and 26.4. Packs changed a lot in 1.21.4, so older tutorials found online often won't work anymore.
 
 ```eval_rst
 .. contents:: Table of Contents
     :local:
 ```
 
-### Inside The Root Directory
+### Where The Pack Lives
 
-If you don't already have a resource pack: You can get to the `resourcepacks` directory by opening the Resource Packs menu in your Minecraft client and clicking on the "Open Pack Folder" button. Within there, you can create a new folder for your pack.
+Open the Resource Packs menu in your Minecraft client and click "Open Pack Folder". Create a new folder there for your pack, for example `examplepack`.
 
-Directory: `.minecraft/resourcepacks/MyResourcePack/`
+While you're working on it, keep the pack as a plain folder, not a `.zip`. Then you can edit files and press `F3 + T` in-game to reload resource packs and see the change right away. You only need a `.zip` when it's time to send the pack to players.
 
-The main directory within your resource pack folder should contain both:
-- The `Assets` Folder - This is where all your files are placed.
-- `pack.mcmeta` - This is how Minecraft knows what format your Resource Pack is.
-Optimally, you can also include `pack.png` - This is a `64x64` custom image for your pack!
+By the end of this page, the pack will look like this:
 
-#### Example File: `pack.mcmeta`
+```text
+examplepack/
+├── pack.mcmeta
+└── assets/
+    ├── examplepack/
+    │   ├── font/
+    │   │   ├── examplefont.json
+    │   │   └── gui.json
+    │   ├── items/
+    │   │   └── ubersword.json
+    │   ├── models/item/
+    │   │   ├── prosword.json
+    │   │   └── ubersword.json
+    │   ├── sounds/custom/
+    │   │   ├── fanfare1.ogg
+    │   │   └── fanfare2.ogg
+    │   ├── sounds.json
+    │   └── textures/
+    │       ├── gui/custom_inventory.png
+    │       ├── item/prosword.png
+    │       ├── item/ubersword.png
+    │       └── samplefolder/
+    │           ├── sampleimage.png
+    │           └── sampleimage2.png
+    └── minecraft/
+        └── items/
+            └── wooden_sword.json
+```
 
-Inside the `pack.mcmeta` file, you will find this is formatted in a `json` format.
-You need two named strings: `pack_format` and `description`.
-Here is what it looks like inside:
+Every folder and file name must be lowercase, with no spaces. Stick to `a-z`, `0-9`, `_` and `-`.
+
+### `pack.mcmeta`
+
+This file sits at the root of the pack and tells Minecraft which versions the pack is made for.
 
 ```json
 {
-   "pack": {
-      "pack_format": 9,
-      "description": "My Fancy Resource Pack"
-   }
+  "pack": {
+    "description": "My Fancy Resource Pack",
+    "min_format": 75,
+    "max_format": 104
+  }
 }
 ```
 
-##### pack.mcmeta File Key: `pack_format`
+`min_format` and `max_format` are the oldest and newest pack format the pack supports. Each Minecraft version has its own number:
 
-This is the indicator to Minecraft what version of Minecraft this pack was built for. This number can be a bit arbitrary, as it's updated whenever Minecraft updates pack format internals, sometimes even multiple times between a minecraft update.
-- `6` indicates version `1.16.5`,
-- `7` indicates version `1.17`,
-- `8` indicates version `1.18`,
-- `9` indicates version `1.19`,
-- `13` indicates version `1.19.4`
-- `22` indicates `1.20.4`
-- `34` indicates `1.21`
-- For more version options, refer to [This minecraft wiki page](https://minecraft.fandom.com/wiki/Tutorials/Creating_a_resource_pack#Formatting_pack.mcmeta)
+| Minecraft | Resource pack format |
+|---|---|
+| 1.21.11 | 75 |
+| 26.2 | 88 |
+| 26.3 | 97.1 |
+| 26.4 | 104 |
 
-##### pack.mcmeta File Key: `description`
+If your pack has to work on several versions, put the oldest one in `min_format` and the newest one in `max_format`. A version outside that range marks the pack as incompatible in the menu.
 
-This can be blank, or you can optimally fill this with something fancy.
-Unicode characters must be written pre-escaped, like this: `\uCODE`; two examples being:
- `\u2588` for `█`, and `\u00A7` for `§`, the section sign symbol which parses [valid color tags](https://minecraft.gamepedia.com/Formatting_codes) you use to parse colors in minecraft chat.
-If you want red text, your text will look something like `\u00A74Dark Red!`.
-*Note: Color before formatting; Formatting codes persist after a color code, Not vise-versa!*
+`description` is the text shown under the pack's name in the menu. It can be a plain string, or a text component like `{"text": "My Pack", "color": "gold"}`.
 
-You can find special characters in your Character Map.
-If you're on a Windows operating system, `Start` > `Windows Accessories`.
-If you're in Linux using GNOME and Unity, `Gucharmap character map` is a part of `GNOME desktop`.
-If you run a Gnome desktop - you can access it in any of these following ways:
-- Menu on the top of the screen, `(language)` > `Character Map`.
-- `Gucharmap` in terminal.
-- `Applications` > `Accessories` > `Character Map`.
+Optionally you can add `pack.png` next to it, a square picture that serves as the pack's icon.
 
-You can also google search for unicode characters.
+### Your Own Namespace
 
-### Inside The Assets Folder Directory
+Inside `assets` you can have a `minecraft` folder, which replaces vanilla files, and folders of your own, which add new ones. Put everything new into a folder of your own, like `assets/examplepack/`. Then your files never collide with vanilla ones or with other packs.
 
-Directory: `.minecraft/resourcepacks/MyResourcePack/assets/`
+You only need the `minecraft` folder when you're changing something that already exists, like the look of a vanilla item.
 
-This directory should be empty except for the one folder directory: `minecraft`. 
-Toss it in and leave everything else out of here.
+### Custom Items
 
-### Inside The Minecraft Folder Directory
+Since 1.21.4 an item's look is described in three steps:
 
-Directory: `.minecraft/resourcepacks/MyResourcePack/assets/minecraft/`
+1. **Item model definition** in `items/`. It decides which model to show, and can switch between models depending on the item's data.
+2. **Model** in `models/`. The item's shape: a flat picture, or a 3D model.
+3. **Texture** in `textures/`. The picture itself, a `.png`.
 
-Depending on what content you plan on changing, you can create any of the following folders:
+#### The Simple Way: `item_model`
 
-- blockstates - This is where each block-state of materials are saved.
-- font - This is where font data is saved.
-- models - This is where the model data and files are saved.
-- textures - This is where the texture image files are saved.
-- sounds - This is where your sounds are saved.
-- optifine - This is where your optifine data is saved. This guide does not cover this.
+The cleanest way is to give the item its own model with the `item_model` mechanism. Vanilla items stay untouched.
 
-For Optifine support, it's recommended you join their discord and review their documentation at their [Github Source](https://github.com/sp614x/optifine/tree/master/OptiFineDoc/doc).
-
-### Inside The Sounds folder Directory
-
-Directory: `.minecraft/resourcepacks/MyResourcePack/assets/minecraft/sounds/`.
-The sound format Minecraft uses is `.ogg`.
-Free converting tools can be found online, one recommended option being [Audio-Online-Convert.com.](https://audio.online-convert.com/convert-to-ogg).
-For organization's sake, if you're adding new sounds, it is recommended that you place them in a folder named `Custom`. Minecraft's default resource organizes it's sounds by [category](https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/SoundCategory.html).
-You can find Minecraft's default resource sound index here: `.minecraft/assets/indexes/1.21.json`; where `1.21` is the Minecraft version to use.
-All of your sound files <span class="parens">('.ogg' files)</span> should be saved in this directory.
-
-#### Example File: `sounds.json`
-
-This file indexes where Minecraft should look for your sounds.
-Below is an example of a setup for two custom sounds, `defense_levelup0` and `defense_levelup1`.
+The definition goes in `assets/examplepack/items/ubersword.json`:
 
 ```json
 {
-  "entity.player.defense.level": {
-    "sounds": [
+  "model": {
+    "type": "minecraft:model",
+    "model": "examplepack:item/ubersword"
+  }
+}
+```
+
+It refers to the model `examplepack:item/ubersword`, which is the file `assets/examplepack/models/item/ubersword.json`:
+
+```json
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "examplepack:item/ubersword"
+  }
+}
+```
+
+`parent` borrows the shape of a vanilla model: `item/handheld` is held in hand like a tool, and `item/generated` is a regular flat item. `layer0` points to the texture `assets/examplepack/textures/item/ubersword.png`. A regular item texture is 16x16 pixels.
+
+Now the Denizen side:
+
+```dscript_green
+uber_sword:
+    type: item
+    material: wooden_sword
+    display name: <light_purple>Uber Sword
+    mechanisms:
+        item_model: examplepack:ubersword
+```
+
+`- give uber_sword` and you're holding your own sword:
+
+![](images/custom_items.png)
+
+<span class="parens">The purple sword is `uber_sword`, the golden one is `pro_sword` from the next section, and the third is a regular wooden sword for comparison.</span>
+
+Models of your own are easiest to make in [Blockbench](https://blockbench.net/). It's free and exports straight to the `.json` format Minecraft needs.
+
+#### Through `custom_model_data`
+
+Sometimes you'd rather keep the vanilla item and only change its look when it has certain data. For that the item model definition can use `select` on `custom_model_data`. Since this changes a vanilla item, the file goes into the `minecraft` folder: `assets/minecraft/items/wooden_sword.json`.
+
+```json
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "cases": [
       {
-        "name": "custom/defense_levelup0"
-      },
-      {
-        "name": "custom/defense_levelup1"
+        "when": "prosword",
+        "model": { "type": "minecraft:model", "model": "examplepack:item/prosword" }
       }
+    ],
+    "fallback": { "type": "minecraft:model", "model": "minecraft:item/wooden_sword" }
+  }
+}
+```
+
+A wooden sword with the string `prosword` in its `custom_model_data` gets the model `examplepack:item/prosword`. Every other wooden sword falls back to the normal one.
+
+> **In DenizenM:** `custom_model_data` takes a map with lists of `floats`, `strings`, `flags` and `colors`, and strings are much easier to read than numbers. In regular Denizen this mechanism only takes a single number.
+
+The item script for the golden sword:
+
+```dscript_green
+pro_sword:
+    type: item
+    material: wooden_sword
+    display name: <gold>Pro Sword
+    mechanisms:
+        custom_model_data: <map[strings=<list[prosword]>]>
+```
+
+### Custom Sounds
+
+Sounds go in the `sounds` folder of your namespace, as `.ogg` files. Other formats won't play. Any audio editor can export to `.ogg`; [Audacity](https://www.audacityteam.org/) is free and does the job.
+
+Then list them in `assets/examplepack/sounds.json`:
+
+```json
+{
+  "quest.fanfare": {
+    "sounds": [
+      { "name": "examplepack:custom/fanfare1" },
+      { "name": "examplepack:custom/fanfare2" }
     ],
     "subtitle": "Excited Trumpet Noises"
   }
 }
 ```
 
-The first key is the name for the sound; in this example, `entity.player.defense.level`.
-The only data object within the command we need to specify are `sounds`.
-Optionally, you can specify the subtitle that displays if subtitles are enabled in-game.
-If you place multiple sounds within the `"sounds":[]` array, the sound will randomize between them based on their weight.
-The file extension is `.ogg` - other formats are not compatible.
+`quest.fanfare` is the sound's name. Together with the namespace it becomes `examplepack:quest.fanfare`.
 
-For each file, you will need the data: `"name":"FILEPATH/FILENAME"`, excluding the file's extension.
-Optionally, you can manually adjust the following valid properties of the sound:
+In `sounds` list the files, without the `.ogg` extension. If there are several, one is picked at random each time. `subtitle` is what players with subtitles on will see.
 
-1) `volume` - The volume the sound will be played as. 
-    - Default is `1.0`; Valid volume ranges from `0.0` to `1.0`; where `1.0` is the loudest it may be played at.
-    - The Volume value accepts higher values using Denizen's PlaySound, however not by increasing the volume. It increases the audible distance the sound may be heard from. 
-    - For example, volume 5 can be heard from five chunks away.
-2) `pitch` - The pitch the sound plays at, altered from it's original `.ogg` form.
-    - Default is `1.0`; Valid pitches range from `0.0` to `2.0`; where `1.0` is high-pitched and `0.0` will be low-pitched.
-3) `weight` - The chance that this sound will be selected as opposed to randomly.
-            - Higher integers are used more frequently.
-4) `stream` - Determines if the sound should be streamed from it's file.
-    - Default is false.
-    - Recommended to set this value as `true` if the sound is longer than two seconds to avoid lag.
-    - Use this sparingly; it's not optimal to specify everything true.
-    - This is used with all music disks.
-5) `preload` - Determines if the sound should be loaded when loading the pack, as opposed to when the player plays the sound.
-    - Default is false.
-    - Used for ambient noises.
-6) `attenuation_distance` - Determines the reduction rate based on distance.
-    - Default is `1.0`.
-    - Used by portals, beacons, conduits.
-7) `type` - determines if a pre-defined event fires this sound.
-    - Default is `sound`, the other option available is `event`.
-    - `sound` causes the value of `name` to be interpreted as the name of a file.
-    - `event` causes the value of `name` to be interpreted as the name of an already defined event.
-    - used for things like being under-water, in a cave, near a beacon, near a beehive.
+Each file can also have settings, written like `{"name": "examplepack:custom/fanfare1", "volume": 0.5}`:
 
-#### Using Custom Sounds
+- `volume`: from `0.0` to `1.0`, default `1.0`.
+- `pitch`: default `1.0`. Lower makes it deeper, higher makes it higher.
+- `weight`: how often this file is picked compared to the others. Default `1`.
+- `stream`: default `false`. Turn it on for sounds longer than a few seconds, like music, so they don't load into memory all at once.
+- `preload`: default `false`. If `true`, the sound loads with the pack rather than the first time it plays.
+- `attenuation_distance`: how far away the sound can be heard, in blocks. Default `16`.
+- `type`: `file` by default. `event` means `name` is the name of another sound event rather than a file.
 
-Playing your sound is relative to the unique custom name you gave it.
-In our example, we specified the name of the sound as `entity.player.defense.level`.
-You can play this sound with the `playsound` command like this: `/ex playsound <player> entity.player.defense.level custom`.
-In a script, this would look something like this:
+Playing the sound from Denizen:
 
 ```dscript_green
-MyCustomSound:
+quest_fanfare:
     type: task
     script:
-        - playsound <player> sound:entity.player.defense.level custom
+    - playsound <player> sound:examplepack:quest.fanfare custom
 ```
 
-### Inside The Blockstates Folder Directory
+The `custom` argument tells `playsound` this is a sound name from a resource pack, not one of the built-in ones. You can also give a volume above `1.0` in `playsound`: the sound won't get louder, but it'll be heard farther away.
 
-Directory: `.minecraft/resourcepacks/MyResourcePack/assets/minecraft/blockstates/`
+### Custom Fonts
 
-To modify each individual block-state of an item, you must specify each individual blockstate.
-Additional blockstates cannot be specified.
-When specifying blockstate models, the relative folder directs to the `Models` directory, located at `/assets/minecraft/models/`.
-Adjusting these is not covered in this guide.
+Fonts let you put any picture into text: icons, emoji, even a whole background for a menu.
 
-### Inside The Models Folder Directory
+#### A Simple Font
 
-Directory: `.minecraft/resourcepacks/MyResourcePack/assets/minecraft/models/`
+Create `assets/examplepack/font/examplefont.json`:
 
-To "Create" new items, you will need to modify existing items within Minecraft.
-This can and was previously done with Durability, but optimally utilized with `custom_model_data` that was implemented in Minecraft 1.14.
-The three object model types for model data are `Block States`,`Block Models`, and `Item Models`.
-Block States and Block Model data are not covered in this guide.
-
-#### Example File: `wooden_sword.json`
-
-Existing files such as `wooden_sword` for example, should look like this:
-
-```json
-{
-    "parent": "item/handheld",
-    "textures": {
-        "layer0": "item/wooden_sword"
-    }
-}
-```
-
-The above example is `wooden_sword.json`, which is located at `/assets/minecraft/models/item/wooden_sword.json`.
-The `parent` key indicates the model data this file injects data for.
-The data's value for parent specified are the `FILEPATH/FILENAME` from the `models` directory if specifying a model file,
-and the `textures` directory if specifying a texture. 
-
-In the above example, the `wooden_sword` utilizes the parent model located at: `/assets/minecraft/textures/item/handheld.json`.
-In the above example, the `wooden_sword` utilizes the texture image located at: `/assets/minecraft/textures/item/wooden_sword.png`.
-
-Note that removing `parent` keys if you are not specifying all display properties of an item will return unexpected results.
-The `wooden_sword`, for example, utilizes the parent file `/assets/minecraft/textures/item/generated.json`;
-which also utilizes a parent file at `/assets/minecraft/textures/builtin/generated.json`.
-If these files do not exist altered in the pack, they utilize the respective existing file within Minecraft's default resource.
-To add the `custom_model_data` predicate, we specify this in the `Overrides` key.
-Here is an example of the override, and the `custom_model_data` specified.
-
-```json
-{
-    "parent": "item/handheld",
-    "textures": {
-        "layer0": "item/wooden_sword"
-    },
-    "overrides": [
-        { "predicate": { "custom_model_data": 1 }, "model": "item/custom/dserver_ubersword" }
-    ]
-}
-```
-
-*Note: Remember that objects and arrays are separated by commas.*
-The above example extends the item `wooden_sword` to have an additional item model when the item in-game has the mechanism applied.
-This file is located at: `/assets/minecraft/models/item/custom/dserver_ubersword.json`.
-Valid `custom_model_data` entries are integers, <span class="parens">(including larger integers, as opposed to the durability predicate which is more limited)</span>.
-An example of this file with multiple custom model data's specified looks like this:
-
-```json
-{
-    "parent": "item/handheld",
-    "textures": {
-        "layer0": "item/wooden_sword"
-    },
-    "overrides": [
-        { "predicate": { "custom_model_data": 1 }, "model": "item/custom/dserver_ubersword" },
-        { "predicate": { "custom_model_data": 2 }, "model": "item/custom/dserver_prosword" },
-        { "predicate": { "custom_model_data": 3 }, "model": "item/custom/dserver_greatsword" },
-        { "predicate": { "custom_model_data": 4 }, "model": "item/custom/dserver_decentsword" }
-    ]
-}
-```
-
-#### Example File: `custom_item.json`
-
-Your custom item's model data file is something you may or may not adjust yourself.
-There are plenty of options for modeling software available, the most commonly recommended is [BlockBench](https://blockbench.net/), which is free and very capable, or  [Cubik Pro](https://cubik.studio/) which is non-free but some have claimed that it is powerful.
-Note that the software you use must be able to export the model to a `.json` file format.
-Cubik Pro specifically saves the model, and the respective image file, into it's correct locations and formats the model file correctly.
-When you place your custom item's model data into the location you direct it to in the above example, the top of your model file should look something like this:
-
-```json
-{
-	"textures": {
-		"particle": "item/custom/handheld/dserver_ubersword",
-		"texture": "item/custom/handheld/dserver_ubersword"
-	},
-```
-
-Note that you do still need any other parts of the JSON file, such as the `"parent"` key.
-
-In the above example the `particle` and `texture` keys both point to the image files we will be saving at the directory: `/assets/minecraft/textures/item/custom/handheld/dserver_ubersword.png`.
-
-#### Using Custom Items
-
-Giving yourself the item is simple. If it's a one-off time you need the thing or you're just generally testing, 
-you can use the [`/ex` command](/guides/first-steps/ex-command) like this:
-`/ex give wooden_sword[custom_model_data=1]`.
-The item script simply looks something like this:
-
-```dscript_green
-UberSword:
-    type: item
-    material: wooden_sword
-    mechanisms:
-        custom_model_data: 1
-```
-
-The `custom_model_data` is in-line with any other mechanisms you choose to specify with the custom item.
-You can give yourself the custom item just like any other item script, `/ex give dserver_ubersword` or in any script with the `give` or `inventory` command.
-
-### Inside The Textures folder Directory
-
-Directory: `.minecraft/resourcepacks/MyResourcePack/assets/minecraft/textures/`.
-This is where your image files are saved.
-These files should be in the relative filepath specified within the model file that it corresponds to.
-
-### Making Custom Fonts
-
-One of the many useful tools in a resource pack is custom fonts! This allows at the most basic of course to mess with the text font, but also allows you to make emojis, or even entire custom images! A font with an inventory-sized custom image, placed in an inventory title, allows you to have a custom inventory GUI screen!
-
-#### How Do I Make A Custom Font?
-
-Simple!
-
-Step 1: In your resource pack, make sure you have a pack-specific folder. Many other features expect you to override the `minecraft` folder, but this one allows you to just make your own. So instead of `assets/minecraft/font`, you'll have `assets/examplepack/font` (but replace `examplepack` with the name of your pack... or any simple identifier you prefer).
-Step 2: inside `assets/examplepack/font`, create a file named something like `examplefont.json` (but again, name it whatever you want to identify it - say `gui.json` or `particles.json` or something).
-Step 3: inside that json file, add the following:
 ```json
 {
   "providers": [
-      {
-          "type": "bitmap",
-          "file": "examplepack:samplefolder/sampleimage.png",
-          "ascent": 8,
-          "height": 8,
-          "chars": [
-              "a"
-          ]
-      },
-      {
-          "type": "bitmap",
-          "file": "examplepack:samplefolder/sampleimage2.png",
-          "ascent": 8,
-          "height": 8,
-          "chars": [
-              "b"
-          ]
-      }
+    {
+      "type": "bitmap",
+      "file": "examplepack:samplefolder/sampleimage.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": ["a"]
+    },
+    {
+      "type": "bitmap",
+      "file": "examplepack:samplefolder/sampleimage2.png",
+      "ascent": 8,
+      "height": 8,
+      "chars": ["b"]
+    }
   ]
 }
 ```
-Note the usage of `samplefolder` and `sampleimage` as again spots to fill in your own names.
 
-Step 4: in `assets/examplepack/textures/samplefolder/`, add `sampleimage.png` as any valid image of any valid size (8x8, 32x32, 128x128, etc.)
+Each entry ties a character to a picture. Here `a` becomes `sampleimage.png` and `b` becomes `sampleimage2.png`. Put the pictures in `assets/examplepack/textures/samplefolder/`. The size can be anything (8x8, 32x32, 128x128 and so on). If you need pictures to test with, take these: [sampleimage.png](images/denizen_pack_image.png), [sampleimage2.png](images/denizen_pack_image2.png).
 
-These folder and file names can be anything, as long as they are: ASCII (a-z, 0-9), all lower case, and short/simple. Basically, don't tempt fate of bugs by using complicated or messy names.
+Reload the pack and try:
 
-It's important to make sure the names in the JSON file content are the same as the real file paths.
+`/ex narrate <&font[examplepack:examplefont]>ab`
 
-If you need images to test with, here's a pair of valid images you can use: [sampleimage.png](images/denizen_pack_image.png), [sampleimage2.png](images/denizen_pack_image2.png)
-
-Step 5: Load up your pack in-game.
-
-Step 6: In-game, try `/ex narrate <&font[examplepack:examplefont]>ab`
-
-Notice how `examplepack` (the folder name) is used, and `examplefont` (the json file name) is used. Replace these with the names you chose yourself for the files.
-
-Notice also that the text `ab` corresponds to the `"a"` and `"b"` lines in the JSON.
-
-You should see your new images:
+Note `examplepack` (the namespace folder) and `examplefont` (the file name). The text `ab` turns into the two pictures:
 
 ![](images/custom_font_demo.png)
 
-If you'd like to embed custom fonts within a normal line, you can also do `/ex narrate "Hi there <element[ab].font[examplepack:examplefont]> how's it going?"`, or you can just use `<&font[minecraft:default]>` to swap back to default font at any time.
+To put pictures in the middle of a normal line, use `.font` on just that piece:
 
-#### Now How Do I Add More Images To The Font?
+`/ex narrate "Hi there <element[ab].font[examplepack:examplefont]> how's it going?"`
 
-Just copy/paste the block starting a `{` and ending at `}`, and make sure to add a `,` in between each block (but not one after the last block), then edit the `chars` to a new letter or number you haven't used, and change the `file` to your new image file's path.
+Or switch back to the normal font with `<&font[minecraft:default]>`.
 
-Some users prefer to have `chars` in the form of `\uF801` in the JSON and then use `<&chr[f801]>` in script, incrementing the number by 1 for each new value. This can sometimes be useful for organization, but is mostly just an artifact of the old standard of overriding the Minecraft default font instead of using a custom font.
+#### More Pictures
 
-#### How Do I Make Big or Small Images?
+Copy one entry from `{` to `}`, add a comma between entries (but not after the last one), give it a new character and a new file.
 
-Changing the actual size of the `.png` file does nothing - to change the scale of the image, edit the `height` and `ascent` value in the JSON file.
+Some people use characters like `\uE001` in the JSON and `<&chr[E001]>` in scripts, counting up for each new picture. It's handy for keeping things in order, but regular letters are fine too, since the font only applies where you use `<&font>`.
 
-The `height` is how big the image should be, and `ascent` is how much to move it up or down relative to the line of text it's in.
+#### Size And Position
 
-The default size of text is `8` for both height and ascent.
+The size of the `.png` doesn't matter. What decides it is `height`, how tall the picture is on screen, and `ascent`, how far it's shifted up from the line. For normal text both are `8`.
 
-Note that text bigger than `8` will overlap other lines if used in chat.
+In chat, pictures taller than `8` will overlap neighboring lines.
 
-#### How Do I Make A Custom Inventory GUI?
+> **In DenizenM:** for item and block icons you don't need a font at all: `<&sprite[minecraft:items:item/emerald]>` puts any texture from the game or your pack straight into text. See [Text Styling](/guides/denizenm/text-effects).
 
-Here's an example pack for custom inventory GUIs:
+### A Custom Inventory Menu
 
-You can add this json in as for example `assets/examplepack/font/gui.json`
+A picture can be placed in an inventory's title. If it's the size of the whole window and shifted into the right spot, it covers the regular chest background. That's how menus with fully custom looks are made.
+
+Create `assets/examplepack/font/gui.json`:
 
 ```json
 {
   "providers": [
-      {
-          "type": "bitmap",
-          "file": "examplepack:gui/vanilla_inventory_reference.png",
-          "ascent": 13,
-          "height": 127,
-          "chars": [
-              "a"
-          ]
-      },
-      {
-          "type": "bitmap",
-          "file": "examplepack:gui/custom_inventory.png",
-          "ascent": 13,
-          "height": 127,
-          "chars": [
-              "b"
-          ]
-      },
-      {
-          "type": "bitmap",
-          "file": "examplepack:gui/space.png",
-          "ascent": -32768,
-          "height": -10,
-          "chars": [
-              "-"
-          ]
-      },
-      {
-          "type": "bitmap",
-          "file": "examplepack:gui/space.png",
-          "ascent": -32768,
-          "height": -170,
-          "chars": [
-              "="
-          ]
+    {
+      "type": "bitmap",
+      "file": "examplepack:gui/custom_inventory.png",
+      "ascent": 13,
+      "height": 127,
+      "chars": ["b"]
+    },
+    {
+      "type": "space",
+      "advances": {
+        "-": -8,
+        "=": -169
       }
+    }
   ]
 }
 ```
 
-In this pack, `-` uses "space" - a 1x1 empty image, with very specific ascent and height meant to adjust the image backwards into the spot it's meant to be at from an inventory title to apply over the full GUI, and `=` will move the text back to the normal spot. [Here's a space image you can use](images/space.png).
+`b` is the picture, a background for a six-row chest. The `space` type doesn't draw anything, it only moves the text: `-` moves 8 pixels left so the picture starts at the window's edge, and `=` moves back 169 pixels so the regular title text starts in its usual place.
 
-Character `a`, `vanilla_inventory_reference`, is a picture of a vanilla inventory that can be used as a template. [You can download the reference here](images/vanilla_inventory_reference.png). If you use a custom texture pack, you might prefer to use that pack's inventory image as a reference instead of the vanilla one.
+As a starting point, take [this template of a vanilla chest](images/vanilla_inventory_reference.png) and draw over it. [Here's an edited one, for example](images/custom_inventory.png).
 
-Character `b`, `custom_inventory`, is an edit of the vanilla image to demonstrate usage. [You can download my test demo here if you want it](images/custom_inventory.png).
-
-Apply it to an inventory script like so:
+Now the inventory script:
 
 ```dscript_green
 example_gui:
@@ -437,59 +325,72 @@ example_gui:
     - [] [] [] [] [] [] [] [] []
 ```
 
-Note the usage of `<&f>` to set the color to white (so it doesn't ruin the image by changing the color) `-` to move the position back, `b` to add the image, and `=` to move the position back to default, the `<&font[minecraft:default]>` to swap back to the default font, then `<&0>` to set color back to default black, and finally the normal inventory name.
+Piece by piece, the title is:
 
-Open that with `/ex inventory open d:example_gui` to see it in action.
+- `<&f>`: white, so the picture's colors aren't tinted;
+- `<&font[examplepack:gui]>`: switch to our font;
+- `-`: step to the window's edge;
+- `b`: draw the background;
+- `=`: step back to where the title normally starts;
+- `<&font[minecraft:default]><&0>`: back to the normal font and a dark text color;
+- `Hello there!`: the title itself.
+
+Open it with `/ex inventory open d:example_gui`:
 
 ![](images/example_inv_demo.png)
 
-In real usage, you don't have to match the inventory GUI's structure, you can completely block out spaces or anything else you'd like - the reference is mainly just helpful to keep track of where items will show up if added to the inventory.
+You don't have to follow the vanilla layout: hide slots, draw buttons, anything. The template just helps you see where items will show up. Leave the slots slightly transparent if you want the highlight when hovering an item to show.
 
-You may prefer to set parts of the image to transparent to allow the background-highlight when selecting items to show up properly.
-
-Here's an inventory GUI example that's a bit closer to a real world one: [(Click to download if you want it)](images/awful_inv_demo.png)
+Here's an example closer to a real one: [(click to download)](images/awful_inv_demo.png)
 
 ![](images/masterpiece_inv.png)
 
-*The above image serves as a reminder that even after you master coding, you can still benefit from hiring an artist to help with the resource pack rather than trying to do it all yourself.*
+*The picture above is a reminder that even once you've mastered scripting, it's worth hiring an artist for the resource pack instead of drawing everything yourself.*
 
-Hopefully this is enough to spark your imagination flying with the types of custom interfaces you could actually achieve! If not, [join the Discord](https://discord.gg/F2nftfP3nq) and look in the `#showcase` channel, a bunch of really neat things have been showcased using custom inventory GUI images!
+More ideas for custom menus can be found in the `#showcase` channel on [our Discord](https://discord.gg/F2nftfP3nq).
 
-#### Fonts Conclusion
+### Sending The Pack To Players
 
-If you followed this font guide exactly without changing any of the names, your pack's file structure should match this:
+So far the pack only works for you. To get it to every player:
 
-![](images/examplepack_structure.png)
+1. **Make a `.zip`.** `pack.mcmeta` must be at the root of the archive, not inside another folder. Select the contents of the pack folder and zip those, not the folder itself.
+2. **Upload it somewhere with a direct download link.** The link must download the file itself, not open a page with a download button.
+3. **Get the SHA-1 hash of the file.** On Windows: `certutil -hashfile examplepack.zip SHA1`, on Linux and macOS: `sha1sum examplepack.zip`. The hash lets the client tell whether the pack changed, so it doesn't download it again every time.
+4. **Send it from a script:**
 
-### Tips, Tricks And Notes While You Create
+```dscript_green
+server_pack:
+    type: world
+    events:
+        after player joins:
+        - resourcepack url:https://example.com/examplepack.zip hash:0123456789abcdef0123456789abcdef01234567 forced
+        on resource pack status status:DECLINED:
+        - narrate "<red>Without the server pack some items will look wrong."
+```
 
-A very handy trial-and-error debugging tricks for creating resource packs is that you can actively edit the pack and view your changes in-game.
-One of the most common misconceptions of resource packs is that you need to have it saved as a `.zip`.
-FALSE! You can save this directly in your resource packs folder, edit and just reload!
-The default hotkey to reload your resource packs is `F3 + T`.
+`forced` means players who decline the pack get disconnected. Leave it out if the pack is optional. The `resource pack status` event tells you whether the player accepted the pack and whether it loaded.
 
-If you run across a flat purple and black square texture, this is the default Minecraft missing data replacement. 
-- if your item is flat with the purple/black texture, your item's model file path is misconfigured or is missing.
-- If your item has shape but no texture, your model file's image path is misconfigured or you're missing the image file.
-- if your item is normal, your resource pack is not registering any changes made to the item.
+You can also set the pack in `server.properties` with the `resource-pack` and `resource-pack-sha1` settings. Then it's sent without any script at all.
 
-There is an incredibly handy JSON formatter and Validator you can find [Here](https://jsonformatter.curiousconcept.com/) for checking your JSON data.
-Minecraft will give no indicators excluding broken texture images and models if your files are wrongly formatted.
+> **In DenizenM:** `resourcepack add` sends one more pack on top of the ones already loaded, and the `remove_resource_pack` and `remove_resource_packs` mechanisms take them back off. That makes it easy to, say, load a separate pack only for an event.
 
-Custom textures, models and sounds can be placed within as many sub-folders as you would like. Remember to keep all file and folder names lowercase to avoid case-sensitivity issues.
+### When Something Doesn't Work
 
-Your default Resource Packs folder is located in your default minecraft directory, and looks something like this:
-`C:/Users/[username]/AppData/Roaming/.minecraft/resourcepacks` (jump straight there via `%appdata%/.minecraft/resourcepacks`) on Windows, or `/home/[username]/.minecraft/resourcepacks` on Linux.
-You can also just directly open the folder with the `Open Resource Pack Folder` button in the `Resource Packs...` section of your in-game menu.
+Minecraft barely complains about broken packs, so here's what to look for:
 
-The best template for modifying existing models and textures for Minecraft is the default resource,
-which can be found in your Version Jar directly located in the directory: `/.minecraft/versions/`.
-You can extract this to its respective file and locate the `Assets` folder within.
-Note that if you copy the entire `assets` folder as a template, you may consider removing material you don't change,
-as it's extra file storage you don't need to contribute to the resource pack.
+- **A purple and black square.** The texture wasn't found: check the path in `layer0` and that the `.png` exists there.
+- **The item looks completely vanilla.** The item model definition wasn't found or doesn't match. Check the name in `item_model`, the path in `items/`, and that the pack is turned on.
+- **A missing-model cube.** The definition was found, but the model in `models/` wasn't.
+- **Nothing helps.** Open the client's log, `logs/latest.log` in the Minecraft folder. Errors in models and JSON files show up there with the file name.
+
+To check whether a JSON file is valid, [a JSON validator](https://jsonformatter.curiousconcept.com/) helps. A comma after the last element, or a missing one between elements, is the most common mistake.
+
+The best reference for how vanilla items are built is the vanilla game itself. Open the version jar from `.minecraft/versions/` as a zip archive: in `assets/minecraft` you'll find every vanilla item definition, model and texture. Copy only the files you're going to change into your pack, not the whole folder.
 
 ### Related Technical Docs And Links
 
-* [Playsound Command Meta](https://denizenm-meta.middlexen.dev/Docs/Commands/playsound)
+* [Playsound command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/playsound)
+* [Resourcepack command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/resourcepack)
+* [ItemTag.item_model mechanism doc](https://denizenm-meta.middlexen.dev/Docs/Mechanisms/itemtag.item_model)
+* [Blockbench](https://blockbench.net/)
 * [JSON Formatter and Validator](https://jsonformatter.curiousconcept.com/)
-* [Online-Convert.com | Convert Audio to OGG Format](https://audio.online-convert.com/convert-to-ogg)

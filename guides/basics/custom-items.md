@@ -65,7 +65,7 @@ ancient_sword:
 
 ![](images/item_ancient_sword.png)
 
-To see which mechanisms items have, check the meta: search for `ItemTag.` in the **Mechanisms** section <span class="parens">(how to search is covered on the [finding the right tool](/guides/basics/finding-tools) page)</span>. For example, `custom_model_data` comes in handy once you get to [resource packs](/guides/non-denizen/resource-packs) and want to give an item its own texture.
+To see which mechanisms items have, check the meta: search for `ItemTag.` in the **Mechanisms** section <span class="parens">(how to search is covered on the [finding the right tool](/guides/basics/finding-tools) page)</span>. For example, `item_model` and `custom_model_data` come in handy once you get to [resource packs](/guides/non-denizen/resource-packs) and want to give an item its own texture.
 
 ### An Item That Does Something
 

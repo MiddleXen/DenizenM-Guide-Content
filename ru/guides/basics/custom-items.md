@@ -65,7 +65,7 @@ ancient_sword:
 
 ![](images/item_ancient_sword.png)
 
-Какие механизмы есть у предметов, смотрите в мете: ищите `ItemTag.` в разделе **Mechanisms** <span class="parens">(как искать, рассказано на странице [Поиск нужного инструмента](/guides/basics/finding-tools))</span>. Например, `custom_model_data` пригодится, когда дойдёте до [ресурспаков](/guides/non-denizen/resource-packs) и захотите дать предмету свою текстуру.
+Какие механизмы есть у предметов, смотрите в мете: ищите `ItemTag.` в разделе **Mechanisms** <span class="parens">(как искать, рассказано на странице [Поиск нужного инструмента](/guides/basics/finding-tools))</span>. Например, `item_model` и `custom_model_data` пригодятся, когда дойдёте до [ресурс-паков](/guides/non-denizen/resource-packs) и захотите дать предмету свою текстуру.
 
 ### Предмет, который что-то делает
 
