@@ -58,9 +58,9 @@ The tag with the same name returns the current value: `<biome[desert].attribute[
 
 On 26.3 and newer, `bed_rule` has two keys instead of `explodes`: `destroy_on_use` and `destroy_on_leave`. The old `explodes` still works and sets both.
 
-### Teleporting Without A Stutter: `teleport ... async`
+### Teleporting Without Lag: `teleport ... async`
 
-When you teleport a player far away, the server has to load the chunks there first, and everyone on it feels a stutter. With `async` the chunks load in the background, and the player moves once they're ready:
+When you teleport a player far away, the server has to load the chunks there first, and everyone on it gets lag. With `async` the chunks load in the background, and the player moves once they're ready:
 
 ```dscript_green
 - ~teleport <player> <[destination]> async

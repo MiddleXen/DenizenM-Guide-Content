@@ -8,7 +8,7 @@ Async Scripts
 
 ### The Problem It Solves
 
-A Minecraft server does almost everything in one *main thread*: moving mobs, handling players, running scripts. It has 50 milliseconds for each tick. If a script spends 130 ms calculating something, the server stands still all that time, and players feel a stutter.
+A Minecraft server does almost everything in one *main thread*: moving mobs, handling players, running scripts. It has 50 milliseconds for each tick. If a script spends 130 ms calculating something, the server stands still all that time. For players that's lag: mobs freeze, blocks break late, and everything hangs for a moment.
 
 DenizenM can run scripts in another thread. The calculation takes just as long, but the server doesn't notice.
 
@@ -52,9 +52,9 @@ When only one line is heavy, you don't need a block:
 - ~define result <[huge_list].parse_tag[<[parse_value].to_uppercase>]>
 ```
 
-### Background Work Nobody Waits For
+### Start It And Move On: `async detached`
 
-`async detached` starts the block and moves on right away. Definitions don't get into it by themselves; list the ones you need in `copy_defs:`, separated by `|`:
+A script waits for a regular `async` block: the next line only runs once the block is done. Sometimes there's nothing to wait for, like when you just want to write something to a log. Add `detached` then: the block works on its own, and the script moves on right away.
 
 ```dscript_green
 - define name <player.name>
@@ -64,39 +64,46 @@ When only one line is heavy, you don't need a block:
 - narrate "Welcome to the shop!"
 ```
 
+The player sees the welcome message at once, and the line shows up in the log a second later.
+
+The block gets a copy of all the script's definitions. If there are big lists among them, copying them every time is expensive, so in `copy_defs:` you can list only the ones you need, separated by `|`.
+
+Whatever the block calculates isn't ready on the next line yet. If you need the result right away, use a regular `async`.
+
 ### What You Can Do Inside
 
-The world can't be changed from another thread, but you rarely have to think about it. If there's a command like `give` or `teleport` inside `async`, DenizenM hands it to the main thread by itself and waits for it. The script won't break.
+Some commands and tags aren't safe to run in another thread: they change the world, or read something the server may be changing at that very moment. If a command like that, such as `give` or `teleport`, comes up inside `async`, DenizenM sends it to the main thread, waits for it to finish, and only then comes back to your script.
 
-The only difference is speed:
+There won't be an error, but **your script gets a delay**: it stands and waits for its turn on the main thread. So it's better not to do that. Calculate inside the block, and give items and teleport after it.
 
-- **Runs right away, no waiting:** math, text, lists, maps, definitions, `if`, loops, files, `webget`, and messages to players: `narrate`, `actionbar`, `playsound`.
-- **Needs the main thread:** anything that reads or changes the world and players: `<player.health>`, `<player.location>`, `give`, `modifyblock`.
+- **Runs in the other thread, no waiting:** math, text, lists, maps, definitions, player and server flags, `if`, loops, files, `webget`, `narrate` and `actionbar` messages, `playsound` sounds.
+- **No waiting either:** many simple player and entity tags, like `<player.name>`, `<player.location>`, `<player.health>`, `<player.gamemode>`.
+- **Goes to the main thread:** commands that change the world and players: `give`, `teleport`, `modifyblock`. And some tags: `<player.item_in_hand>`, `<player.inventory>`, `<player.money>`, `<player.has_permission[...]>`.
 
-Whether a given tag is safe is listed in [the documentation](https://denizenm-meta.middlexen.dev) under "Async Safety".
-
-DenizenM can read about 180 more tags off-thread than regular Denizen, right away and without waiting: most entity properties, a player's `client_options`, a world's `gamerule`, most cuboid tags, and a location's `biome` and `highest`.
+There's no need to guess: whether a tag is safe is listed in [the documentation](https://denizenm-meta.middlexen.dev) under "Async Safety".
 
 ### The One Rule
 
-**The first call to the main thread can cost up to a full tick, which is up to 50 ms.** The ones right after it take microseconds.
+**Every call to the main thread is a trip there and back, and the script waits for it.** One trip can take up to a full tick, which is up to 50 ms. When they come one after another, the later ones are usually faster, but don't count on it.
 
-So read what you need from the world *before* the block, and only calculate inside it:
+So read anything unsafe *before* the block, and only calculate inside it.
 
-```dscript_yellow
-# The block has to go to the main thread
+```dscript_red
+# 20 repeats - 20 trips to the main thread and back
 - async:
     - repeat 20:
-        - narrate "Health: <player.health>"
+        - narrate "In hand: <player.item_in_hand.material.name>"
 ```
 
 ```dscript_green
-# Health is read once, and the block never waits
-- define health <player.health>
+# The item is read once before the block, no trips at all
+- define item <player.item_in_hand.material.name>
 - async:
     - repeat 20:
-        - narrate "Health: <[health]>"
+        - narrate "In hand: <[item]>"
 ```
+
+On a test server, 20 calls like these in a row cost the script anywhere from 50 ms to almost a full second of waiting.
 
 ### When You Don't Need It
 
@@ -122,9 +129,7 @@ If the waiting takes longer than the work itself, the block is better off remove
 
 ### The Fine Print
 
-**`~define` learns.** DenizenM remembers what each `~` line cost. The first time, it always goes to another thread. If the work turned out tiny, later runs do it right where they are, with no crossing at all. So the first run of a script can be noticeably slower than the rest: when you measure, start from the second one.
-
-**Which thread is running.** `<queue.is_async>` tells you whether the queue is async, and `<util.current_thread>` which thread is reading the tag right now. They don't always agree: inside `~define` the queue is a normal one, but the tag is read on a worker thread.
+**Which thread is running.** `<queue.is_async>` tells you whether the queue is async, and `<util.current_thread>` which thread the tag itself is read in. They don't always agree: on a `~define` line the queue is a normal one, but the tag is read in another thread.
 
 ```dscript_green
 - narrate "<util.current_thread> <queue.is_async>"
