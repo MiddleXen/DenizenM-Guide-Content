@@ -20,13 +20,17 @@ The integration Denizen has with Citizens actually works in two ways:
 
 Of course, the most popular usage of the Denizen-Citizens connection is having NPCs that give and take part in RPG-style questing. Denizen has a fairly powerful set of systems dedicated to this specific task <span class="parens">(but still generic enough that it can be used for other cases)</span>.
 
+You can see what that looks like in practice in [Putting It Together](/guides/put-it-together/kill-quest).
+
 ### Conversations
 
-The tools made available most ideally for RPG-style questing are also a great fit for anything that fits the model of players having a conversation with an NPC. This includes, for example, a conversation being the access point for an NPC's shop <span class="parens">(which would then be handled by an inventory GUI Denizen script or similar)</span>.
+The tools made available most ideally for RPG-style questing are also a great fit for anything that fits the model of players having a conversation with an NPC. This includes, for example, a conversation being the access point for an NPC's shop <span class="parens">(which would then be handled by an [inventory GUI](/guides/put-it-together/inventory-guis) Denizen script or similar)</span>.
+
+How NPCs like these are built is covered in the [NPCs](/guides/npcs/assignment-scripts) section.
 
 ### Cutscenes
 
-One neat thing that's achieved less often but always at least a thought-about-doing for many servers, is NPC-driven cutscenes. With a few careful usages of the `walk` command, perhaps the `rotate` command, and optionally the spectator functionality, it's pretty simple to write a Denizen script that uses NPCs to act out a scene in front of players.
+One neat thing that's achieved less often but always at least a thought-about-doing for many servers, is NPC-driven cutscenes. With a few careful usages of the `walk` command, perhaps the `look` command, and optionally the spectator functionality, it's pretty simple to write a Denizen script that uses NPCs to act out a scene in front of players.
 
 ### Uniqueness
 

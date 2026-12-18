@@ -6,7 +6,7 @@ What Can You Do With Denizen?
     :local:
 ```
 
-### Let Me Put It Simply
+### In Short
 
 ![](images/throughdenizen.gif)
 
@@ -64,4 +64,4 @@ hero_sword:
     enchantments:
     - sharpness:5
 ```
-You can easily just `- give hero_sword` at any time, and use simple world events to give special properties to your items.
+You can easily just `- give hero_sword` at any time, and use simple world events to give special properties to your items. More on that in [Custom Items](/guides/basics/custom-items).

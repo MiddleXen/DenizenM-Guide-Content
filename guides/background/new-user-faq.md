@@ -36,7 +36,7 @@ First: If you can spare a couple hours per week, you probably have enough time t
 
 If you can't... well why are you trying to run a Minecraft server? Running a server takes a lot of time and effort.
 
-If the reason you're low on time is you need something made *now* and next week is too late, consider hiring a scripter on our [Discord](https://discord.gg/F2nftfP3nq).
+If the reason you're low on time is you need something made *now* and next week is too late, consider hiring a scripter on [our Discord](https://discord.gg/F2nftfP3nq).
 
 If the reason you're low on time is just that your server takes too much time already and you just don't want to spend *even more* time on it, consider delegating the task of learning to script to a friend/admin/co-owner. Anyone can learn Denizen, you just need to find the friend who's willing to spend some time and effort to learn scripting and help your server.
 
@@ -44,7 +44,7 @@ If the reason you're low on time is just that your server takes too much time al
 
 #### Can I Just Skim The Guide?
 
-**You cannot just skim this guide.** This is a beginner's guide, not documentation. It's designed to teach you the basics step-by-step, and won't make sense if you skip ahead. After you've completed the "First Steps" and "Basics" sections, you'll understand enough to be able to open the documentation pages (NOT this guide) and skim that for specifics you need.
+**You cannot just skim this guide.** This is a beginner's guide, not documentation. It's designed to teach you the basics step-by-step, and won't make sense if you skip ahead. After you've completed the "First Steps" and "Basics" sections, you'll understand enough to be able to open [the documentation](https://denizenm-meta.middlexen.dev) (NOT this guide) and skim that for specifics you need.
 
 #### So Should I Read Everything?
 
