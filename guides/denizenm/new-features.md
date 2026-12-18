@@ -71,7 +71,7 @@ The `~` makes the script wait for the arrival. Without it, the next line runs wh
 
 ### Sounds And Particles
 
-**A sound that moves.** `playsound` normally plays at a point. With `source:` it comes from an entity and moves along with it:
+Normally, `playsound` plays at a point. With `source:` it comes from an entity and moves along with it:
 
 ```dscript_green
 - playsound sound:entity_ender_dragon_growl source:<[boss]>
@@ -81,15 +81,15 @@ Don't give a location here: a sound comes either from a point or from an entity.
 
 A sound from an entity stops by itself when the entity dies.
 
-**A sound for certain players.** `- playsound <[location]> sound:block_note_block_bell targets:<player>` is only heard by the player you name.
+To let only certain players hear a sound, name them in `targets:`: `- playsound <[location]> sound:block_note_block_bell targets:<player>`.
 
-**Particles from afar.** The client doesn't show particles beyond 32 blocks, even with a large visibility. The `forced` argument gets around that:
+The client doesn't show particles beyond 32 blocks, even with a large visibility. The `forced` argument gets around that:
 
 ```dscript_green
 - playeffect effect:end_rod at:<[location]> quantity:100 visibility:100 forced
 ```
 
-**The snowball on 26.4.** Minecraft 26.4 removed the `item_snowball` particle, so `playeffect effect:item_snowball` gives an error there. It's now the item particle with a snowball:
+Minecraft 26.4 removed the `item_snowball` particle, so `playeffect effect:item_snowball` gives an error there. It's now the item particle with a snowball:
 
 ```dscript_green
 - playeffect effect:item special_data:[item=snowball] at:<[location]> quantity:10

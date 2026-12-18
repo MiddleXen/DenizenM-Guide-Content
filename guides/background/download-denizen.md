@@ -10,9 +10,9 @@ How Do I Download Denizen?
 
 This guide is written for DenizenM, a build of Denizen for Paper servers. To use it, you need two things.
 
-**A Paper server.** Paper itself or a fork of it, like Purpur. A vanilla server, Forge, Fabric, and even Spigot won't work: DenizenM runs on Paper only.
+The first is a Paper server: Paper itself or a fork of it, like Purpur. A vanilla server, Forge, Fabric, and even Spigot won't work: DenizenM runs on Paper only.
 
-**A recent Minecraft version.** DenizenM supports Paper `1.21.11`, `26.1.2`, `26.2`, `26.3` and `26.4`. Versions below `1.21.11` are not supported. The list changes with new releases; the current one is always in the project description on [GitHub](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1).
+The second is a recent Minecraft version. DenizenM supports Paper `1.21.11`, `26.1.2`, `26.2`, `26.3` and `26.4`. Versions below `1.21.11` are not supported. The list changes with new releases; the current one is always in the project description on [GitHub](https://github.com/Energobro/DenizenM-Tjtoxshpilivili1).
 
 The server also needs the right Java version: Java 21 for `1.21.11`, Java 25 for the `26.x` versions. How to install it is covered on the [test server](/guides/first-steps/local-test-server) page.
 

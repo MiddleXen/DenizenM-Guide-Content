@@ -160,7 +160,7 @@ To get an answer faster:
 - Describe **what you want to end up with**, not only how you're trying to do it. There's often a simpler way than the one you picked.
 - If you already have a script that doesn't work, include the script and the debug. How to do that is on the [problem solving](/guides/first-steps/problem-solving) page.
 
-> **In DenizenM:** every command and tag in the DenizenM meta has an **Async Status** line <span class="parens">(**Async Safety** for tags)</span>. It shows how the thing behaves in an async queue. **Main Thread Hand-Off**, as with `give` and `health` in the screenshots above, means that when called from an async queue it moves itself over to the server's main thread. The **Async-Safe**, **Main Thread** and other buttons above the search results filter entries by this. Until you use `async`, you can ignore this line.
+> **In DenizenM:** every command and tag in the DenizenM meta has an **Async Status** line <span class="parens">(**Async Safety** for tags)</span>. It shows how the thing behaves in an async queue. **Main Thread Hand-Off**, as with `give` and `health` in the screenshots above, means that when called from an async queue it moves itself over to the server's main thread, and the script waits while it runs there. The **Async-Safe**, **Main Thread** and other buttons above the search results filter entries by this. Until you use `async`, you can ignore this line.
 
 ### Related Technical Docs
 

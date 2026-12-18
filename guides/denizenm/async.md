@@ -70,23 +70,39 @@ The block gets a copy of all the script's definitions. If there are big lists am
 
 Whatever the block calculates isn't ready on the next line yet. If you need the result right away, use a regular `async`.
 
+### What A Trip To The Main Thread Is
+
+Inside `async`, a script runs in another thread, apart from the server. But some commands and tags aren't safe there: they change the world, or read something the server may be changing at the same moment. You can't put an item in an inventory, for example, while the server itself is moving things around in it.
+
+When a script gets to a line like that, this is what happens:
+
+1. The script stops and asks the main thread to run the command or read the tag.
+2. The main thread does it when its turn comes.
+3. The result goes back to the other thread, and the script carries on from the same place.
+
+This way to the main thread and back is called a **trip** from here on. DenizenM makes it by itself, and there's no error. But until the trip is over, **the script stands and waits**. That usually takes up to one tick, which is up to 50 ms. When there are several trips in a row, the later ones are usually faster, but don't count on it.
+
 ### What You Can Do Inside
 
-Some commands and tags aren't safe to run in another thread: they change the world, or read something the server may be changing at that very moment. If a command like that, such as `give` or `teleport`, comes up inside `async`, DenizenM sends it to the main thread, waits for it to finish, and only then comes back to your script.
+These work **without a trip**:
 
-There won't be an error, but **your script gets a delay**: it stands and waits for its turn on the main thread. So it's better not to do that. Calculate inside the block, and give items and teleport after it.
+- math, text, lists, maps and definitions;
+- `if`, loops and `wait`;
+- player and server flags;
+- files and `webget`;
+- `narrate` and `actionbar` messages, `playsound` sounds;
+- many simple tags, like `<player.name>`, `<player.location>`, `<player.gamemode>`.
 
-- **Runs in the other thread, no waiting:** math, text, lists, maps, definitions, player and server flags, `if`, loops, files, `webget`, `narrate` and `actionbar` messages, `playsound` sounds.
-- **No waiting either:** many simple player and entity tags, like `<player.name>`, `<player.location>`, `<player.health>`, `<player.gamemode>`.
-- **Goes to the main thread:** commands that change the world and players: `give`, `teleport`, `modifyblock`. And some tags: `<player.item_in_hand>`, `<player.inventory>`, `<player.money>`, `<player.has_permission[...]>`.
+These need **a trip to the main thread and back**:
+
+- commands that change the world and players: `give`, `teleport`, `modifyblock`;
+- some tags: `<player.item_in_hand>`, `<player.inventory>`, `<player.money>`, `<player.has_permission[...]>`.
 
 There's no need to guess: whether a tag is safe is listed in [the documentation](https://denizenm-meta.middlexen.dev) under "Async Safety".
 
-### The One Rule
+### How To Avoid Trips
 
-**Every call to the main thread is a trip there and back, and the script waits for it.** One trip can take up to a full tick, which is up to 50 ms. When they come one after another, the later ones are usually faster, but don't count on it.
-
-So read anything unsafe *before* the block, and only calculate inside it.
+Read anything unsafe *before* the block, only calculate inside it, and give items and teleport *after* it.
 
 ```dscript_red
 # 20 repeats - 20 trips to the main thread and back
@@ -103,11 +119,52 @@ So read anything unsafe *before* the block, and only calculate inside it.
         - narrate "In hand: <[item]>"
 ```
 
-On a test server, 20 calls like these in a row cost the script anywhere from 50 ms to almost a full second of waiting.
+On a test server, 20 trips in a row cost the script anywhere from 50 ms to almost a full second of waiting.
+
+### How To Call A Procedure Asynchronously
+
+A [procedure](/guides/basics/procedures) runs in whatever thread its `proc` tag is read in. So a heavy procedure on a normal line stops the whole server until it's done:
+
+```dscript_red
+- narrate "The millionth digit is <proc[digit_of_pi].context[1000000]>."
+```
+
+To avoid that, call it with `~define` and use the result on the next line:
+
+```dscript_green
+- ~define digit <proc[digit_of_pi].context[1000000]>
+- narrate "The millionth digit is <[digit]>."
+```
+
+Or inside an `async` block, if there's more to calculate along with it:
+
+```dscript_green
+- async:
+    - define digit <proc[digit_of_pi].context[1000000]>
+    - define text "The millionth digit is <[digit]>."
+- narrate <[text]>
+```
+
+The most common mistake is putting `async` inside the procedure itself:
+
+```dscript_red
+digit_of_pi:
+    type: procedure
+    definitions: number
+    script:
+    # Error: Command ASYNC is not accepted within a procedure
+    - async:
+        - define digit <[number].proc[heavy_math]>
+    - determine <[digit]>
+```
+
+A procedure has to answer right away, and it can't wait for another thread. A `~define` inside a procedure gives no error, but no benefit either: the value is worked out on the spot, like with a plain `define`. So it's the whole call that goes to another thread, not a part of the procedure.
+
+The same rules apply inside a procedure: if it reads `<player.inventory>`, for example, every read is a trip to the main thread and back.
 
 ### When You Don't Need It
 
-Async doesn't make a script faster, it moves it off the main thread. On small jobs it even loses: getting back to the main thread costs up to a tick by itself. You don't need it when:
+Async doesn't make a script faster, it moves it off the main thread. On small jobs it even loses: once the block is done, the script has to get back to the main thread, and that means waiting up to one tick. You don't need it when:
 
 - the script already takes less than a millisecond, and most do;
 - the script mostly gives items, teleports and places blocks: there's nothing to calculate;
@@ -117,7 +174,7 @@ The easiest approach is to start with a regular script and switch to async once 
 
 ### Did It Help
 
-The `<queue.async_stats>` tag shows how many times the script went to the main thread <span class="parens">(`handoffs`)</span> and how long it waited <span class="parens">(`wait_time`)</span>:
+The `<queue.async_stats>` tag shows how many trips to the main thread and back the script made <span class="parens">(`handoffs`)</span> and how long it waited for them <span class="parens">(`wait_time`)</span>:
 
 ```dscript_green
 - async:
@@ -127,9 +184,9 @@ The `<queue.async_stats>` tag shows how many times the script went to the main t
 
 If the waiting takes longer than the work itself, the block is better off removed.
 
-### The Fine Print
+### How To Tell Which Thread A Script Runs In
 
-**Which thread is running.** `<queue.is_async>` tells you whether the queue is async, and `<util.current_thread>` which thread the tag itself is read in. They don't always agree: on a `~define` line the queue is a normal one, but the tag is read in another thread.
+`<util.current_thread>` returns the name of the thread the tag is read in, and `<queue.is_async>` tells you whether the queue is async:
 
 ```dscript_green
 - narrate "<util.current_thread> <queue.is_async>"
@@ -137,15 +194,31 @@ If the waiting takes longer than the work itself, the block is better off remove
     - narrate "<util.current_thread> <queue.is_async>"
 ```
 
-The first line shows `Server thread false`, the second something like `Denizen Async #1 true`.
+The first line shows `Server thread false`: that's the main thread. The second shows something like `Denizen Async #1 true`.
 
-**Don't bounce back and forth.** If you're already in an async queue and start another task, write `run ... async`. A plain `run` brings the work back to the main thread, and an `async:` block inside that task takes it away again: two crossings for nothing.
+On a `~define` line the two disagree: the queue itself is a normal one, so `<queue.is_async>` returns `false`, but the value is worked out in another thread.
 
-**How many at once.** Each async queue holds a thread for as long as it lives, `wait` included. So there can be at most 256 of them at a time (`Max queue count` in the config), and any extra ones run on the main thread instead. At 128 the console prints a warning. If you see it, a script is probably starting async queues in a loop, or one per player with a long `wait` inside.
+### How To Run Another Script From An Async One
 
-**Waiting has a limit.** If an async script waits for the main thread longer than 15 seconds (`Main thread wait timeout`), it gives up with an error. That only happens when the server really was frozen all that time.
+If a script is already running async and starts one more, write `run ... async`. A plain `run` starts the new script on the main thread, and if it does heavy calculations, they'll slow the server down again.
 
-**Placeholders too.** PlaceholderAPI's `%denizen_<...>%` placeholders are parsed on whatever thread asked for them. A placeholder that shows a flag or a name never waits; one that reads the live world costs a single crossing. You can turn this off in the config with `Scripts.Placeholders.Async parsing`.
+### How Many Async Scripts Can Run At Once
+
+At most 256 async queues can run at the same time. Start more, and the extra ones run on the main thread like regular scripts. The console already prints a warning at 128.
+
+Queues that are just standing on a `wait` count too. So if you see the warning, look for a script that starts `async` in a loop, or keeps a queue with a long `wait` for every player.
+
+Both numbers can be changed in [the config](/guides/background/config): `Warn at queue count` and `Max queue count`.
+
+### If The Main Thread Doesn't Answer
+
+An async script waits for the main thread's answer for 15 seconds at most, then stops with an error. If you see it, this script is almost certainly not to blame: the server itself was frozen all that time. The limit is `Main thread wait timeout` in the config.
+
+### PlaceholderAPI Placeholders
+
+Other plugins may ask for `%denizen_<...>%` placeholders from outside the main thread. DenizenM answers right in the thread the request came from. If the tag in the placeholder is safe, like a flag or a player's name, the answer is ready at once. If it isn't, like `<player.money>`, DenizenM makes a trip: it reads the tag on the main thread and brings the value back to the plugin, which waits in the meantime.
+
+You can turn this off in the config: `Async parsing` in the `Scripts.Placeholders` section.
 
 ### When Something Breaks
 

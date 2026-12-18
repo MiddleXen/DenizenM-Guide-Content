@@ -222,7 +222,7 @@ Scripts:
 - `Warn at queue count` and `Max queue count`: how many async queues can run at once. At the first number a warning appears in the console; queues past the second run on the main thread instead. It's a safeguard against a script that starts async queues in a loop by mistake. A healthy server never gets near these numbers.
 - `Main thread task budget ms` and `Main thread wait linger us`: fine-tuning of how the main thread serves async scripts. The values were picked by measurement. Unless you have a specific reason and a way to check the result, leave them alone.
 
-> **In DenizenM:** also in `Scripts`, there's a `Placeholders` block with the `Async parsing` setting. It matters for servers with PlaceholderAPI: `%denizen_<tag>%` placeholders are parsed on whatever thread asked for them, instead of being refused. Tags that read the live world are still handed to the main thread one at a time. Turn it off to leave placeholder handling to Depenizen.
+> **In DenizenM:** also in `Scripts`, there's a `Placeholders` block with the `Async parsing` setting. It matters for servers with PlaceholderAPI: `%denizen_<tag>%` placeholders are parsed on whatever thread asked for them, instead of being refused. If a tag isn't safe to read off the main thread, DenizenM reads it on the main thread and brings the value back, while the plugin that asked for it waits. Turn it off to leave placeholder handling to Depenizen.
 
 > **In DenizenM:** there's no `Paste URL` setting, because the `/denizen submit` command was removed along with it. To ask for help, attach the script file and `logs/latest.log`, as described on the [Problem Solving](/guides/first-steps/problem-solving) page.
 

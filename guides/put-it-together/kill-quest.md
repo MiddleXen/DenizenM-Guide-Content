@@ -74,15 +74,15 @@ offer*:
 
 Let's go through it.
 
-**A break between quests.** After the reward, the player gets a `zombie_quest_cooldown` flag for a day. While it's there, the farmer says how long is left, and that's it. The `flag_expiration` tag returns when the flag will disappear, and `.from_now.formatted` turns it into a readable `23h 59m`.
+After the reward, the player gets a `zombie_quest_cooldown` flag for a day. While it's there, the farmer says how long is left, and that's it. The `flag_expiration` tag returns when the flag will disappear, and `.from_now.formatted` turns it into a readable `23h 59m`.
 
-**Protection from extra clicks.** There's a `wait 2s` between the lines. If the player clicks again during those two seconds, the script starts a second time alongside the first, and the lines get mixed up. So we set a `farmer_talking` flag for the conversation and check it at the start. `expire:10s` is there in case the script stops halfway: the flag still goes away by itself.
+Next comes protection from extra clicks. There's a `wait 2s` between the lines. If the player clicks again during those two seconds, the script starts a second time alongside the first, and the lines get mixed up. So we set a `farmer_talking` flag for the conversation and check it at the start. `expire:10s` is there in case the script stops halfway: the flag still goes away by itself.
 
 <span class="parens">There's also the `engage` command, which does the same thing more briefly. But it locks the NPC for every player at once, and the flag only for one.</span>
 
-**Buttons.** `.click_chat[yes]` turns a word into a button: clicking it is the same as typing `yes` in chat.
+`.click_chat[yes]` turns a word into a button: clicking it is the same as typing `yes` in chat.
 
-**Moving on.** `zap answer 1m` moves the player to the `answer` step. After a minute without an answer, they go back to `offer` by themselves, so the farmer doesn't wait forever.
+`zap answer 1m` moves the player to the `answer` step. After a minute without an answer, they go back to `offer` by themselves, so the farmer doesn't wait forever.
 
 ![](images/zombie_offer.png)
 

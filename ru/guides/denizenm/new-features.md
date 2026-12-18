@@ -71,7 +71,7 @@ biome_setup:
 
 ### Звуки и частицы
 
-**Звук, который движется.** Обычно `playsound` играет в точке. С `source:` он идёт от самой сущности и перемещается вместе с ней:
+Обычно `playsound` играет в точке. С `source:` он идёт от самой сущности и перемещается вместе с ней:
 
 ```dscript_green
 - playsound sound:entity_ender_dragon_growl source:<[boss]>
@@ -81,15 +81,15 @@ biome_setup:
 
 Звук от сущности сам замолкает, когда она умирает.
 
-**Звук для конкретных игроков.** `- playsound <[location]> sound:block_note_block_bell targets:<player>` услышит только указанный игрок.
+Чтобы звук услышали только некоторые игроки, укажите их в `targets:`: `- playsound <[location]> sound:block_note_block_bell targets:<player>`.
 
-**Частицы издалека.** Клиент не показывает частицы дальше 32 блоков, даже если указать большую видимость. Аргумент `forced` это обходит:
+Клиент не показывает частицы дальше 32 блоков, даже если указать большую видимость. Аргумент `forced` это обходит:
 
 ```dscript_green
 - playeffect effect:end_rod at:<[location]> quantity:100 visibility:100 forced
 ```
 
-**Снежок на 26.4.** В Minecraft 26.4 убрали частицу `item_snowball`, и `playeffect effect:item_snowball` там выдаст ошибку. Теперь это частица предмета со снежком:
+В Minecraft 26.4 убрали частицу `item_snowball`, и `playeffect effect:item_snowball` там выдаст ошибку. Теперь это частица предмета со снежком:
 
 ```dscript_green
 - playeffect effect:item special_data:[item=snowball] at:<[location]> quantity:10

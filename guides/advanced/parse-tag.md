@@ -34,15 +34,15 @@ Don't confuse `.parsed` with `.parse` and `.parse_tag`. The names look alike, bu
 
 Before you write `.parsed`, check whether there's a simpler way.
 
-**Text from a data script.** The example above has a ready-made tag, `parsed_key`, that gives you the filled-in value right away:
+If the text is in a data script, as in the example above, there's a ready-made tag, `parsed_key`, that gives you the filled-in value right away:
 
 ```dscript_green
 - narrate <script[messages].parsed_key[welcome]>
 ```
 
-**Text that's put together while the script runs.** Use a [procedure](/guides/basics/procedures): tags in it are written as usual, and nothing needs to be parsed twice.
+If the text is put together while the script runs, use a [procedure](/guides/basics/procedures): tags in it are written as usual, and nothing needs to be parsed twice.
 
-**A tag name from a definition.** Sometimes you want to insert a piece of the tag itself:
+Sometimes you want to insert a piece of the tag itself:
 
 ```dscript_red
 - define stat health

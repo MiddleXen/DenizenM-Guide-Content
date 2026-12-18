@@ -39,7 +39,7 @@ Each lasts until the next color or the end of the text. To color only a part, us
 - narrate "You got a <element[Legendary Sword].shadow_gradient[from=#ff8800;to=#ffee00]>!"
 ```
 
-**Transparency.** If you don't give one, the shadow is drawn at 39% opacity, about like a normal Minecraft shadow. That's why `<&shadow_color[#ff4d6d]>` looks softer than you might expect. For a solid shadow, add two alpha digits: `#ff4d6dff`. `with_alpha` on a color, or four numbers like `co@255,77,109,255`, work too. Zero removes the shadow entirely: `<&shadow_color[<color[#51a2ff].with_alpha[0]>]>`.
+If you don't give a transparency, the shadow is drawn at 39% opacity, about like a normal Minecraft shadow. That's why `<&shadow_color[#ff4d6d]>` looks softer than you might expect. For a solid shadow, add two alpha digits: `#ff4d6dff`. `with_alpha` on a color, or four numbers like `co@255,77,109,255`, work too. Zero removes the shadow entirely: `<&shadow_color[<color[#51a2ff].with_alpha[0]>]>`.
 
 A shadow gradient changes the alpha smoothly too, so a shadow can fade away towards the end of a line:
 
@@ -47,7 +47,7 @@ A shadow gradient changes the alpha smoothly too, so a shadow can fade away towa
 - narrate "<element[This shadow fades out as it goes].shadow_gradient[from=co@255,0,0,200;to=co@255,0,0,20]>"
 ```
 
-**Where a shadow ends.** `<&shadow_color[...]>` works like a color code: until the next color or `<&r>`. `.shadow_color[...]` only covers its own piece and never leaks past it.
+`<&shadow_color[...]>` works like a color code: until the next color or `<&r>`. `.shadow_color[...]` only covers its own piece and never leaks past it.
 
 ### Icons In Text
 
@@ -123,7 +123,7 @@ To see exactly what a player will get, print the text with `to_raw_json`:
 
 It shows every piece, with its color and shadow. The shadow is written as one number: `1694433280` is red at 39%, and `-65536` is solid red.
 
-**Huge text disconnects the player.** A single string inside a message can't be longer than 65,535 bytes. That's a limit of the game itself. Go over it, and the message isn't sent, and the player it was meant for is kicked from the server. This happens most often with `/ex narrate` on a huge list, like every block in an area. Send large data to the console or a file with `log`, or cut it down: `<[list].first[50]>`.
+Text that is too long disconnects the player. A single string inside a message can't be longer than 65,535 bytes. That's a limit of the game itself. Go over it, and the message isn't sent, and the player it was meant for is kicked from the server. This happens most often with `/ex narrate` on a huge list, like every block in an area. Send large data to the console or a file with `log`, or cut it down: `<[list].first[50]>`.
 
 ### Related Technical Docs
 

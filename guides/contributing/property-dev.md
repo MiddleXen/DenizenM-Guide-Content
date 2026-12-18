@@ -144,9 +144,9 @@ tagProcessor.registerMechanism("wrap_brackets", false, ElementTag.class, (object
 
 Let's go through it.
 
-**Input checks.** `requireInteger()` checks that the input is a whole number. If it isn't, it shows an error itself and returns `false`, so we just stop. Methods starting with `require` exist for other types as well, like `requireBoolean()` and `requireObject(...)`.
+First, the input is checked. `requireInteger()` checks that the input is a whole number. If it isn't, it shows an error itself and returns `false`, so we just stop. Methods starting with `require` exist for other types as well, like `requireBoolean()` and `requireObject(...)`.
 
-**Errors.** Generally, try to catch reasonably possible bad input and explain it cleanly. It isn't strictly required, but it keeps Denizen friendly to new scripters: an unchecked error can be very hard for them to track down. `echoError("...")` exists both on `attribute` in tags and on `mechanism` in mechanisms. It doesn't stop the code by itself, so return right after it. In a tag you return `null`, which the tag system understands as an invalid tag.
+Next, the errors. Generally, try to catch reasonably possible bad input and explain it cleanly. It isn't strictly required, but it keeps Denizen friendly to new scripters: an unchecked error can be very hard for them to track down. `echoError("...")` exists both on `attribute` in tags and on `mechanism` in mechanisms. It doesn't stop the code by itself, so return right after it. In a tag you return `null`, which the tag system understands as an invalid tag.
 
 **`false` as the second argument** means the mechanism can't be used as property input, that is, inside object notation like `stick[wrap_brackets=2]`. That's right for mechanisms that change an existing object rather than describe it.
 
