@@ -257,7 +257,7 @@ An easy way to remember the difference: a task is a *chore* - "mow the lawn". On
 | A long calculation or `wait` pauses | a task with `~run` |
 | A short expression used only once | just the tag, inline |
 
-> **In DenizenM:** you can write `~define` inside a procedure without an error. But the procedure still works it out on the spot: it can't wait, so the `~` doesn't speed anything up here. To keep a heavy procedure from lagging the server, send the whole call to another thread: `- ~define digit <proc[digit_of_pi].context[1000000]>`. More on the [Async Scripts](/guides/denizenm/async) page.
+> **In DenizenM:** you can write `~define` and `~definemap` inside a procedure without an error. But the procedure still works it out on the spot: it can't wait, so the `~` doesn't speed anything up here. To keep a heavy procedure from lagging the server, send the whole call to another thread: `- ~define digit <proc[digit_of_pi].context[1000000]>`. More on the [Async Scripts](/guides/denizenm/async) page.
 
 ### Related Technical Docs
 

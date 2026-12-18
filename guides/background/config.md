@@ -202,7 +202,7 @@ These are touched less often, but they're worth knowing about:
 
 ### What Only DenizenM Has
 
-> **In DenizenM:** the `Scripts` section has an `Async` block that regular Denizen doesn't. It controls how scripts run off the server's main thread: `~define`, the `- async:` block and `- ~run ... async`.
+> **In DenizenM:** the `Scripts` section has an `Async` block that regular Denizen doesn't. It controls how scripts run off the server's main thread: `~define`, `~definemap`, the `- async:` block and `- ~run ... async`.
 
 ```dscript_blue
 Scripts:

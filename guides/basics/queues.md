@@ -132,7 +132,7 @@ If you have experience in other programming languages, you're probably thinking 
 
 Queues can reliably read/modify any data without worry about conflict. The only exception is if you read some data, then `wait`, then perform actions based on that earlier data - the source might have changed during the `wait`. For example, if you read that a block's material is a door, then `wait`, then `switch` the door open, it's possible a player broke the door down during the wait, and thus the switch command will now produce an error.
 
-> **In DenizenM:** a queue can hand part of its work to another thread: `~define`, the `- async:` block and `- ~run ... async`. While that work runs off the main thread, the queue waits for it just as it would on a `wait`, and the rest of the server keeps going. When the result is ready, the queue continues on the main thread, which can take up to one tick. So the warning above applies here too: anything read before the hand-off may have changed by the time the queue comes back.
+> **In DenizenM:** a queue can hand part of its work to another thread: `~define`, `~definemap`, the `- async:` block and `- ~run ... async`. While that work runs off the main thread, the queue waits for it just as it would on a `wait`, and the rest of the server keeps going. When the result is ready, the queue continues on the main thread, which can take up to one tick. So the warning above applies here too: anything read before the hand-off may have changed by the time the queue comes back.
 
 #### Technical Note 2: InstantQueue vs TimedQueue
 

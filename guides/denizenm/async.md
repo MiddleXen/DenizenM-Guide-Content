@@ -44,13 +44,26 @@ If the whole script should be async, add `async` to `run`:
 
 The same works for a delayed run: `- runlater nightly_report delay:1h async`.
 
-### One Line: `~define`
+### One Command: `~define` And `~definemap`
 
-When only one line is heavy, you don't need a block:
+When only one line is heavy, you don't need a block. Put `~` before `define`, and the value is worked out in another thread while the script waits for it:
 
 ```dscript_green
 - ~define result <[huge_list].parse_tag[<[parse_value].to_uppercase>]>
 ```
+
+It works with [`definemap`](/guides/advanced/submapping) too. That's handy for working out several values at once and putting them in one map:
+
+```dscript_green
+- define scores <server.flag[scores]>
+- ~definemap stats:
+    total: <[scores].values.sum>
+    average: <[scores].values.average>
+    best: <[scores].sort_by_value.keys.last>
+- narrate "Best player: <[stats.best]>, average score: <[stats.average]>"
+```
+
+The whole map is worked out in one go. Three separate `~define` lines would take the script to another thread and back three times, with a wait each time.
 
 ### Start It And Move On: `async detached`
 
@@ -158,7 +171,7 @@ digit_of_pi:
     - determine <[digit]>
 ```
 
-A procedure has to answer right away, and it can't wait for another thread. A `~define` inside a procedure gives no error, but no benefit either: the value is worked out on the spot, like with a plain `define`. So it's the whole call that goes to another thread, not a part of the procedure.
+A procedure has to answer right away, and it can't wait for another thread. A `~define` or `~definemap` inside a procedure gives no error, but no benefit either: the value is worked out on the spot, like with a plain `define`. So it's the whole call that goes to another thread, not a part of the procedure.
 
 The same rules apply inside a procedure: if it reads `<player.inventory>`, for example, every read is a trip to the main thread and back.
 
@@ -196,7 +209,7 @@ If the waiting takes longer than the work itself, the block is better off remove
 
 The first line shows `Server thread false`: that's the main thread. The second shows something like `Denizen Async #1 true`.
 
-On a `~define` line the two disagree: the queue itself is a normal one, so `<queue.is_async>` returns `false`, but the value is worked out in another thread.
+On a `~define` or `~definemap` line the two disagree: the queue itself is a normal one, so `<queue.is_async>` returns `false`, but the value is worked out in another thread.
 
 ### How To Run Another Script From An Async One
 
@@ -231,4 +244,5 @@ To quickly find out whether async is to blame, turn it off entirely with `Script
 - [Async queues language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20queues)
 - [Async tag safety language doc](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20tag%20safety)
 - [Async command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/async)
+- [Definemap command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/definemap)
 - [Run command doc](https://denizenm-meta.middlexen.dev/Docs/Commands/run)

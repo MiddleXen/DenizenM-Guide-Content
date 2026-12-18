@@ -194,6 +194,8 @@ Any write to a key inside removes [the expiration](/guides/basics/flags) from th
 
 Both take a fraction of a microsecond, so there's no need to choose between them by speed. Write whichever is clearer: a dot to read and change single keys, `definemap` to create a whole map, and `.with` when you need a changed copy.
 
+> **In DenizenM:** if the values for a map take a long time to work out, put `~` before the command: `- ~definemap stats:`. The map is worked out in another thread without lagging the server, and the script waits for it. There's an example on the [Async Scripts](/guides/denizenm/async) page.
+
 ### Related Technical Docs
 
 - [MapTag object type](https://denizenm-meta.middlexen.dev/Docs/ObjectTypes/maptag)

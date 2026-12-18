@@ -202,7 +202,7 @@ Commands:
 
 ### Что есть только в DenizenM
 
-> **В DenizenM:** в разделе `Scripts` есть блок `Async`, которого нет в обычном Denizen. Он управляет тем, как скрипты работают вне основного потока сервера: `~define`, блок `- async:` и `- ~run ... async`.
+> **В DenizenM:** в разделе `Scripts` есть блок `Async`, которого нет в обычном Denizen. Он управляет тем, как скрипты работают вне основного потока сервера: `~define`, `~definemap`, блок `- async:` и `- ~run ... async`.
 
 ```dscript_blue
 Scripts:

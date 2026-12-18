@@ -44,13 +44,26 @@ show_top:
 
 То же работает с отложенным запуском: `- runlater nightly_report delay:1h async`.
 
-### Одна строка: `~define`
+### Одна команда: `~define` и `~definemap`
 
-Когда тяжёлая всего одна строка, блок не нужен:
+Когда тяжёлая всего одна строка, блок не нужен. Поставьте `~` перед `define`, и значение посчитается в другом потоке, а скрипт его дождётся:
 
 ```dscript_green
 - ~define result <[huge_list].parse_tag[<[parse_value].to_uppercase>]>
 ```
+
+С [`definemap`](/guides/advanced/submapping) это тоже работает. Так удобно посчитать сразу несколько значений и сложить их в одну карту:
+
+```dscript_green
+- define scores <server.flag[scores]>
+- ~definemap stats:
+    total: <[scores].values.sum>
+    average: <[scores].values.average>
+    best: <[scores].sort_by_value.keys.last>
+- narrate "Best player: <[stats.best]>, average score: <[stats.average]>"
+```
+
+Вся карта считается за один раз. Три отдельных `~define` трижды уводили бы скрипт в другой поток и обратно, и каждый раз пришлось бы ждать.
 
 ### Запустить и сразу идти дальше: `async detached`
 
@@ -158,7 +171,7 @@ digit_of_pi:
     - determine <[digit]>
 ```
 
-Процедура обязана ответить сразу, ждать другой поток она не умеет. С `~define` внутри процедуры ошибки не будет, но и пользы тоже: значение посчитается на месте, как с обычным `define`. Поэтому в другой поток отправляют не часть процедуры, а весь её вызов.
+Процедура обязана ответить сразу, ждать другой поток она не умеет. С `~define` или `~definemap` внутри процедуры ошибки не будет, но и пользы тоже: значение посчитается на месте, как с обычным `define`. Поэтому в другой поток отправляют не часть процедуры, а весь её вызов.
 
 Внутри процедуры действуют те же правила: если она читает, например, `<player.inventory>`, каждое такое чтение — это переход в основной поток и обратно.
 
@@ -196,7 +209,7 @@ Async не ускоряет скрипт, а убирает его с основ
 
 Первая строка покажет `Server thread false`: это основной поток. Вторая — что-то вроде `Denizen Async #1 true`.
 
-У строки с `~define` ответы разойдутся: сама очередь обычная, поэтому `<queue.is_async>` вернёт `false`, но значение считается в другом потоке.
+У строки с `~define` или `~definemap` ответы разойдутся: сама очередь обычная, поэтому `<queue.is_async>` вернёт `false`, но значение считается в другом потоке.
 
 ### Как запустить другой скрипт из асинхронного
 
@@ -231,4 +244,5 @@ Async не ускоряет скрипт, а убирает его с основ
 - [Очереди и async](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20queues)
 - [Безопасность тегов в async](https://denizenm-meta.middlexen.dev/Docs/Languages/async%20tag%20safety)
 - [Команда async](https://denizenm-meta.middlexen.dev/Docs/Commands/async)
+- [Команда definemap](https://denizenm-meta.middlexen.dev/Docs/Commands/definemap)
 - [Команда run](https://denizenm-meta.middlexen.dev/Docs/Commands/run)
