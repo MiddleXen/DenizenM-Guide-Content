@@ -24,6 +24,7 @@
     guides/basics/index
     guides/npcs/index
     guides/advanced/index
+    guides/denizenm/index
     guides/put-it-together/index
     guides/expanding/index
 ```

@@ -275,7 +275,7 @@ When in doubt, use `run`. A separate queue with its own definitions is safer: no
 - **You used `run` on the wrong kind of script.** `run` and `inject` work with `task` scripts. For calculating a value there are [procedures](/guides/basics/procedures), and a `world` script isn't run by hand at all, it reacts to events.
 - **The injected script uses a definition the caller never set.** A script like that silently relies on someone else's definitions, and if they're missing, the tag fails. It helps to write a comment at the top of such a script listing the definitions it expects.
 
-> **In DenizenM:** `run` has one more option, `async`: `- ~run heavy_task async` runs the script on a separate thread, so long calculations put no load on the server's main thread at all. This is a DenizenM-only feature, and it's worth using for scripts that mostly process data. More on this in the section about DenizenM features.
+> **In DenizenM:** `run` has one more option, `async`: `- ~run heavy_task async` runs the script on a separate thread, so long calculations put no load on the server's main thread at all. This is a DenizenM-only feature, and it's worth using for scripts that mostly process data. More on this in [Async Scripts](/guides/denizenm/async).
 
 ### Related Technical Docs
 

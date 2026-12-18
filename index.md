@@ -24,6 +24,7 @@ Please join us on [Discord](https://discord.gg/F2nftfP3nq) to discuss or get fur
     guides/basics/index
     guides/npcs/index
     guides/advanced/index
+    guides/denizenm/index
     guides/put-it-together/index
     guides/expanding/index
 ```
