@@ -76,13 +76,71 @@ For a very quick and simple example of creating a cuboid, you could simply stand
 
 To test that it worked, you can walk around the room and type `/ex narrate <player.location.is_within[myroom]>` ... for as long as you're in the room, it should output `true`, and once you leave the room, it should output `false`.
 
-### Convenience Script
+### A Selection Wand
 
-You're probably thinking: "**that's such an awkward way of doing it, I want a magic wand to just click and be done**" and you're in luck! This is Denizen after all, noting areas involves tags and commands, this is a problem easily solved by a script. A wand script lets you click two corners and have the area ready. You can write one yourself once you know the basics, or ask for a ready-made one on [our Discord](https://discord.gg/F2nftfP3nq).
+You're probably thinking: "**that's such an awkward way of doing it, I want a magic wand to just click and be done**". This is Denizen after all: noting areas involves tags and commands, so a wand is something we can script ourselves.
+
+```dscript_green
+area_wand:
+    type: item
+    material: blaze_rod
+    display name: <gold>Area Wand
+    lore:
+    - <gray>Left click: first corner
+    - <gray>Right click: second corner
+    - <gray>Then: /savearea name
+
+area_wand_events:
+    type: world
+    events:
+        on player left clicks block with:area_wand:
+        - determine passively cancelled
+        - flag <player> area_wand.first:<context.location>
+        - narrate "<gray>First corner: <white><context.location.simple>"
+        - run area_wand_show
+        on player right clicks block with:area_wand:
+        - determine passively cancelled
+        - flag <player> area_wand.second:<context.location>
+        - narrate "<gray>Second corner: <white><context.location.simple>"
+        - run area_wand_show
+
+area_wand_show:
+    type: task
+    script:
+    - if !<player.has_flag[area_wand.first]> || !<player.has_flag[area_wand.second]>:
+        - stop
+    - define area <player.flag[area_wand.first].to_cuboid[<player.flag[area_wand.second]>]>
+    - repeat 10:
+        - playeffect effect:dust at:<[area].outline> special_data:[size=1.5;color=orange] offset:0 targets:<player>
+        - wait 10t
+
+savearea_command:
+    type: command
+    name: savearea
+    usage: /savearea [name]
+    description: Saves the area selected with the wand.
+    permission: myscript.savearea
+    script:
+    - define name <context.args.first.if_null[null]>
+    - if <[name]> == null || !<[name].matches_character_set[abcdefghijklmnopqrstuvwxyz0123456789_]>:
+        - narrate "<red>/savearea [name] <gray>(lowercase letters, digits and _)"
+        - stop
+    - if !<player.has_flag[area_wand.first]> || !<player.has_flag[area_wand.second]>:
+        - narrate "<red>Select both corners with the wand first."
+        - stop
+    - define area <player.flag[area_wand.first].to_cuboid[<player.flag[area_wand.second]>]>
+    - note <[area]> as:<[name]>
+    - narrate "<green>Saved area <white><[name]><green>, <[area].volume> blocks."
+```
 
 ![](images/cuboid_wand.png)
 
-A wand like that usually works like this: left click sets the first corner, right click the second, particles highlight the borders, and a separate command saves the selection with `note`. But even without a wand, it's all a single `/ex` line, as shown above.
+How it works:
+
+- The wand is a regular [custom item](/guides/basics/custom-items). The events only catch clicks with it, thanks to `with:area_wand`.
+- Left clicking a block stores the first corner in the player flag `area_wand.first`, right clicking stores the second in `area_wand.second`. `determine passively cancelled` stops the click from also breaking or placing anything.
+- The `area_wand_show` task highlights the selection with particles. The `outline` tag returns points along the cuboid's edges, and `playeffect` draws them for five seconds. `targets:<player>` shows the frame only to whoever is selecting.
+- The `/savearea myroom` command builds a cuboid from the two corners and notes it. The name is checked: lowercase letters, digits and `_` only. Like any [player input](/guides/basics/player-commands), it's worth checking even when the command is only for admins.
 
 #### Using An Area Note
 
@@ -119,13 +177,13 @@ Limiting events in this way is useful for countless scenarios. You can use it to
 
 #### Noting Ellipsoids
 
-Ellipsoid notes work larger the same as cuboids, they're just rounder. Also unlike cuboids, ellipsoids values can have decimal points on them.
+Ellipsoid notes work largely the same as cuboids, they're just rounder. Also unlike cuboids, ellipsoids values can have decimal points on them.
 
-I'll cut to the chase here, you can basically do all the same things, just use the word `ellipsoid` instead of `cuboid`. The easiest way is to create an ellipsoid around yourself: stand in the center of the area and run `/ex note <player.location.to_ellipsoid[5,3,5]> as:mylake`. The three numbers are the size along X, Y and Z: here the area reaches 5 blocks to the sides and 3 up and down.
+You can basically do all the same things, just use the word `ellipsoid` instead of `cuboid`. The easiest way is to create an ellipsoid around yourself: stand in the center of the area and run `/ex note <player.location.to_ellipsoid[5,3,5]> as:mylake`. The three numbers are the size along X, Y and Z: here the area reaches 5 blocks to the sides and 3 up and down.
 
 ![](images/ellipsoid_note.png)
 
-You can use ellipsoids in events and commands in just the same was as cuboids.
+You can use ellipsoids in events and commands in just the same way as cuboids.
 
 #### Noting Polygons
 
@@ -133,7 +191,7 @@ Polygons are a little bit more complicated. Polygons are defined by a minimum an
 
 Outside of their complicated formation, they're otherwise used the same as cuboids and ellipsoids - there are commands and tags that operate with polygons, and any event input that takes an "area" accepts a polygon just the same as an ellipsoid or a cuboid.
 
-You can write a polygon down directly by coordinates: the world, the minimum and maximum height, then an X and Z pair for each corner. For example, `/ex note <polygon[world,60,80,0,0,20,0,20,10,0,15]> as:myarea` creates a shape from height 60 to 80 with corners at (0,0), (20,0), (20,10) and (0,15). List the corners in order, going around the area in one direction - clockwise or counter-clockwise. If you get lost, don't be afraid to join the [Discord](https://discord.gg/F2nftfP3nq) and ask for help.
+You can write a polygon down directly by coordinates: the world, the minimum and maximum height, then an X and Z pair for each corner. For example, `/ex note <polygon[world,60,80,0,0,20,0,20,10,0,15]> as:myarea` creates a shape from height 60 to 80 with corners at (0,0), (20,0), (20,10) and (0,15). List the corners in order, going around the area in one direction - clockwise or counter-clockwise. If you get lost, don't be afraid to ask for help on [our Discord](https://discord.gg/F2nftfP3nq).
 
 ![](images/polygon_note.png)
 
